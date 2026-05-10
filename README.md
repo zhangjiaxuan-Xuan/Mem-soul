@@ -1,81 +1,48 @@
 # Mem-soul
 
-Mem-soul is an idea archive about dynamic long-term memory: memory as a living
-system that is continuously written, locally retrieved, softly forgotten, and
-reshaped by experience.
+Mem-soul is an idea archive about dynamic long-term memory.
 
-> This is not a rigorous academic publication. It is an exploratory archive for
-> preservation, discussion, inspiration, and possible collaboration.
+This is not a formal academic publication. It is a public archive of ideas,
+notes, and intuitions. The goal is to preserve the direction, let interested
+people read it quickly, and maybe find collaborators who want to turn some of
+the ideas into working systems.
 
-## The Core Intuition
+## The Idea in Plain Words
 
-Most memory systems are treated like static vector databases: write something,
-retrieve top-k neighbors, maybe delete old entries. Mem-soul explores a different
-picture:
+Most memory systems are treated like static databases: store something, search
+for similar items, and delete old entries when needed.
 
-**long-term memory is a continuous dynamical field.**
+Mem-soul explores a different picture:
 
-The memory store is always being updated by the external stream and the usage
-layer:
+**memory as a living system.**
 
-$$
-o(t) \rightarrow U(t) \rightarrow
-\left(x^{(1)}(t),x^{(2)}(t),K(t)\right)
-\rightarrow \mathcal{M}(t)
-$$
+In this view, memory is always changing. Every moment writes something back into
+the memory store. Retrieval is local and task-dependent. Forgetting is not just
+"this item has a low score"; it is more like a memory drifting outside the
+current shape of the whole memory system.
 
-The subtle point is that forgetting is not modeled as a simple low-score rule.
-Instead, each memory survives or disappears according to its position inside a
-dynamic Gaussian-like memory body:
+The interesting part is that memory, retrieval, writing, clarity, decay, and
+value may all be connected. A memory that is stable, clear, easy to connect with
+other memories, and repeatedly used should decay more slowly. But it should not
+become immortal. It should still slowly change with the whole system.
 
-$$
-\mathcal{E}_i(t)=
-\left(z_i(t)-\bar z_t\right)^\top
-\bar\Sigma_t^{-1}
-\left(z_i(t)-\bar z_t\right)
-$$
+## Why It Might Matter
 
-$$
-\mathcal{E}_i(t) > R_t^2
-\Rightarrow
-M_i(t) \rightarrow \Omega_{\mathrm{free}}(t)
-$$
+- It treats long-term memory as a continuous process, not just a vector store.
+- It separates natural sensory memory from processed semantic or action memory.
+- It suggests that repeated use can make memory more stable without freezing it.
+- It explores whether something like "value" can emerge from memory stability,
+  clarity, continuity, novelty, conflict, and decay risk.
+- It gives a possible direction for building agents with richer long-term memory.
 
-This makes forgetting a unified dynamic boundary, not a separate mixture of
-"weak memory" and "far from center" heuristics.
-
-## Why This Might Be Interesting
-
-- Memory is not read-only: every time step writes something back into the memory
-  system.
-- Retrieval is local and task-dependent through a dynamic $K(t)$, rather than a
-  fixed global top-k.
-- Natural sensory content and processed semantic/action content are updated
-  differently: replace for blurry natural information, filter-and-stitch for
-  processed temporal chains.
-- Repeated use lowers the forgetting factor, but does not make memory immortal:
-
-$$
-\lambda_i(t)
-=
-\lambda_{\min}
-+
-\left(\lambda_i(0)-\lambda_{\min}\right)
-(1+N_i(t))^{-\beta_\lambda}
-$$
-
-- The value-note explores whether "value" can emerge from memory stability,
-  clarity, assimilability, retrievability, continuity, novelty, conflict, and
-  decay risk rather than being injected as an external reward.
-
-## Main Documents
+## Documents
 
 English versions:
 
-- `docs/en/mem-base-concept.md`: closed-loop dynamic Gaussian memory concept.
-- `docs/en/mem-base-simple.md`: minimal implementable dynamic memory model.
-- `docs/en/mem-base-value.md`: value concepts emerging from memory dynamics.
-- `docs/en/mem-new-multimodal.md`: multimodal minimal-memory extension.
+- `docs/en/mem-base-concept.md`: full dynamic memory concept.
+- `docs/en/mem-base-simple.md`: simplified minimal version.
+- `docs/en/mem-base-value.md`: value concepts emerging from memory.
+- `docs/en/mem-new-multimodal.md`: multimodal memory extension.
 
 Chinese versions:
 
