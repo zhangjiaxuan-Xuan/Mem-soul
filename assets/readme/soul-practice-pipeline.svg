@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" role="img" aria-labelledby="title desc">
+  <title id="title">Soul practice pipeline from camera to long-term behavior</title>
+  <desc id="desc">A six-stage research pipeline from an Orin camera stream through live perception, evidence events, associative activation, disposition and Qwen behavior, returning outcome evidence.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#17324D"/>
+    </marker>
+  </defs>
+  <rect width="1440" height="760" fill="#F6F8FB"/>
+  <text x="80" y="72" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="700" fill="#17324D">SOUL PRACTICE PIPELINE</text>
+  <text x="80" y="108" font-family="Inter,Arial,sans-serif" font-size="18" fill="#50677D">From real-world observation to a measurable cross-session disposition</text>
+
+  <rect x="80" y="180" width="190" height="185" rx="10" fill="#FFFFFF" stroke="#C9D5E1" stroke-width="2"/>
+  <text x="104" y="216" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#D46B4C">INPUT</text>
+  <text x="104" y="253" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" fill="#17324D">Orin camera</text>
+  <rect x="109" y="280" width="105" height="53" rx="7" fill="#E8F2F1" stroke="#0E8174" stroke-width="2"/>
+  <rect x="126" y="293" width="54" height="30" rx="5" fill="#0E8174"/><circle cx="153" cy="308" r="10" fill="#FFFFFF"/><circle cx="153" cy="308" r="5" fill="#D46B4C"/>
+  <path d="M192 304 L212 298 L212 319 L192 314 Z" fill="#F1B64A"/>
+  <text x="104" y="350" font-family="Inter,Arial,sans-serif" font-size="13" fill="#50677D">continuous visual cues</text>
+
+  <path d="M280 273 L315 273" stroke="#17324D" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="325" y="180" width="190" height="185" rx="10" fill="#FFFFFF" stroke="#C9D5E1" stroke-width="2"/>
+  <text x="349" y="216" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#0E8174">LIVE FRONT-END</text>
+  <text x="349" y="253" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" fill="#17324D">MiniCPM-o</text>
+  <text x="349" y="284" font-family="Inter,Arial,sans-serif" font-size="14" fill="#50677D">vision encoder</text>
+  <text x="349" y="310" font-family="Inter,Arial,sans-serif" font-size="14" fill="#50677D">listen / speak gate</text>
+  <rect x="349" y="328" width="135" height="23" rx="5" fill="#E8F2F1"/><text x="416" y="344" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" fill="#0E8174">implemented</text>
+
+  <path d="M525 273 L560 273" stroke="#17324D" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="570" y="180" width="190" height="185" rx="10" fill="#FFFFFF" stroke="#C9D5E1" stroke-width="2"/>
+  <text x="594" y="216" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#F1A92F">EVIDENCE</text>
+  <text x="594" y="253" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" fill="#17324D">Event trace</text>
+  <text x="594" y="284" font-family="Inter,Arial,sans-serif" font-size="14" fill="#50677D">what changed?</text>
+  <text x="594" y="310" font-family="Inter,Arial,sans-serif" font-size="14" fill="#50677D">source frame + confidence</text>
+  <rect x="594" y="328" width="135" height="23" rx="5" fill="#FFF5DE"/><text x="661" y="344" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" fill="#A26800">next implementation</text>
+
+  <path d="M770 273 L805 273" stroke="#17324D" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="815" y="180" width="190" height="185" rx="10" fill="#EEF5F5" stroke="#0E8174" stroke-width="2"/>
+  <text x="839" y="216" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#0E8174">MEMORY FIELD</text>
+  <text x="839" y="253" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" fill="#17324D">Activation</text>
+  <text x="839" y="284" font-family="Inter,Arial,sans-serif" font-size="14" fill="#50677D">cue match + associations</text>
+  <text x="839" y="310" font-family="Inter,Arial,sans-serif" font-size="14" fill="#50677D">decay + competition</text>
+  <rect x="839" y="328" width="135" height="23" rx="5" fill="#E8F2F1"/><text x="906" y="344" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" fill="#0E8174">prototype exists</text>
+
+  <path d="M1015 273 L1050 273" stroke="#17324D" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="1060" y="180" width="300" height="185" rx="10" fill="#FFFFFF" stroke="#C9D5E1" stroke-width="2"/>
+  <text x="1084" y="216" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#D46B4C">BEHAVIOR</text>
+  <text x="1084" y="253" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" fill="#17324D">Disposition + Qwen</text>
+  <text x="1084" y="284" font-family="Inter,Arial,sans-serif" font-size="14" fill="#50677D">attention, expectation, action</text>
+  <text x="1084" y="310" font-family="Inter,Arial,sans-serif" font-size="14" fill="#50677D">explicit packet only above threshold</text>
+  <rect x="1084" y="328" width="135" height="23" rx="5" fill="#FFF5DE"/><text x="1151" y="344" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" fill="#A26800">research target</text>
+
+  <path d="M1210 385 C1210 470 1010 510 760 510 C500 510 286 475 286 390" fill="none" stroke="#0E8174" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="760" y="500" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="600" fill="#0E8174">outcome evidence → consolidation and correction</text>
+
+  <rect x="80" y="575" width="1280" height="95" rx="10" fill="#17324D"/>
+  <text x="112" y="610" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="#F1B64A">MEASURED FRONT-END CHECKPOINT</text>
+  <text x="112" y="646" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">5 Hz observation</text>
+  <text x="364" y="646" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">1 Hz decision</text>
+  <text x="601" y="646" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">5 min stable</text>
+  <text x="829" y="646" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">1,498 frames</text>
+  <text x="1085" y="646" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">9.14 GB peak</text>
+</svg>

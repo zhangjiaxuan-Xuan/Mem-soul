@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 690" role="img" aria-labelledby="title desc">
+  <title id="title">How the Mem-Soul memory loop differs from ordinary retrieval</title>
+  <desc id="desc">Three columns compare ordinary retrieval augmented generation, binary proactive intervention, and the Mem-Soul activation-disposition loop.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M0 0 L11 5.5 L0 11 Z" fill="#17324D"/>
+    </marker>
+  </defs>
+  <rect width="1440" height="690" fill="#F6F8FB"/>
+  <text x="80" y="72" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="700" fill="#17324D">THREE MEMORY SEMANTICS</text>
+  <text x="80" y="108" font-family="Inter,Arial,sans-serif" font-size="18" fill="#50677D">The research variable is not the database. It is when memory is allowed to influence behavior.</text>
+
+  <rect x="80" y="150" width="390" height="365" rx="10" fill="#FFFFFF" stroke="#C9D5E1" stroke-width="2"/>
+  <text x="112" y="193" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="#50677D">BASELINE A</text>
+  <text x="112" y="235" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#17324D">Ordinary RAG</text>
+  <text x="112" y="273" font-family="Inter,Arial,sans-serif" font-size="16" fill="#50677D">explicit task → top-k documents → answer</text>
+  <rect x="116" y="320" width="135" height="48" rx="7" fill="#EAF0F5"/><text x="183" y="351" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" fill="#17324D">user query</text>
+  <path d="M258 344 L293 344" stroke="#17324D" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="302" y="320" width="135" height="48" rx="7" fill="#EAF0F5"/><text x="369" y="351" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" fill="#17324D">memory text</text>
+  <path d="M369 383 L369 415" stroke="#17324D" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="302" y="424" width="135" height="48" rx="7" fill="#FFF5DE"/><text x="369" y="455" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" fill="#17324D">current answer</text>
+  <text x="112" y="493" font-family="Inter,Arial,sans-serif" font-size="14" fill="#D46B4C">memory mostly changes what is known now</text>
+
+  <rect x="525" y="150" width="390" height="365" rx="10" fill="#FFFFFF" stroke="#C9D5E1" stroke-width="2"/>
+  <text x="557" y="193" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="#50677D">BASELINE B</text>
+  <text x="557" y="235" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#17324D">Binary intervention</text>
+  <text x="557" y="273" font-family="Inter,Arial,sans-serif" font-size="16" fill="#50677D">memory policy → inject or remain silent</text>
+  <rect x="561" y="320" width="135" height="48" rx="7" fill="#E8F2F1"/><text x="628" y="351" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" fill="#17324D">current state</text>
+  <path d="M703 344 L738 344" stroke="#17324D" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="748" y="301" width="135" height="48" rx="7" fill="#FCEDE8"/><text x="815" y="332" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" fill="#17324D">inject</text>
+  <rect x="748" y="367" width="135" height="48" rx="7" fill="#EAF0F5"/><text x="815" y="398" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" fill="#17324D">silent</text>
+  <path d="M815 424 L815 458" stroke="#17324D" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="557" y="493" font-family="Inter,Arial,sans-serif" font-size="14" fill="#D46B4C">memory is an explicit intervention</text>
+
+  <rect x="970" y="135" width="390" height="395" rx="10" fill="#EEF5F5" stroke="#0E8174" stroke-width="3"/>
+  <text x="1002" y="180" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="#0E8174">SOUL HYPOTHESIS</text>
+  <text x="1002" y="222" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="#17324D">Mem-Soul PTDM</text>
+  <text x="1002" y="258" font-family="Inter,Arial,sans-serif" font-size="16" fill="#50677D">continuous cue → graded activation → disposition</text>
+  <circle cx="1050" cy="328" r="27" fill="#FFFFFF" stroke="#0E8174" stroke-width="3"/><circle cx="1050" cy="328" r="8" fill="#D46B4C"/>
+  <path d="M1088 328 L1131 328" stroke="#17324D" stroke-width="2" marker-end="url(#arrow)"/>
+  <circle cx="1160" cy="328" r="27" fill="#FFFFFF" stroke="#0E8174" stroke-width="3"/><circle cx="1152" cy="323" r="5" fill="#F1B64A"/><circle cx="1168" cy="333" r="5" fill="#0E8174"/>
+  <path d="M1198 328 L1241 328" stroke="#17324D" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="1250" y="301" width="76" height="54" rx="8" fill="#FFF5DE"/><text x="1288" y="324" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" fill="#17324D">behavior</text><text x="1288" y="341" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" fill="#17324D">bias</text>
+  <text x="1002" y="402" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="600" fill="#17324D">activation</text><text x="1150" y="402" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="600" fill="#17324D">access</text><text x="1250" y="402" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="600" fill="#17324D">reinforcement</text>
+  <path d="M1002 420 L1328 420" stroke="#8BA6B4" stroke-width="2"/>
+  <text x="1002" y="457" font-family="Inter,Arial,sans-serif" font-size="14" fill="#17324D">low activation can bias behavior</text>
+  <text x="1002" y="481" font-family="Inter,Arial,sans-serif" font-size="14" fill="#17324D">without producing a memory sentence</text>
+  <text x="1002" y="505" font-family="Inter,Arial,sans-serif" font-size="14" fill="#0E8174">outcomes decide what becomes stable</text>
+
+  <rect x="80" y="580" width="1280" height="60" rx="8" fill="#17324D"/>
+  <text x="720" y="618" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="600" fill="#FFFFFF">The target: persistent behavior change before explicit recall</text>
+</svg>

@@ -40,6 +40,11 @@ Mem-soul 想探索另一种图景：
 - `docs/zh-CN/mem-base-value.md`
 - `docs/zh-CN/mem-new-multimodal.md`
 
+实践理论分支：
+
+- `docs/en/mem-comet-practice/`：来自 Soul 实践和实验的新 Mem-Comet 理论，
+  不改写原始的 `docs/en/mem-comet.md`。
+
 ## License
 
 本项目使用 MIT License。详见 `LICENSE`。

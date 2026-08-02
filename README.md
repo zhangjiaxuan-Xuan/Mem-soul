@@ -43,6 +43,9 @@ English versions:
 - `docs/en/mem-base-simple.md`: simplified minimal version.
 - `docs/en/mem-base-value.md`: value concepts emerging from memory.
 - `docs/en/mem-new-multimodal.md`: multimodal memory extension.
+- `docs/en/mem-comet-practice/`: practice-derived Mem-Comet theory from the
+  Soul implementation and experiments; this branch does not rewrite the
+  original `docs/en/mem-comet.md`.
 
 Chinese versions:
 
