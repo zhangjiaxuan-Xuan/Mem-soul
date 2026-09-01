@@ -53,6 +53,10 @@ Chinese versions:
 - `docs/zh-CN/mem-base-simple.md`
 - `docs/zh-CN/mem-base-value.md`
 - `docs/zh-CN/mem-new-multimodal.md`
+- `docs/zh-CN/query-adaptive-self-descriptive-memory-graph.md`: a Chinese
+  theory draft of the Query-Adaptive Self-Descriptive Memory Graph (QASDMG),
+  where repeated retrieval paths reshape the access graph and compile useful
+  multi-hop associations into auditable shortcuts.
 
 ## Chinese README
 

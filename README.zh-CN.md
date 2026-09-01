@@ -39,6 +39,9 @@ Mem-soul 想探索另一种图景：
 - `docs/zh-CN/mem-base-simple.md`
 - `docs/zh-CN/mem-base-value.md`
 - `docs/zh-CN/mem-new-multimodal.md`
+- `docs/zh-CN/query-adaptive-self-descriptive-memory-graph.md`：查询自适应的
+  自描述记忆图（QASDMG）理论草案，研究检索轨迹如何反向塑造访问图，并将高价值的
+  多跳联想编译为可追溯的访问捷径。
 
 实践理论分支：
 
