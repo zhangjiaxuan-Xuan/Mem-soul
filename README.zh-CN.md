@@ -39,6 +39,7 @@ Mem-soul 想探索另一种图景：
 - `docs/zh-CN/mem-base-simple.md`
 - `docs/zh-CN/mem-base-value.md`
 - `docs/zh-CN/mem-new-multimodal.md`
+- [感知表征漂移与记忆的无覆盖遗忘](docs/zh-CN/representation-drift-and-forgetting.md)探讨感知模型更新后，旧记忆中的跨时刻联系如何偏离当前分布，以及系统何时应该主动留下空位。
 
 实践理论分支：
 

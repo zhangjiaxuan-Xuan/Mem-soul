@@ -53,6 +53,7 @@ Chinese versions:
 - `docs/zh-CN/mem-base-simple.md`
 - `docs/zh-CN/mem-base-value.md`
 - `docs/zh-CN/mem-new-multimodal.md`
+- [Representation Drift and Forgetting](docs/zh-CN/representation-drift-and-forgetting.md) explores whether changes in perception can make an old sequence of observations inconsistent enough to forget, even when no new memory takes its place.
 
 ## Chinese README
 
