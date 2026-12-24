@@ -352,6 +352,17 @@ G_{i;j,k}(t)=\sigma\!\left(\frac{\ell^{\mathrm{eff}}_{i;j,k}(t)-\theta}{T}\right
 
 结论：单头 B 可表达多个目标；局部修正可把 M≤4 的目标全部放入 top-4。容量与 top_m 耦合；M>4、跨类型重叠/冲突尚未测试。
 
+### 6.12 TTT / Titans-like baseline
+
+详见 [E11 报告](memsoul-2.0-experiment-11-ttt-titans.md)。共享 fast-weight 在线梯度 vs B 逐边局部修正（相同任务、相同 20 trial）：
+
+- B 局部：final in-rule/exception 1.00/1.00，target_p 0.928/0.924；
+- TTT（每类型一个 fast matrix，无 local）：0.91/0.88，target_p 0.409/0.390；
+- Titans-like（decay=0.99 + surprise）：0.85/0.53，target_p 0.400/0.298；
+- base 静态三者相同（in-rule target_p 0.453、exception 0）。
+
+结论：共享 fast-weight 会在同一类型的多个关联间产生干扰；逐边局部修正的记忆粒度更适合当前 Level-1 任务。TTT 的超参数未完整扫描，比较的是相同 20-trial 预算下的简化版。
+
 ## 7　边界
 
 - 不研究新增神经元/连接（Level 3），不研究表征学习（Level 2）；短/长记忆分类与三系统对应归 mem-info。

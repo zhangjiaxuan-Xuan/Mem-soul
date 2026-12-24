@@ -183,6 +183,17 @@ E1 的判据（见 [数学规格第 4 节](memsoul-2.0-math-spec.md)）：
 
 待补：TTT/Titans-like、PathNet/HAT/RigL、独立外部查表、跨类型/冲突目标。
 
+### 5.11　TTT/Titans-like baseline 结果（2026-12-24，5 seeds）
+
+详见 [E11 报告](memsoul-2.0-experiment-11-ttt-titans.md)：
+
+- B 局部：final in-rule/exception 1.00/1.00，target_p 0.928/0.924；
+- TTT：0.91/0.88，target_p 0.409/0.390；
+- Titans-like（decay=0.99+surprise）：0.85/0.53，target_p 0.400/0.298；
+- 共享 fast-weight 在同一类型的多个关联间产生干扰；逐边局部修正更适合当前任务。
+
+待补：PathNet/HAT/RigL、独立外部查表、跨类型/冲突目标。
+
 ## 6　当前约束
 
 - **固定神经元/表征**：Level 1 不训练 embedding、不新增概念。
