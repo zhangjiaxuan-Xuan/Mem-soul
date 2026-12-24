@@ -108,3 +108,13 @@
 - 训练后 local+h exception 1.000，base 1.000；初始 0.058；
 - fast-only（eta=0）延迟 3 步 exception 0.000，slow-only（mix_h=0）1.000；\(\lambda\approx0.447\)、mix_h≈0.642；
 - 说明当前 one-hop 任务上 h 可训练但冗余；需要 fast-only 瞬态线索任务才能验证独立作用。
+
+## 12　第五轮结果（E23，fast-only 探针）
+
+见 [E23 报告](memsoul-2.0-experiment-23-fast-only.md)。
+
+- 关闭 local，仅用 shared A + h + gate 训练/评估；
+- learned exception accuracy 在 delay 0/1/3/5/10 为 0.028/0.031/0.024/0.003/0.000；base 1.000；
+- 手动高 h（mix_h=10, lambda=1）也只有 ≈0.038；
+- 结论：**additive h 不能独立覆盖强共享先验**；fast trace 需要 reset/override/竞争机制，不只是加到 logits；
+- 这是关键的反例，驱动下一步计算逻辑 v1。

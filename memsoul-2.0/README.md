@@ -29,6 +29,7 @@
 - [E20 ActivationCore v0：内部动力学元训练](../../docs/zh-CN/memsoul-2.0-experiment-20-meta-dynamics.md)。
 - [E21 联合训练共享 A 与内部动力学](../../docs/zh-CN/memsoul-2.0-experiment-21-joint-dynamics.md)。
 - [E22 可训练 fast trace 与快慢消融](../../docs/zh-CN/memsoul-2.0-experiment-22-fasttrace-training.md)。
+- [E23 fast-only 探针：additive h 的失败](../../docs/zh-CN/memsoul-2.0-experiment-23-fast-only.md)。
 
 ## 计划中的代码布局
 
