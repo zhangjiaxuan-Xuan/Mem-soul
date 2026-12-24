@@ -77,3 +77,10 @@ Mem-soul 2.0 的激活系统假设主要服务于：
 - E36 已完成：load-balance/diversity 辅助损失，仍不能打破 expert 对称性（oracle MSE 0.1598，learned 0.0564/0.423）；见 [E36](memsoul-2.0-experiment-36-joint-aux.md)。
 - E37 已完成：supervised expert warmup + hidden raw router；Stage 2 0.0379/0.931，小学习率 joint 仍退化到 0.0602/0.680；见 [E37](memsoul-2.0-experiment-37-curriculum.md)。
 - 下一步需要：EM/交替训练、限制 expert 更新、漂移检测；更高稳定性/非线性/高维、噪声/失效、闭环、多任务、更强基线。
+
+## 9　真实世界模态验证
+
+- 高维验证优先使用真实视觉、音频、触觉与多模态连续数据，而不是继续只用 2D 线性合成任务；
+- 本地已有 `/home/x/Xcode/data/robot_rlds/`：OXE 10 个真实机器人数据集（约 87G）+ DROID droid_100（约 2.1G）；
+- 音频/触觉数据目前本地未发现，后续补充；
+- 计划与边界见 [真实世界模态验证计划](memsoul-2.0-real-modality-validation.md)。
