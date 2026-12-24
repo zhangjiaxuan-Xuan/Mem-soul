@@ -130,3 +130,8 @@
 
 - 把 activation router 从 430 params 增到 27,070 params（匹配 Transformer）反而退化：0.06548 vs H=16 0.03794；
 - 参数匹配没有缩小差距；问题更可能在 router 架构/训练，而非单纯容量。
+
+### E47 后更新
+
+- GRU router 将 activation-only 从 0.03794 改善到 0.03689（matched 0.910），但仍落后于 standard Transformer 0.03289；
+- 结构优化有小幅收益，但还不足以支持“新计算单元”；继续固定预算的架构/teacher 对照。

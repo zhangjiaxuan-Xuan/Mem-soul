@@ -337,3 +337,12 @@
 - H=32/1,342：0.04299、matched 0.821；
 - H=160/27,070（约等于 Transformer 27,010）：0.06548、matched 0.502；
 - 结论：参数匹配后 activation-only 反而更差；容量不是瓶颈；standard Transformer 0.03289 仍最佳。
+
+## 36　基础工作：GRU router（E47，CPU）
+
+见 [E47 报告](memsoul-2.0-experiment-47-gru-router.md)。
+
+- 5 seeds CPU；HMM-EM experts + 因果 filter teacher；
+- GRU H=16 1,185 params：router 0.03689、matched context acc 0.910；
+- E45 tanh H=16：0.03794、0.874；E44 standard Transformer 0.03289；
+- 结论：GRU 略优于 tanh，训练预算不是主要瓶颈；仍落后于标准 Transformer。
