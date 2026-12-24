@@ -204,3 +204,12 @@
 - oracle 0.0317；filter 0.0527（context acc 0.583）；no-memory 0.0678；shared 0.0568；
 - filter_local 0.0405，但 context acc 降至 0.461；
 - 说明误差 filter 只能部分推断隐藏 mode；学习与路由会互相干扰；当前 filter 仍手工结构。
+
+## 22　连续世界第六轮（E33，可学习 recurrent router）
+
+见 [E33 报告](memsoul-2.0-experiment-33-learned-router.md)。
+
+- 无 cue；router 读上一步 per-expert error + hidden state；所有 router 参数训练；
+- learned_router MSE 0.0370、context acc 0.930；oracle 0.0317；no-memory/shared 约 0.065–0.068；
+- 相比 E32 手工 filter（0.0527/0.583）显著改善；
+- 说明可学习快状态可以推断/维持隐藏 context；但 experts 仍 ridge 冻结、error 仍手工特征。

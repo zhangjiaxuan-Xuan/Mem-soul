@@ -71,4 +71,5 @@ Mem-soul 2.0 的激活系统假设主要服务于：
 - E30 已完成：fast trace + online local + 中段漂移；fast_local pre/post MSE 0.0160/0.0205，接近 oracle_local 0.0156/0.0189，明显优于 no-memory/shared；见 [E30](memsoul-2.0-experiment-30-continuous-local-fast.md)。
 - E31 已完成：闭环控制；模型预测用于选择动作，fast trace 保持 context；oracle 最低，no-memory/shared 更差；见 [E31](memsoul-2.0-experiment-31-closed-loop.md)。
 - E32 已完成：无 cue、隐藏 context；误差驱动的 fast trace filter 部分推断 mode，MSE 0.0527、context acc 58.3%，仍差于 oracle 0.0317；见 [E32](memsoul-2.0-experiment-32-hidden-context.md)。
-- 下一步需要：可学习 router、更长/非均匀切换、传感器噪声/失效、非线性/高维任务、更强闭环任务与基线。
+- E33 已完成：无 cue 隐藏 context 的可学习 recurrent router；MSE 0.0370、context acc 93.0%，接近 oracle 0.0317；见 [E33](memsoul-2.0-experiment-33-learned-router.md)。
+- 下一步需要：end-to-end 训练 experts+router、去掉 error 特征、更长/非均匀切换、传感器噪声/失效、非线性/高维任务、更强闭环任务与基线。
