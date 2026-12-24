@@ -156,7 +156,8 @@ def run(args):
     )
     train_base(base_model, task, args.epochs, args.lr)
     E = base_model.E.detach().clone()
-    A = base_model.A.detach().clone()
+    A_init = base_model.A.detach().clone()
+    A = base_model.A if args.train_A else base_model.A.detach()
     train_sources, test_sources = get_sources(task)
     g = torch.Generator(); g.manual_seed(args.seed + 4242)
 
@@ -165,7 +166,10 @@ def run(args):
     log_eta = torch.nn.Parameter(torch.full((args.n_types,), math.log(args.eta)))
     log_shared = torch.nn.Parameter(torch.full((args.n_types,), math.log(1.0)))
     log_local = torch.nn.Parameter(torch.full((args.n_types,), math.log(1.0)))
-    opt = torch.optim.Adam([theta, log_T, log_eta, log_shared, log_local], lr=args.meta_lr)
+    params_opt = [theta, log_T, log_eta, log_shared, log_local]
+    if args.train_A:
+        params_opt.append(A)
+    opt = torch.optim.Adam(params_opt, lr=args.meta_lr)
 
     for it in range(args.meta_iters):
         support = sample_episode(train_sources, args.n_support, args.n_base,
@@ -199,7 +203,7 @@ def run(args):
     )
     g2 = torch.Generator(); g2.manual_seed(args.seed + 9999)
     exc_init, base_init = eval_params(
-        E, A, init, test_sources, shifts, args.eval_episodes, args.inner_steps,
+        E, A_init, init, test_sources, shifts, args.eval_episodes, args.inner_steps,
         args.n_concepts, args.n_types, g2,
     )
     g3 = torch.Generator(); g3.manual_seed(args.seed + 9999)
@@ -240,6 +244,7 @@ def build_parser():
     p.add_argument("--n_support", type=int, default=16)
     p.add_argument("--n_base", type=int, default=16)
     p.add_argument("--eval_episodes", type=int, default=20)
+    p.add_argument("--train_A", action="store_true", default=False)
     p.add_argument("--output", default="")
     return p
 

@@ -89,3 +89,13 @@
 - 5 seeds 稳定；但仍是 shared/local 两因子、A 冻结、无 h、单步 one-hop。
 
 下一步：加入可训练 fast trace/混合，联合训练 A，多因子/多头，模块化拆分对照与因果干预。
+
+## 10　第三轮结果（E21，联合训练共享 A）
+
+见 [E21 报告](memsoul-2.0-experiment-21-joint-dynamics.md)。
+
+- A、gate、更新率、混合权全部联合元训练；1 步 exception 0.058→1.000，base 1.000；
+- 学到 T≈0.022、theta≈0.778、eta≈0.675、mix_shared≈0.853、mix_local≈1.739；
+- 仍无 fast trace、无模块化拆分、无因果干预、无多跳/序列。
+
+下一步：fast trace 可训练化、模块化拆分对照与因果干预。
