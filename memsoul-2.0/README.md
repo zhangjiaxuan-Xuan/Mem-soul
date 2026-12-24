@@ -41,6 +41,7 @@
 - [E31 连续世界闭环控制](../../docs/zh-CN/memsoul-2.0-experiment-31-closed-loop.md)。
 - [E32 无 cue 的隐藏 context 推断](../../docs/zh-CN/memsoul-2.0-experiment-32-hidden-context.md)。
 - [E33 可学习 recurrent router 隐藏 context](../../docs/zh-CN/memsoul-2.0-experiment-33-learned-router.md)。
+- [E34 raw state/action recurrent router](../../docs/zh-CN/memsoul-2.0-experiment-34-raw-router.md)。
 
 ## 计划中的代码布局
 

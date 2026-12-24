@@ -213,3 +213,12 @@
 - learned_router MSE 0.0370、context acc 0.930；oracle 0.0317；no-memory/shared 约 0.065–0.068；
 - 相比 E32 手工 filter（0.0527/0.583）显著改善；
 - 说明可学习快状态可以推断/维持隐藏 context；但 experts 仍 ridge 冻结、error 仍手工特征。
+
+## 23　连续世界第七轮（E34，raw state/action router）
+
+见 [E34 报告](memsoul-2.0-experiment-34-raw-router.md)。
+
+- 去掉 per-expert error 输入；router 只读 raw \(\phi_t\) + hidden state；
+- learned_router MSE 0.0444、context acc 0.900；oracle 0.0317；
+- no-memory 0.0678、shared 0.0648；E33 error-input router 更稳（0.0370/0.930）；
+- 说明 raw 连续输入能学出隐藏 context，但 recurrence 稳定性仍需改进；expert 仍 ridge 冻结。

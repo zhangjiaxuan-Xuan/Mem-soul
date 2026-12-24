@@ -1,0 +1,31 @@
+{
+  "seed": 1,
+  "config": {
+    "seed": 1,
+    "train_episodes": 80,
+    "test_episodes": 40,
+    "horizon": 40,
+    "noise": 0.05,
+    "ridge": 0.01,
+    "epochs": 100,
+    "lr": 0.05,
+    "hidden": 16,
+    "output": "experiments/results/exp34_raw_router_seed1.json"
+  },
+  "oracle": {
+    "all_mse": 0.020790627226233482,
+    "context_acc": null
+  },
+  "learned_router": {
+    "all_mse": 0.02031642012298107,
+    "context_acc": 1.0
+  },
+  "no_memory": {
+    "all_mse": 0.037487246096134186,
+    "context_acc": null
+  },
+  "shared": {
+    "all_mse": 0.0364864356815815,
+    "context_acc": null
+  }
+}
