@@ -1,0 +1,182 @@
+{
+  "seed": 3,
+  "config": {
+    "seed": 3,
+    "n_concepts": 32,
+    "n_types": 4,
+    "n_targets": 2,
+    "embedding_dim": 8,
+    "test_frac": 0.3,
+    "top_m": 4,
+    "theta": 0.5,
+    "temperature": 0.1,
+    "epochs": 500,
+    "lr": 0.02,
+    "trials": 20,
+    "train_single": false,
+    "output": "experiments/results/exp10_M2_both_seed3.json"
+  },
+  "n_targets": 2,
+  "n_parameters": 384,
+  "train_nll": 1.5920116901397705,
+  "train_eval": {
+    "pos_mass": 0.6071122884750366,
+    "all_topM": 1.0,
+    "top1_hit": 1.0,
+    "avg_target_p": 0.30355608463287354
+  },
+  "test_static": {
+    "pos_mass": 0.6071184873580933,
+    "all_topM": 1.0,
+    "top1_hit": 1.0,
+    "avg_target_p": 0.30355924367904663
+  },
+  "learning_curve": [
+    {
+      "trial": 1,
+      "pos_mass": 0.6938143968582153,
+      "all_topM": 1.0,
+      "top1_hit": 1.0,
+      "avg_target_p": 0.34690719842910767
+    },
+    {
+      "trial": 2,
+      "pos_mass": 0.7441425919532776,
+      "all_topM": 1.0,
+      "top1_hit": 1.0,
+      "avg_target_p": 0.3720713257789612
+    },
+    {
+      "trial": 3,
+      "pos_mass": 0.784136176109314,
+      "all_topM": 1.0,
+      "top1_hit": 1.0,
+      "avg_target_p": 0.392068088054657
+    },
+    {
+      "trial": 4,
+      "pos_mass": 0.8034284710884094,
+      "all_topM": 1.0,
+      "top1_hit": 1.0,
+      "avg_target_p": 0.4017142355442047
+    },
+    {
+      "trial": 5,
+      "pos_mass": 0.8274978399276733,
+      "all_topM": 1.0,
+      "top1_hit": 1.0,
+      "avg_target_p": 0.41374891996383667
+    },
+    {
+      "trial": 6,
+      "pos_mass": 0.8388466835021973,
+      "all_topM": 1.0,
+      "top1_hit": 1.0,
+      "avg_target_p": 0.41942334175109863
+    },
+    {
+      "trial": 7,
+      "pos_mass": 0.8550674319267273,
+      "all_topM": 1.0,
+      "top1_hit": 1.0,
+      "avg_target_p": 0.42753371596336365
+    },
+    {
+      "trial": 8,
+      "pos_mass": 0.8626023530960083,
+      "all_topM": 1.0,
+      "top1_hit": 1.0,
+      "avg_target_p": 0.43130117654800415
+    },
+    {
+      "trial": 9,
+      "pos_mass": 0.8743523359298706,
+      "all_topM": 1.0,
+      "top1_hit": 1.0,
+      "avg_target_p": 0.4371761679649353
+    },
+    {
+      "trial": 10,
+      "pos_mass": 0.8798199892044067,
+      "all_topM": 1.0,
+      "top1_hit": 1.0,
+      "avg_target_p": 0.4399099349975586
+    },
+    {
+      "trial": 11,
+      "pos_mass": 0.8887715339660645,
+      "all_topM": 1.0,
+      "top1_hit": 1.0,
+      "avg_target_p": 0.44438570737838745
+    },
+    {
+      "trial": 12,
+      "pos_mass": 0.8929086923599243,
+      "all_topM": 1.0,
+      "top1_hit": 1.0,
+      "avg_target_p": 0.4464542865753174
+    },
+    {
+      "trial": 13,
+      "pos_mass": 0.9000436663627625,
+      "all_topM": 1.0,
+      "top1_hit": 1.0,
+      "avg_target_p": 0.45002180337905884
+    },
+    {
+      "trial": 14,
+      "pos_mass": 0.9032896757125854,
+      "all_topM": 1.0,
+      "top1_hit": 1.0,
+      "avg_target_p": 0.4516448378562927
+    },
+    {
+      "trial": 15,
+      "pos_mass": 0.9091054201126099,
+      "all_topM": 1.0,
+      "top1_hit": 1.0,
+      "avg_target_p": 0.45455271005630493
+    },
+    {
+      "trial": 16,
+      "pos_mass": 0.911744236946106,
+      "all_topM": 1.0,
+      "top1_hit": 1.0,
+      "avg_target_p": 0.455872118473053
+    },
+    {
+      "trial": 17,
+      "pos_mass": 0.9166067838668823,
+      "all_topM": 1.0,
+      "top1_hit": 1.0,
+      "avg_target_p": 0.45830339193344116
+    },
+    {
+      "trial": 18,
+      "pos_mass": 0.9187881350517273,
+      "all_topM": 1.0,
+      "top1_hit": 1.0,
+      "avg_target_p": 0.45939406752586365
+    },
+    {
+      "trial": 19,
+      "pos_mass": 0.9229105114936829,
+      "all_topM": 1.0,
+      "top1_hit": 1.0,
+      "avg_target_p": 0.46145519614219666
+    },
+    {
+      "trial": 20,
+      "pos_mass": 0.9247571229934692,
+      "all_topM": 1.0,
+      "top1_hit": 1.0,
+      "avg_target_p": 0.46237850189208984
+    }
+  ],
+  "test_local": {
+    "pos_mass": 0.9247571229934692,
+    "all_topM": 1.0,
+    "top1_hit": 1.0,
+    "avg_target_p": 0.46237850189208984
+  }
+}

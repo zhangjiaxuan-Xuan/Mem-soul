@@ -173,6 +173,16 @@ E1 的判据（见 [数学规格第 4 节](memsoul-2.0-math-spec.md)）：
 
 待补：每源 >2 目标、冲突目标、跨类型干扰，以及 TTT/Titans-like、PathNet/HAT/RigL、独立外部查表 baseline。
 
+### 5.10　容量曲线结果（2026-12-24，5 seeds）
+
+详见 [E10 报告](memsoul-2.0-experiment-10-capacity.md)：
+
+- both：M=1/2 静态 all-top-M 1.00；M=3/4 为 0.75；局部后 M=1–4 都 1.00；
+- single：共享只学目标 0，静态 all-top-M 0.00；局部后 M=2/3/4 都 1.00；
+- top1 始终 1.00；容量受 top_m=4 限制；M>4 和冲突目标未测。
+
+待补：TTT/Titans-like、PathNet/HAT/RigL、独立外部查表、跨类型/冲突目标。
+
 ## 6　当前约束
 
 - **固定神经元/表征**：Level 1 不训练 embedding、不新增概念。
