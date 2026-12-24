@@ -20,6 +20,7 @@
 - [研究 goal 与最小实验](../../docs/zh-CN/memsoul-2.0-research-goal.md)：第一阶段实验契约、判据和里程碑。
 - [长期实验与结构设计计划](../../docs/zh-CN/memsoul-2.0-long-term-experiment-plan.md)：从 A/B 到多头/Transformer、多跳/序列、结构迭代的完整实验计划。
 - [Level-1.5 放大验证计划](../../docs/zh-CN/memsoul-2.0-scale-up-plan.md)：更大合成任务 + 小型 Transformer/MoT-like 门控注意力的下一阶段计划。
+- [Level-1.5 S1 放大报告](../../docs/zh-CN/memsoul-2.0-experiment-15-scale-up.md)：N≤128、K≤16、d≤32、M≤8 的尺度/容量结果。
 
 ## 计划中的代码布局
 
