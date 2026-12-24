@@ -94,6 +94,13 @@
 
 据此，下一步不应把 E42/E43 的 raw context acc 解释为“EM 失败”；应使用 permutation-aware metric，并考虑 spectral/重启/结构可辨识性方法。
 
+### E44 之后的当前证据
+
+- standard Tiny Transformer 0.03289（CPU，5 seeds）已接近 oracle 0.03171；
+- activation FFN 替换 FFN 无优势（0.03293）；add-on 只带来不显著的小幅改善且参数更多；
+- activation-only E43 CPU 0.05452，低于标准 Transformer；
+- 结论：必须先把 activation-only 做到接近/超过强 baseline，再讨论新计算单元。
+
 ## 5　环境、设备与可复现
 
 - 当前基础测试统一使用 CPU；真实数据阶段再做 CPU/GPU 基准，记录 wall time/吞吐/显存，谁快用谁；最终仍需 CUDA 兼容；

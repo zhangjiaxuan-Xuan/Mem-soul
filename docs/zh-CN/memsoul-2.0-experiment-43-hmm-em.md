@@ -26,6 +26,12 @@
 | no memory MSE | 0.0677 |
 | shared W MSE | 0.0648 |
 
+### 2.1 CPU 复核（当前默认）
+
+按当前 CPU 约定重跑 5 seeds：raw router 0.05452、raw context acc 0.294、**permutation-matched context acc 0.736、matched oracle MSE 0.03166**；no-memory 0.06774、shared 0.06475。
+
+GPU 结果（0.0377 / 0.954 / 0.0317）与 CPU 不同。CPU 下 E43 的专家对齐（matched oracle）更好，但 raw router 反而比 E42 差；当前基础对照以 CPU 结果为准。
+
 ## 3　发现
 
 1. **HMM-EM 也恢复了真实 mode（置换下）。** matched context acc 0.954，matched oracle MSE 0.0317（和 supervised 结果同量级）。

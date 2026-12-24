@@ -1,0 +1,19 @@
+{
+  "seed": 0,
+  "device": "cpu",
+  "shared_ridge_mse": 0.07244468480348587,
+  "oracle_ridge_mse": 0.037559520453214645,
+  "persistence_mse": 0.08076412975788116,
+  "standard": {
+    "mse": 0.03805581480264664,
+    "params": 27010
+  },
+  "addon": {
+    "mse": 0.03814363852143288,
+    "params": 43924
+  },
+  "coded": {
+    "mse": 0.03957825154066086,
+    "params": 27218
+  }
+}

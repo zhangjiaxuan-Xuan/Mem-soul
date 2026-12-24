@@ -1,0 +1,47 @@
+{
+  "seed": 0,
+  "device": "cpu",
+  "config": {
+    "seed": 0,
+    "train_episodes": 80,
+    "test_episodes": 40,
+    "horizon": 40,
+    "noise": 0.05,
+    "ridge": 0.01,
+    "em_iters": 20,
+    "gamma": 200.0,
+    "router_epochs": 100,
+    "router_lr": 0.05,
+    "hidden": 16
+  },
+  "expert_mse": [
+    0.1835666447877884,
+    0.10412382334470749,
+    0.11143207550048828
+  ],
+  "oracle": {
+    "all_mse": 0.17305096983909607,
+    "context_acc": null
+  },
+  "router": {
+    "all_mse": 0.037613797932863235,
+    "context_acc": 0.0075
+  },
+  "no_memory": {
+    "all_mse": 0.07425154000520706,
+    "context_acc": null
+  },
+  "shared": {
+    "all_mse": 0.07244469225406647,
+    "context_acc": null
+  },
+  "permuted": {
+    "permutation": [
+      1,
+      2,
+      0
+    ],
+    "matched_context_acc": 0.9925,
+    "matched_oracle_mse": 0.03742390498518944
+  }
+}

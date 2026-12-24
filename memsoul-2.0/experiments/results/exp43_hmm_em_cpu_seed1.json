@@ -1,0 +1,36 @@
+{
+  "seed": 1,
+  "device": "cpu",
+  "config": {
+    "seed": 1,
+    "em_iters": 20,
+    "gamma": 200.0,
+    "stay": 0.8,
+    "ridge": 0.01
+  },
+  "oracle": {
+    "all_mse": 0.05617556720972061,
+    "context_acc": null
+  },
+  "router": {
+    "all_mse": 0.04730081930756569,
+    "context_acc": 0.285
+  },
+  "no_memory": {
+    "all_mse": 0.03746972233057022,
+    "context_acc": null
+  },
+  "shared": {
+    "all_mse": 0.0364864356815815,
+    "context_acc": null
+  },
+  "permuted": {
+    "permutation": [
+      2,
+      1,
+      0
+    ],
+    "matched_context_acc": 0.46125,
+    "matched_oracle_mse": 0.02068893425166607
+  }
+}

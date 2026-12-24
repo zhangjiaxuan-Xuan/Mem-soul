@@ -25,6 +25,12 @@
 | no memory MSE | 0.0677 |
 | shared W MSE | 0.0648 |
 
+### 2.1 CPU 复核（当前默认）
+
+按当前 CPU 约定重跑 5 seeds：raw router 0.04454、raw context acc 0.264、**permutation-matched context acc 0.672、matched oracle MSE 0.03770**；no-memory 0.06731、shared 0.06475。
+
+GPU 结果（0.0416 / 0.929 / 0.0316）与 CPU 结果不同，主要来自 EM 的随机初始化/局部解差异；后续请以固定 device 的 CPU 结果做基础对照。
+
 ## 3　发现
 
 1. **EM 确实恢复了真实 mode，只是在 expert 标签的置换下。** 置换匹配后 context accuracy 0.929，matched oracle MSE 0.0316（接近 supervised E37 的 0.0317）。

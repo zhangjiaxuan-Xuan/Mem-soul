@@ -289,18 +289,31 @@
 
 见 [E42 报告](memsoul-2.0-experiment-42-em-experts.md)。
 
-- 5 seeds GPU；无标签 EM + raw router；
-- raw router 0.0416；raw context acc 0.394；
-- **permutation-matched context acc 0.929；matched oracle MSE 0.0316**；
-- no-memory 0.0677；shared 0.0648；
-- 结论：EM 在 expert 标签置换下恢复了真实 mode；之前“未恢复”是标签对齐错误。
+- 5 seeds CPU（当前默认）；无标签 EM + raw router；
+- raw router 0.0445；raw context acc 0.264；
+- **permutation-matched context acc 0.672；matched oracle MSE 0.0377**；
+- no-memory 0.0673；shared 0.0648；
+- GPU 历史结果：raw router 0.0416、matched 0.929、matched oracle 0.0316；设备/RNG 差异明显，当前以 CPU 为准；
+- 结论：EM 在置换下可恢复真实 mode；此前“未恢复”是标签对齐错误；但 CPU 下对齐/预测程度中等。
 
 ## 32　基础工作：时间先验 HMM-EM（E43）
 
 见 [E43 报告](memsoul-2.0-experiment-43-hmm-em.md)。
 
-- E-step 用 sticky HMM（stay=0.8）forward-backward；γ=200；5 seeds GPU；
-- raw router 0.0377；raw context acc 0.400；
-- **permutation-matched context acc 0.954；matched oracle MSE 0.0317**；
+- E-step 用 sticky HMM（stay=0.8）forward-backward；γ=200；5 seeds CPU（当前默认）；
+- raw router 0.0545；raw context acc 0.294；
+- **permutation-matched context acc 0.736；matched oracle MSE 0.0317**；
 - no-memory 0.0677；shared 0.0648；
-- 结论：HMM-EM 在置换下恢复真实 mode；时间先验有效；此前结论是标签对齐错误。
+- GPU 历史结果：raw router 0.0377、matched 0.954、matched oracle 0.0317；
+- 结论：HMM-EM 的专家对齐（matched oracle 0.0317）更好，但 CPU 下 raw router 仍未充分利用；设备差异需固定。
+
+## 33　基础工作：Transformer 共同设计阶梯（E44，CPU）
+
+见 [E44 报告](memsoul-2.0-experiment-44-transformer-ladder.md)。
+
+- 隐藏 context 连续任务；5 seeds CPU；D=32、2 layers、4 heads、500 epochs；
+- shared 0.06475；oracle 0.03171；persistence 0.06926；
+- standard Transformer **0.03289**（27,010 params）；
+- addon 0.03239（43,924 params，paired 差 SE 0.00063，不显著）；
+- coded 0.03293（27,218 params）；activation-only E43 CPU 0.05452；
+- 结论：标准 Transformer 接近 oracle；activation FFN 替换无优势，add-on 多参数且不稳健，activation-only 尚未超过标准 Transformer。

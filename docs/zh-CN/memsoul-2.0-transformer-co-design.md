@@ -110,3 +110,12 @@
 - **“替换 Transformer”也不能靠口号；必须通过 L1→L2→L3 的可替换性测试。**
 - 最终的新计算单元应当满足：  
   **最小的必要结构 + 明确的分工 + 可证的因果贡献 + 匹配预算下的效率。**
+
+## 8　第一轮结果（E44）
+
+- 标准 Transformer 0.03289，已接近 oracle 0.03171；
+- activation FFN 替换 FFN（coded）0.03293，无优势；
+- activation add-on 0.03239，但参数 43,924 vs 27,010，paired 差 SE 0.00063，不稳健；
+- activation-only E43（CPU）0.05452，仍未达到标准 Transformer。
+
+因此目前不能说 activation 是新的计算单元；下一步应先强化 activation-only，再谈替换/add-on。
