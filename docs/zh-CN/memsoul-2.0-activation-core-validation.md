@@ -99,3 +99,12 @@
 - 仍无 fast trace、无模块化拆分、无因果干预、无多跳/序列。
 
 下一步：fast trace 可训练化、模块化拆分对照与因果干预。
+
+## 11　第四轮结果（E22，可训练 fast trace）
+
+见 [E22 报告](memsoul-2.0-experiment-22-fasttrace-training.md)。
+
+- A、gate、eta、shared/local/h 混合、h 衰减全部联合训练；
+- 训练后 local+h exception 1.000，base 1.000；初始 0.058；
+- fast-only（eta=0）延迟 3 步 exception 0.000，slow-only（mix_h=0）1.000；\(\lambda\approx0.447\)、mix_h≈0.642；
+- 说明当前 one-hop 任务上 h 可训练但冗余；需要 fast-only 瞬态线索任务才能验证独立作用。

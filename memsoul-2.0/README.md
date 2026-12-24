@@ -28,6 +28,7 @@
 - [激活系统能力验证与设计稿](../../docs/zh-CN/memsoul-2.0-activation-core-validation.md) 与 [E19 联合能力探针](../../docs/zh-CN/memsoul-2.0-experiment-19-joint-capability.md)。
 - [E20 ActivationCore v0：内部动力学元训练](../../docs/zh-CN/memsoul-2.0-experiment-20-meta-dynamics.md)。
 - [E21 联合训练共享 A 与内部动力学](../../docs/zh-CN/memsoul-2.0-experiment-21-joint-dynamics.md)。
+- [E22 可训练 fast trace 与快慢消融](../../docs/zh-CN/memsoul-2.0-experiment-22-fasttrace-training.md)。
 
 ## 计划中的代码布局
 
