@@ -1,0 +1,55 @@
+{
+  "seed": 2,
+  "config": {
+    "seed": 2,
+    "train_episodes": 80,
+    "test_episodes": 40,
+    "horizon": 40,
+    "noise": 0.05,
+    "ridge": 0.01,
+    "hidden": 16,
+    "warmup_epochs": 200,
+    "warmup_lr": 0.05,
+    "router_epochs": 100,
+    "router_lr": 0.05,
+    "joint_epochs": 100,
+    "expert_lr": 0.001,
+    "output": "experiments/results/exp37_curriculum_seed2.json"
+  },
+  "after_router": {
+    "oracle": {
+      "all_mse": 0.041405946016311646,
+      "context_acc": null
+    },
+    "learned_router": {
+      "all_mse": 0.04165269434452057,
+      "context_acc": 0.998125
+    },
+    "no_memory": {
+      "all_mse": 0.06717080622911453,
+      "context_acc": null
+    },
+    "shared": {
+      "all_mse": 0.06584583967924118,
+      "context_acc": null
+    }
+  },
+  "after_joint": {
+    "oracle": {
+      "all_mse": 0.03316522389650345,
+      "context_acc": null
+    },
+    "learned_router": {
+      "all_mse": 0.0691136047244072,
+      "context_acc": 0.375
+    },
+    "no_memory": {
+      "all_mse": 0.06428530067205429,
+      "context_acc": null
+    },
+    "shared": {
+      "all_mse": 0.06584583967924118,
+      "context_acc": null
+    }
+  }
+}

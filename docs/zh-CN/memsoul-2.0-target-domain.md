@@ -75,4 +75,5 @@ Mem-soul 2.0 的激活系统假设主要服务于：
 - E34 已完成：raw state/action 历史 router（去掉 per-expert error 特征）；MSE 0.0444、context acc 90.0%，但比 E33 更不稳定；见 [E34](memsoul-2.0-experiment-34-raw-router.md)。
 - E35 已完成：joint experts+router；random-init 不能分化 experts（oracle MSE 0.157），ridge-init 反而比 E34 冻结 experts 差（0.0541/0.669 vs 0.0444/0.900）；见 [E35](memsoul-2.0-experiment-35-joint-experts.md)。
 - E36 已完成：load-balance/diversity 辅助损失，仍不能打破 expert 对称性（oracle MSE 0.1598，learned 0.0564/0.423）；见 [E36](memsoul-2.0-experiment-36-joint-aux.md)。
-- 下一步需要：EM/curriculum/部分监督；提高 raw router 稳定性、更长/非均匀切换、传感器噪声/失效、非线性/高维任务、更强闭环任务与基线。
+- E37 已完成：supervised expert warmup + hidden raw router；Stage 2 0.0379/0.931，小学习率 joint 仍退化到 0.0602/0.680；见 [E37](memsoul-2.0-experiment-37-curriculum.md)。
+- 下一步需要：EM/交替训练、限制 expert 更新、漂移检测；更高稳定性/非线性/高维、噪声/失效、闭环、多任务、更强基线。

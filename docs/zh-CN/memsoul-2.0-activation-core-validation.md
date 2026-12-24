@@ -239,3 +239,12 @@
 - seed0 网格：更强 λ_bal/λ_div 使 oracle 升到 0.258、context acc 降到 0.205；
 - 辅助损失没有让专家分化；gate 均匀不等于 expert 专化；
 - 仍需 EM/curriculum/部分监督或可辨识性机制。
+
+## 26　连续世界第十轮（E37，curriculum）
+
+见 [E37 报告](memsoul-2.0-experiment-37-curriculum.md)。
+
+- Stage 1 expert 用 mode 标签梯度 supervised warmup；Stage 2 冻结 expert、训练 raw router；
+- Stage 2 0.0379/0.931；E34 ridge+router 0.0444/0.900；E33 error-input router 0.0370/0.930；
+- Stage 3 小学习率 joint 仍退化到 0.0602/0.680；
+- 收窄：有监督 warmup + 冻结 experts 的 curriculum 可行；仅预测 MSE 的 joint 训练不稳定。
