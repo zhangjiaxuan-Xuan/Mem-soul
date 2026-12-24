@@ -19,6 +19,7 @@
 - [相关工作与创新点定位](../../docs/zh-CN/related-work-activation-state-memory.md)：文献图谱、定位、baseline 与实验矩阵。
 - [研究 goal 与最小实验](../../docs/zh-CN/memsoul-2.0-research-goal.md)：第一阶段实验契约、判据和里程碑。
 - [长期实验与结构设计计划](../../docs/zh-CN/memsoul-2.0-long-term-experiment-plan.md)：从 A/B 到多头/Transformer、多跳/序列、结构迭代的完整实验计划。
+- [Level-1.5 放大验证计划](../../docs/zh-CN/memsoul-2.0-scale-up-plan.md)：更大合成任务 + 小型 Transformer/MoT-like 门控注意力的下一阶段计划。
 
 ## 计划中的代码布局
 
