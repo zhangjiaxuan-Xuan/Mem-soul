@@ -1,0 +1,32 @@
+{
+  "seed": 4,
+  "config": {
+    "seed": 4,
+    "train_episodes": 80,
+    "test_episodes": 40,
+    "horizon": 40,
+    "noise": 0.05,
+    "ridge": 0.01,
+    "epochs": 100,
+    "lr": 0.05,
+    "output": "experiments/results/exp29_cont_ft_seed4.json"
+  },
+  "lambda": 0.8330329060554504,
+  "beta": 5.336094379425049,
+  "oracle": {
+    "all_mse": 0.024957051500678062,
+    "no_cue_mse": 0.024751489982008934
+  },
+  "fast_trace": {
+    "all_mse": 0.022938022390007973,
+    "no_cue_mse": 0.02243509702384472
+  },
+  "no_memory": {
+    "all_mse": 0.04002603515982628,
+    "no_cue_mse": 0.04358771815896034
+  },
+  "shared": {
+    "all_mse": 0.04210278391838074,
+    "no_cue_mse": 0.040772370994091034
+  }
+}

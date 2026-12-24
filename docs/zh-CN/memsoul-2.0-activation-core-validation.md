@@ -168,3 +168,12 @@
 - online local（只更新活跃专家）pre/post MSE 0.0119/0.0210；
 - shared online 0.0672/0.0455；local 明显更好；
 - 这是连续世界/机器人方向的第一版最小验证；尚未加入 fast trace、隐藏 context、闭环控制。
+
+## 18　连续世界第二轮（E29，瞬态 cue + fast trace）
+
+见 [E29 报告](memsoul-2.0-experiment-29-continuous-fast-trace.md)。
+
+- 连续切换线性动力学；context 只在 segment 起点给 one-hot cue，之后消失；
+- fast trace gate 训练 \(\lambda≈0.835,\beta≈5.36\)；
+- fast trace 的 no-cue MSE 0.0310 ≈ oracle 0.0315；no-memory 0.0660、shared 0.0627；
+- 说明 fast trace 可以在连续世界中承载隐藏 context；仍无 local 在线更新/闭环/漂移。
