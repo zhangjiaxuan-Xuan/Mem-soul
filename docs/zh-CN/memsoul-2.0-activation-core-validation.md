@@ -100,21 +100,22 @@
 
 下一步：fast trace 可训练化、模块化拆分对照与因果干预。
 
-## 11　第四轮结果（E22，可训练 fast trace）
+## 11　第四轮结果（E22，可训练 fast trace；修正版）
 
 见 [E22 报告](memsoul-2.0-experiment-22-fasttrace-training.md)。
 
 - A、gate、eta、shared/local/h 混合、h 衰减全部联合训练；
-- 训练后 local+h exception 1.000，base 1.000；初始 0.058；
-- fast-only（eta=0）延迟 3 步 exception 0.000，slow-only（mix_h=0）1.000；\(\lambda\approx0.447\)、mix_h≈0.642；
-- 说明当前 one-hop 任务上 h 可训练但冗余；需要 fast-only 瞬态线索任务才能验证独立作用。
+- 初始与训练后 local+h 都 1.000；
+- 延迟 3 步消融：fast-only 0.377、slow-only 0.598、local+h 1.000；两者互补；
+- 学到 \(\lambda\approx0.732\)、mix_h≈1.439、mix_local≈1.363；
+- 初版“h 冗余”是整行置 1 的 bug；修正为只重置目标边后，h 有独立作用。
 
-## 12　第五轮结果（E23，fast-only 探针）
+## 12　第五轮结果（E23，fast-only 探针；修正版）
 
 见 [E23 报告](memsoul-2.0-experiment-23-fast-only.md)。
 
 - 关闭 local，仅用 shared A + h + gate 训练/评估；
-- learned exception accuracy 在 delay 0/1/3/5/10 为 0.028/0.031/0.024/0.003/0.000；base 1.000；
-- 手动高 h（mix_h=10, lambda=1）也只有 ≈0.038；
-- 结论：**additive h 不能独立覆盖强共享先验**；fast trace 需要 reset/override/竞争机制，不只是加到 logits；
-- 这是关键的反例，驱动下一步计算逻辑 v1。
+- learned exception accuracy 在 delay 0/1/3/5/10 为 0.989/0.972/0.958/0.777/0.059；base 1.000；
+- no-h 0.000；手动高 h 1.000；
+- 修正后 additive h 在短延迟可独立承载新例外；初版“无法覆盖”是整行重置 bug；
+- 训练 delay3 后 delay10 衰减到 0.06，体现短时窗口 trade-off。

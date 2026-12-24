@@ -85,20 +85,19 @@ def forward(E, A, s, t, h, theta, T, mix_shared, mix_h):
     return gate / (gate.sum(dim=-1, keepdim=True) + 1e-8)
 
 
-def reset_rows(tensor, s, t, k, n, value=1.0):
-    flat = tensor.view(-1, n)
-    idx = s * k + t
-    rows = tensor[s, t]
-    add = torch.ones_like(rows) * value - rows
-    upd = torch.index_add(torch.zeros_like(flat), 0, idx, add)
-    return (flat + upd).view(n, k, n)
+def reset_edges(tensor, s, t, y, k, n, value=1.0):
+    flat = tensor.reshape(-1)
+    idx = (s * k + t) * n + y
+    add = torch.zeros_like(flat)
+    add = torch.index_add(add, 0, idx, value - flat[idx])
+    return (flat + add).view(n, k, n)
 
 
 def episode_forward(E, A, params, sup, base, delay, n, k):
     theta, T, mix_shared, mix_h, lam = params
     s_sup, t_sup, y_sup, s_base, t_base, y_base = sup + base
     h = torch.zeros(n, k, n)
-    h = reset_rows(h, s_sup, t_sup, k, n, 1.0)
+    h = reset_edges(h, s_sup, t_sup, y_sup, k, n, 1.0)
     if delay > 0:
         h = h * (lam.view(1, k, 1) ** delay)
     p_exc = forward(E, A, s_sup, t_sup, h, theta, T, mix_shared, mix_h)

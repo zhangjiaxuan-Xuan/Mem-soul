@@ -27,69 +27,69 @@
     "output": "experiments/results/exp23_fast_only_seed1.json"
   },
   "delay0": {
-    "initial_exception_acc": 0.0,
+    "initial_exception_acc": 1.0,
     "initial_base_acc": 1.0,
-    "learned_exception_acc": 0.034375,
+    "learned_exception_acc": 1.0,
     "learned_base_acc": 1.0
   },
   "delay1": {
-    "initial_exception_acc": 0.0,
+    "initial_exception_acc": 1.0,
     "initial_base_acc": 1.0,
-    "learned_exception_acc": 0.015625,
+    "learned_exception_acc": 1.0,
     "learned_base_acc": 1.0
   },
   "delay3": {
-    "initial_exception_acc": 0.0,
+    "initial_exception_acc": 0.815625,
     "initial_base_acc": 1.0,
-    "learned_exception_acc": 0.01875,
+    "learned_exception_acc": 1.0,
     "learned_base_acc": 1.0
   },
   "delay5": {
-    "initial_exception_acc": 0.0,
+    "initial_exception_acc": 0.6625,
     "initial_base_acc": 1.0,
-    "learned_exception_acc": 0.0,
+    "learned_exception_acc": 0.834375,
     "learned_base_acc": 1.0
   },
   "delay10": {
-    "initial_exception_acc": 0.0,
+    "initial_exception_acc": 0.053125,
     "initial_base_acc": 1.0,
-    "learned_exception_acc": 0.0,
+    "learned_exception_acc": 0.053125,
     "learned_base_acc": 1.0
   },
   "no_h_ablation": {
     "exception_acc": 0.0
   },
   "manual_high_h": {
-    "exception_acc": 0.028125
+    "exception_acc": 1.0
   },
   "theta": [
-    0.8816972970962524,
-    0.9291428923606873,
-    0.857530415058136,
-    0.9316617846488953
+    0.7320453524589539,
+    0.7398195862770081,
+    0.7377697229385376,
+    0.7436479926109314
   ],
   "T": [
-    0.024469435214996338,
-    0.024647830054163933,
-    0.02407456748187542,
-    0.024416247382760048
+    0.01910129003226757,
+    0.018691064789891243,
+    0.01832578517496586,
+    0.018987685441970825
   ],
   "mix_shared": [
-    1.5345579385757446,
-    1.5684442520141602,
-    1.5358805656433105,
-    1.5276926755905151
+    1.0544683933258057,
+    1.0749508142471313,
+    1.0755280256271362,
+    1.079775094985962
   ],
   "mix_h": [
-    1.6776822805404663,
-    1.3562231063842773,
-    1.722999095916748,
-    1.7518033981323242
+    1.9482643604278564,
+    1.9384031295776367,
+    1.8816180229187012,
+    1.9006073474884033
   ],
   "lambda": [
-    0.7909677624702454,
-    0.7163676619529724,
-    0.7977626323699951,
-    0.8020343780517578
+    0.8344405293464661,
+    0.8324205279350281,
+    0.8240355849266052,
+    0.8266735076904297
   ]
 }

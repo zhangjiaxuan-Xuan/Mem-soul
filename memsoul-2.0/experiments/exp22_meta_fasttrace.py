@@ -101,10 +101,12 @@ def add_rows(tensor, s, t, values, k, n):
     return (flat + add).view(n, k, n)
 
 
-def reset_rows(tensor, s, t, k, n, value=1.0):
-    rows = tensor[s, t]
-    add = torch.ones_like(rows) * value - rows
-    return add_rows(tensor, s, t, add, k, n)
+def reset_edges(tensor, s, t, y, k, n, value=1.0):
+    flat = tensor.reshape(-1)
+    idx = (s * k + t) * n + y
+    add = torch.zeros_like(flat)
+    add = torch.index_add(add, 0, idx, value - flat[idx])
+    return (flat + add).view(n, k, n)
 
 
 def episode_forward(E, A, params, sup, base, inner, delay, n, k):
@@ -117,7 +119,7 @@ def episode_forward(E, A, params, sup, base, inner, delay, n, k):
         delta = F.one_hot(y_sup, num_classes=n).to(p.dtype) - p
         local = add_rows(local, s_sup, t_sup, eta[t_sup, None] * delta, k, n)
         h = h * lam.view(1, k, 1)
-        h = reset_rows(h, s_sup, t_sup, k, n, 1.0)
+        h = reset_edges(h, s_sup, t_sup, y_sup, k, n, 1.0)
     if delay > 0:
         h = h * (lam.view(1, k, 1) ** delay)
     p_exc = forward(E, A, s_sup, t_sup, local, h, theta, T, mix_shared, mix_local, mix_h)
