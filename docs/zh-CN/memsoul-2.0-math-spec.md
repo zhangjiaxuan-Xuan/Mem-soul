@@ -398,3 +398,59 @@ G_{i;j,k}(t)=\sigma\!\left(\frac{\ell^{\mathrm{eff}}_{i;j,k}(t)-\theta}{T}\right
 - 不把“外部查表”当作模型能力；外部查表只作为上界对照。
 - 不预先宣称“本原语已被证明”；E1 是探索性验证，结果可能失败并需要改构造。
 - 所有候选函数形式、重置规则、类型维和门控位置都是可调设计；本文固定的是逻辑闭环与实验的因果判据。
+
+## 8　Level-1 定稿规格（M5）
+
+### 8.1 推荐构造
+
+固定概念表征 \(E\)，不训练或新增表征。对类型 \(k\)，共享双线性算子 \(A_k\) 给出
+
+\[
+\ell^{\mathrm{shared}}_{i;j,k}=\langle A_k E_i,E_j\rangle ,
+\]
+
+推理时的有效 logit 为
+
+\[
+\ell^{\mathrm{eff}}_{i;j,k}(t)
+=
+\ell^{\mathrm{shared}}_{i;j,k}
++\ell^{\mathrm{local}}_{i;j,k}
++h_{i;j,k}(t),
+\qquad
+G=\sigma\!\left(\frac{\ell^{\mathrm{eff}}-\theta}{T}\right),
+\]
+
+再按 top-\(m\) 截断、归一化得到 \(p\)。共享 \(A_k\) 由反向传播初始化后冻结；推理期只更新逐边 \(\ell^{\mathrm{local}}\) 和快痕迹 \(h\)。快痕迹采用 timer：激活置 1，否则按 \(\lambda_h\) 衰减；再次激活重置。
+
+### 8.2 推荐默认值
+
+| 项 | 推荐 |
+|---|---|
+| 头数 | 单头（B）；仅多关系/多目标/多跳时考虑 B-MH |
+| 类型共享 | 类型私有 \(A_k\)；tie-types 会失败（0.25 vs 1.00） |
+| bias | 无（带 bias 过拟合：0.10 vs 1.00） |
+| 多跳/组合 | hard top-1，或 \(T\le0.1\) 的 top-\(m\)；避免 top-4/T=0.2 |
+| 单跳 | top-4、\(T\le0.1\) 可工作；top-1 置信度最高 |
+| \(\theta\) | 0.5 左右；0 会使门控失效 |
+| 局部更新 | delta；target-only Hebbian 在当前任务等价 |
+| 快痕迹 | timer；\(\lambda_h\) 按窗口选择（10/50/100 步约 0.8–0.9/0.95/0.99） |
+| weight decay | 当前任务无需；强正则伤害共享算子 |
+| 外部表 | 仅作上界/下限对照，不作主模型 |
+
+### 8.3 定稿判据与边界
+
+- 支持：共享算子泛化（B vs A）、局部学习/不写入/路径消融、类型维度、多跳 hard 组合、快痕迹 timer、容量 M≤8 的局部增量（E1–E14）。
+- 收窄：多头不是单关系默认；硬 top-1 路由脆；top-4/T=0.2 不适合多跳；共享单头容量在 M>4 饱和；TTT/Titans-like 共享 fast-weight 有干扰。
+- 未覆盖：自然任务/真实 Transformer 深度堆叠、Level 2/3、完整 PathNet/HAT/RigL、跨类型/冲突目标、M>8。
+- 结论限定：这是 Level-1 合成任务的可行性验证，不是原语的普遍证明；不写论文，短/长记忆与三系统仍归 mem-info。
+
+### 8.4 阶段状态
+
+- M0 原语/数学规格：完成。
+- M1 B-MH：完成（B 仍为默认）。
+- M2 B-R 多跳：完成（hard 路径可组合）。
+- M3 结构扫描：完成（gate/type/bias/局部规则/快痕迹）。
+- M4 尺度/干扰/baseline：完成（含已声明的结构 analog 与限制）。
+- M5 最终实验报告：`memsoul-2.0-final-report.md`。
+- M6 决策：保留 B 为 Level-1 最小构造；后续进入真实架构/自然任务时另立目标。

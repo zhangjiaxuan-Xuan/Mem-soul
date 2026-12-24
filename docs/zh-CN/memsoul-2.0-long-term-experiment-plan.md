@@ -19,6 +19,8 @@
 - M4 继续：硬路由/外部查表见 [E12](memsoul-2.0-experiment-12-hard-router-lookup.md)；完整 PathNet/HAT/RigL 未复现，覆盖的是结构 analog。
 - M4 继续：容量上限 M=5–8 见 [E13](memsoul-2.0-experiment-13-capacity8.md)。
 - M4 完成（含 caveat）：bias/正则扫描见 [E14](memsoul-2.0-experiment-14-regularization.md)；完整 PathNet/HAT/RigL 与冲突目标作为限制记录。
+- M5 完成：[最终实验报告](memsoul-2.0-final-report.md)；[数学规格](memsoul-2.0-math-spec.md) 已写入 Level-1 定稿规格。
+- M6 决策：保留 B（单头、类型私有、无 bias、逐边局部修正、timer 快痕迹）为当前最小构造；后续真实架构/自然任务另立 goal。
 
 ## 1　范围与边界
 
@@ -95,8 +97,8 @@
 | M2 | 多跳/序列 B-R（已完成） | 多跳任务、路径消融、报告 |
 | M3 | 门控/类型/bias/局部规则/快痕迹扫描（已完成） | 结构消融表、最佳设定 |
 | M4 | 尺度与 baseline（尺度/例外、Hebbian/dense/top1/MoT、多目标/容量 M=1–8、TTT/Titans-like、硬路由/外部查表、bias/正则已做；完整 PathNet/HAT/RigL 与冲突目标作为限制） | 5-seed 汇总、公平对比 |
-| M5 | 定稿规格与完整实验报告 | 文档、代码、结果归档 |
-| M6 | 决策 | 支持/收窄/失败，以及下一阶段建议（论文另议） |
+| M5 | 定稿规格与完整实验报告（已完成：最终报告 + 数学规格定稿） | 文档、代码、结果归档 |
+| M6 | 决策（已完成：保留 B，记录收窄/限制） | 支持/收窄/失败，以及下一阶段建议（论文另议） |
 
 ## 5　停止条件与决策
 
