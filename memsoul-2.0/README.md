@@ -24,6 +24,7 @@
 - [Level-1.5 S2 多跳/序列报告](../../docs/zh-CN/memsoul-2.0-experiment-16-multihop-scale.md)：N=128,K=16,d=32 下 L≤16 的路径组合。
 - [Level-1.5 S3 小型 Transformer/MoT 报告](../../docs/zh-CN/memsoul-2.0-experiment-17-tiny-transformer.md)：固定 embedding 的 dense/稀疏/MoE 对照。
 - [Level-1.5 最终报告](../../docs/zh-CN/memsoul-2.0-level1.5-report.md)：S1–S4 汇总、放大 baseline 与最终结论。
+- [激活系统设计哲学与研究方向](../../docs/zh-CN/memsoul-2.0-design-philosophy.md)：下一阶段总纲：激活系统作为计算核心、训练涌现分工、简洁优雅、循环优化。
 
 ## 计划中的代码布局
 
