@@ -25,6 +25,7 @@
 - [Level-1.5 S3 小型 Transformer/MoT 报告](../../docs/zh-CN/memsoul-2.0-experiment-17-tiny-transformer.md)：固定 embedding 的 dense/稀疏/MoE 对照。
 - [Level-1.5 最终报告](../../docs/zh-CN/memsoul-2.0-level1.5-report.md)：S1–S4 汇总、放大 baseline 与最终结论。
 - [激活系统设计哲学与研究方向](../../docs/zh-CN/memsoul-2.0-design-philosophy.md)：下一阶段总纲：激活系统作为计算核心、训练涌现分工、简洁优雅、循环优化。
+- [目标域：实时世界模型与机器人](../../docs/zh-CN/memsoul-2.0-target-domain.md)：连续输入、闭环、低延迟；明确不等同于 LLM/VLM token 上下文。
 - [激活系统能力验证与设计稿](../../docs/zh-CN/memsoul-2.0-activation-core-validation.md) 与 [E19 联合能力探针](../../docs/zh-CN/memsoul-2.0-experiment-19-joint-capability.md)。
 - [E20 ActivationCore v0：内部动力学元训练](../../docs/zh-CN/memsoul-2.0-experiment-20-meta-dynamics.md)。
 - [E21 联合训练共享 A 与内部动力学](../../docs/zh-CN/memsoul-2.0-experiment-21-joint-dynamics.md)。
