@@ -1,0 +1,47 @@
+{
+  "seed": 4,
+  "config": {
+    "seed": 4,
+    "train_episodes": 80,
+    "test_episodes": 20,
+    "horizon": 40,
+    "noise": 0.05,
+    "ridge": 0.01,
+    "epochs": 100,
+    "lr": 0.05,
+    "eta": 0.05,
+    "output": "experiments/results/exp31_closed_loop_seed4.json"
+  },
+  "lambda": 0.8342181444168091,
+  "beta": 5.406652450561523,
+  "oracle": {
+    "pre_state_cost": 0.03398676961660385,
+    "post_state_cost": 0.00973748229444027,
+    "action_energy": 0.19124162197113037,
+    "final_state_cost": 0.006833220832049847
+  },
+  "fast_frozen": {
+    "pre_state_cost": 0.03357861936092377,
+    "post_state_cost": 0.019460275769233704,
+    "action_energy": 0.1940053552389145,
+    "final_state_cost": 0.010107370093464851
+  },
+  "fast_local": {
+    "pre_state_cost": 0.039479561150074005,
+    "post_state_cost": 0.015196439810097218,
+    "action_energy": 0.18810787796974182,
+    "final_state_cost": 0.009512955322861671
+  },
+  "no_memory": {
+    "pre_state_cost": 0.06212973594665527,
+    "post_state_cost": 0.03113853931427002,
+    "action_energy": 0.16566602885723114,
+    "final_state_cost": 0.027558084577322006
+  },
+  "shared_online": {
+    "pre_state_cost": 0.0669674277305603,
+    "post_state_cost": 0.04236452281475067,
+    "action_energy": 0.22817932069301605,
+    "final_state_cost": 0.02648559771478176
+  }
+}

@@ -186,3 +186,12 @@
 - fast_local pre/post MSE 0.0160/0.0205；oracle_local 0.0156/0.0189；
 - no-memory 0.0553/0.0633；shared online 0.0602/0.0505；
 - 连续世界中同时展示计算/记忆/学习/路由/快痕迹；仍无闭环/真实机器人。
+
+## 20　连续世界第四轮（E31，闭环控制）
+
+见 [E31 报告](memsoul-2.0-experiment-31-closed-loop.md)。
+
+- 用模型预测做一步控制；context cue + fast trace；中段 drift；
+- oracle pre/post 0.0263/0.0113；fast_frozen 0.0267/0.0259；fast_local 0.0292/0.0235；
+- no_memory 0.0403/0.0293；shared_online 0.0458/0.0266；
+- 闭环可工作；fast trace 重要；local 在闭环中的收益较小（误差信号/状态被压小）；仍是简化线性探针。

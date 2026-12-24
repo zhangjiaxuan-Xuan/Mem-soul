@@ -38,6 +38,7 @@
 - [E28 连续世界探针：切换线性动力学与在线局部适应](../../docs/zh-CN/memsoul-2.0-experiment-28-continuous-world.md)。
 - [E29 连续世界瞬态 cue 与 fast trace](../../docs/zh-CN/memsoul-2.0-experiment-29-continuous-fast-trace.md)。
 - [E30 连续世界 fast trace + online local + 漂移](../../docs/zh-CN/memsoul-2.0-experiment-30-continuous-local-fast.md)。
+- [E31 连续世界闭环控制](../../docs/zh-CN/memsoul-2.0-experiment-31-closed-loop.md)。
 
 ## 计划中的代码布局
 
