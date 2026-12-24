@@ -1,0 +1,80 @@
+{
+  "seed": 0,
+  "config": {
+    "seed": 0,
+    "n_concepts": 32,
+    "n_types": 4,
+    "embedding_dim": 8,
+    "test_frac": 0.3,
+    "top_m": 4,
+    "theta": 0.5,
+    "temperature": 0.1,
+    "epochs": 500,
+    "lr": 0.02,
+    "meta_iters": 300,
+    "meta_lr": 0.01,
+    "inner_steps": 1,
+    "train_delay": 3,
+    "eval_delays": [
+      0,
+      3,
+      5,
+      10
+    ],
+    "n_support": 16,
+    "n_base": 16,
+    "eval_episodes": 20,
+    "output": "experiments/results/exp24_split_seed0.json"
+  },
+  "delay0": {
+    "initial_exception_acc": 0.0,
+    "initial_base_acc": 1.0,
+    "learned_exception_acc": 1.0,
+    "learned_base_acc": 1.0,
+    "learned_router_memory": 0.5321666568517684
+  },
+  "delay3": {
+    "initial_exception_acc": 0.0,
+    "initial_base_acc": 1.0,
+    "learned_exception_acc": 1.0,
+    "learned_base_acc": 1.0,
+    "learned_router_memory": 0.5354691863059997
+  },
+  "delay5": {
+    "initial_exception_acc": 0.0,
+    "initial_base_acc": 1.0,
+    "learned_exception_acc": 1.0,
+    "learned_base_acc": 1.0,
+    "learned_router_memory": 0.5334902375936508
+  },
+  "delay10": {
+    "initial_exception_acc": 0.0,
+    "initial_base_acc": 1.0,
+    "learned_exception_acc": 1.0,
+    "learned_base_acc": 1.0,
+    "learned_router_memory": 0.5218856036663055
+  },
+  "n_trainable": 68,
+  "eta": [
+    1.1049596071243286,
+    1.1269327402114868,
+    1.137290358543396,
+    1.111572504043579
+  ],
+  "lambda": [
+    0.8634623289108276,
+    0.8630067706108093,
+    0.8654385805130005,
+    0.862054169178009
+  ],
+  "no_local_ablation": {
+    "exception_acc": 0.0,
+    "base_acc": 1.0,
+    "router_memory": 0.23898198679089547
+  },
+  "no_h_ablation": {
+    "exception_acc": 1.0,
+    "base_acc": 1.0,
+    "router_memory": 0.4875357896089554
+  }
+}

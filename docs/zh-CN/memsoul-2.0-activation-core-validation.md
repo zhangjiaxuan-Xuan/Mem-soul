@@ -119,3 +119,13 @@
 - no-h 0.000；手动高 h 1.000；
 - 修正后 additive h 在短延迟可独立承载新例外；初版“无法覆盖”是整行重置 bug；
 - 训练 delay3 后 delay10 衰减到 0.06，体现短时窗口 trade-off。
+
+## 13　第六轮结果（E24，模块化拆分对照）
+
+见 [E24 报告](memsoul-2.0-experiment-24-split-control.md)。
+
+- 独立 compute/memory/fast gates + input-dependent router；local 更新 memory 模块自身输出 \(p_M\)；
+- 拆分版在 delay 0/3/5/10 都 exception 1.000、base 1.000；no-local 0.000，no-h 1.000；
+- router memory ≈0.52；h 未被 split router 使用；
+- 结论：**统一 gate 不是必要条件**；激活系统能端到端实现四角色，但“必须共享同一 gate”的强主张不成立；
+- 参数预算未严格对齐（split 动态参数 68，unified E22 训练 A 时约 284），需要下一轮匹配对照。
