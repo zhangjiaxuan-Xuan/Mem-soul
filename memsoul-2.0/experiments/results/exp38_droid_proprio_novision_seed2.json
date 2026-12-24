@@ -1,0 +1,14 @@
+{
+  "n_train_episodes": 80,
+  "n_test_episodes": 20,
+  "n_train_steps": 24449,
+  "n_test_steps": 7663,
+  "feature_dim": 22,
+  "persistence_mse": 0.034633953124284744,
+  "frozen_ridge_mse": 0.027763886377215385,
+  "online_local_mse": 0.0277703870087862,
+  "eta": 0.0001,
+  "ridge": 1.0,
+  "seed": 2,
+  "use_vision": false
+}

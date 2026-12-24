@@ -46,6 +46,8 @@
 - [E35 joint experts + router：失败与收窄](../../docs/zh-CN/memsoul-2.0-experiment-35-joint-experts.md)。
 - [E36 辅助损失仍未打破 expert 对称性](../../docs/zh-CN/memsoul-2.0-experiment-36-joint-aux.md)。
 - [E37 supervised expert warmup + hidden router curriculum](../../docs/zh-CN/memsoul-2.0-experiment-37-curriculum.md)。
+- [E38 DROID 真实机器人视觉数据在线局部适应](../../docs/zh-CN/memsoul-2.0-experiment-38-droid-proprio.md)。
+- [E39 DROID 真实机器人视觉未来预测](../../docs/zh-CN/memsoul-2.0-experiment-39-droid-visual-world.md)。
 
 ## 计划中的代码布局
 

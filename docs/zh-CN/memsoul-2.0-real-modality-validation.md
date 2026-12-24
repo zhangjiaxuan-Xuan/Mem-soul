@@ -119,7 +119,9 @@
 ## 7　当前状态
 
 - 旧 goal 已暂停；已创建新的真实模态验证 goal（`goal-58a185d3-913a-4f65-b077-99f5513e4c6d`，128 轮）；
-- 尚未开始真实模态实验；本地 DROID/OXE 可用，但 Emu3p5 缺 TensorFlow/TFDS；音频缺 librosa；
+- 已建立真实机器人数据缓存：DROID droid_100 的 64×64 视觉/腕视/本体/动作；并用冻结 ResNet18 提取特征；
+- E38（next-proprio）与 E39（next-vision）已完成：online local 在视觉+本体上有效，但冻结 ResNet + 线性模型没有超过 persistence/无视觉版本；
+- 本地 DROID/OXE 可用；OXE/DROID 的 TFDS 可由 `/home/x/Xcode/New-IL/.venv` 读取；音频/触觉数据尚需下载；
 - P0 下一步：
   1. 准备 TF/TFDS 环境并加载 DROID droid_100 的视觉+本体+动作字段；
   2. 下载 ESC-50 并实现固定 log-mel 特征；

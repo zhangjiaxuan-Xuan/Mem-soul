@@ -248,3 +248,22 @@
 - Stage 2 0.0379/0.931；E34 ridge+router 0.0444/0.900；E33 error-input router 0.0370/0.930；
 - Stage 3 小学习率 joint 仍退化到 0.0602/0.680；
 - 收窄：有监督 warmup + 冻结 experts 的 curriculum 可行；仅预测 MSE 的 joint 训练不稳定。
+
+## 27　真实机器人数据第一轮（E38，DROID next-proprio）
+
+见 [E38 报告](memsoul-2.0-experiment-38-droid-proprio.md)。
+
+- DROID droid_100（100 episodes）；冻结 ResNet18 vision+wrist 特征 + proprio + action → next proprio；
+- 5 seeds：persistence 0.03487；frozen ridge 0.03295；online local 0.03098；
+- 去掉视觉后 frozen 0.02852、online 0.02854：当前视觉特征对 next-proprio 没帮助；
+- 结论：真实机器人数据上 online local 有效，但“冻结 ResNet + 线性”不是好的视觉本体世界模型。
+
+## 28　真实机器人数据第二轮（E39，DROID next-vision）
+
+见 [E39 报告](memsoul-2.0-experiment-39-droid-visual-world.md)。
+
+- 目标：next exterior vision feature / 5-step visual delta；
+- next vision：persistence 0.01342；frozen 0.02180；online local 0.01621；
+- h5 delta：persistence 0.04550；frozen 0.11260；online local 0.06515；
+- online local 改善 frozen，但都没有超过 persistence；
+- 说明当前固定视觉特征 + 线性激活核心不足以建模真实视觉未来；需要更强表征/时序/非线性/多头或不同任务。

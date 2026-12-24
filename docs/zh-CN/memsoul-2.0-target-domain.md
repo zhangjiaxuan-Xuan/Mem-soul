@@ -84,4 +84,5 @@ Mem-soul 2.0 的激活系统假设主要服务于：
 - 本地已有 `/home/x/Xcode/data/robot_rlds/`：OXE 10 个真实机器人数据集（约 87G）+ DROID droid_100（约 2.1G）；
 - 已选定公开真实数据：视觉 OXE/DROID；音频 ESC-50；触觉/视觉 Touch and Go；多模态 RH20T 子集（视觉+音频+力/触觉+动作）；
 - 当前环境缺 TensorFlow/TFDS（OXE/DROID 的 RLDS/TFRecord 加载）与 librosa（音频特征），需要补充；
+- 已有 DROID 真实视觉/本体/动作缓存与冻结 ResNet18 特征；E38/E39 显示在线局部更新有效，但当前线性模型+冻结视觉特征在视觉未来预测上未超过 persistence。
 - 计划与边界见 [真实世界模态验证计划](memsoul-2.0-real-modality-validation.md)。
