@@ -284,3 +284,12 @@
 - next frame 5 seeds：persistence 0.73466；frozen 0.71318；online local 0.70711；
 - h5 delta：persistence 4.07628；frozen 3.79120；online local 3.58384；
 - 真实音频上固定特征+局部在线更新超过 persistence；与 DROID 视觉的失败形成对照。
+
+## 31　基础工作：无标签 EM（E42）
+
+见 [E42 报告](memsoul-2.0-experiment-42-em-experts.md)。
+
+- 无标签 EM（weighted ridge, γ=200）+ raw router；5 seeds；
+- oracle 真实 mode gate MSE 0.1562；router 0.0445、context acc 0.264；no-memory 0.0673；shared 0.0648；
+- EM 产生潜在分工但未恢复真实 mode；专家 MSE 0.1187；
+- 结论：EM 部分缓解平均化，但 hidden context 可辨识性未解决。

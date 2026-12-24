@@ -66,3 +66,7 @@
 - 当前 goal 已把优先级改为基础工作；
 - 关键失败记录：[E35](memsoul-2.0-experiment-35-joint-experts.md)、[E36](memsoul-2.0-experiment-36-joint-aux.md)、[E37](memsoul-2.0-experiment-37-curriculum.md)；
 - 真实数据结果：[E38](memsoul-2.0-experiment-38-droid-proprio.md)、[E39](memsoul-2.0-experiment-39-droid-visual-world.md)、[E40](memsoul-2.0-experiment-40-droid-mlp.md)、[E41](memsoul-2.0-experiment-41-audio-world.md)。
+
+## 6　基础实验进展
+
+- **E42（无标签 EM）**：无标签 EM 产生了潜在专家分工（raw router 0.0445 vs shared 0.0648），但未恢复真实 mode（oracle gate 0.1562，context acc 0.264）；说明预测能力与 mode 可辨识性不同。见 [E42](memsoul-2.0-experiment-42-em-experts.md)。

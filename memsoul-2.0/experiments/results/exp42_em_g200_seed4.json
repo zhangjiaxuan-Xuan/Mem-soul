@@ -1,0 +1,37 @@
+{
+  "seed": 4,
+  "config": {
+    "seed": 4,
+    "train_episodes": 80,
+    "test_episodes": 40,
+    "horizon": 40,
+    "noise": 0.05,
+    "ridge": 0.01,
+    "em_iters": 20,
+    "gamma": 200.0,
+    "router_epochs": 100,
+    "router_lr": 0.05,
+    "hidden": 16
+  },
+  "expert_mse": [
+    0.061607904732227325,
+    0.07577598839998245,
+    0.06666706502437592
+  ],
+  "oracle": {
+    "all_mse": 0.08074052631855011,
+    "context_acc": null
+  },
+  "router": {
+    "all_mse": 0.045323632657527924,
+    "context_acc": 0.311875
+  },
+  "no_memory": {
+    "all_mse": 0.04278012737631798,
+    "context_acc": null
+  },
+  "shared": {
+    "all_mse": 0.042102791368961334,
+    "context_acc": null
+  }
+}
