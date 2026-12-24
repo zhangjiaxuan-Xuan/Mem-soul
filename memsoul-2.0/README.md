@@ -39,6 +39,7 @@
 - [E29 连续世界瞬态 cue 与 fast trace](../../docs/zh-CN/memsoul-2.0-experiment-29-continuous-fast-trace.md)。
 - [E30 连续世界 fast trace + online local + 漂移](../../docs/zh-CN/memsoul-2.0-experiment-30-continuous-local-fast.md)。
 - [E31 连续世界闭环控制](../../docs/zh-CN/memsoul-2.0-experiment-31-closed-loop.md)。
+- [E32 无 cue 的隐藏 context 推断](../../docs/zh-CN/memsoul-2.0-experiment-32-hidden-context.md)。
 
 ## 计划中的代码布局
 

@@ -1,0 +1,37 @@
+{
+  "seed": 3,
+  "config": {
+    "seed": 3,
+    "train_episodes": 80,
+    "test_episodes": 40,
+    "horizon": 40,
+    "noise": 0.05,
+    "ridge": 0.01,
+    "epochs": 100,
+    "lr": 0.05,
+    "eta": 0.05,
+    "output": "experiments/results/exp32_hidden_ctx_seed3.json"
+  },
+  "gamma": 6.6509528160095215,
+  "alpha": 0.37942057847976685,
+  "oracle": {
+    "all_mse": 0.03381972014904022,
+    "context_acc": null
+  },
+  "filter": {
+    "all_mse": 0.08050720393657684,
+    "context_acc": 0.703125
+  },
+  "no_memory": {
+    "all_mse": 0.11525829136371613,
+    "context_acc": null
+  },
+  "shared": {
+    "all_mse": 0.08936550468206406,
+    "context_acc": null
+  },
+  "filter_local": {
+    "all_mse": 0.05878382548689842,
+    "context_acc": 0.381875
+  }
+}

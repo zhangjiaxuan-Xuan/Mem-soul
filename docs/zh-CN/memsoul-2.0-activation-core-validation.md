@@ -195,3 +195,12 @@
 - oracle pre/post 0.0263/0.0113；fast_frozen 0.0267/0.0259；fast_local 0.0292/0.0235；
 - no_memory 0.0403/0.0293；shared_online 0.0458/0.0266；
 - 闭环可工作；fast trace 重要；local 在闭环中的收益较小（误差信号/状态被压小）；仍是简化线性探针。
+
+## 21　连续世界第五轮（E32，无 cue 隐藏 context）
+
+见 [E32 报告](memsoul-2.0-experiment-32-hidden-context.md)。
+
+- 去掉 cue；fast trace 用 expert 预测误差更新 mode posterior；
+- oracle 0.0317；filter 0.0527（context acc 0.583）；no-memory 0.0678；shared 0.0568；
+- filter_local 0.0405，但 context acc 降至 0.461；
+- 说明误差 filter 只能部分推断隐藏 mode；学习与路由会互相干扰；当前 filter 仍手工结构。
