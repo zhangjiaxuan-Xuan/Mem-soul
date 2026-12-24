@@ -309,6 +309,29 @@ G_{i;j,k}(t)=\sigma\!\left(\frac{\ell^{\mathrm{eff}}_{i;j,k}(t)-\theta}{T}\right
 
 结构修正：默认使用 timer 的“激活即重置”语义；\(\lambda_h\) 作为显式窗口变量（10/50/100 步分别近似 0.8–0.9/0.95/0.99）；leaky 作为积分器候选，不作为默认。
 
+### 6.8 尺度与例外比例
+
+详见 [E7 报告](memsoul-2.0-experiment-07-scale.md)。在推荐设定 \(top_m=4,T=0.1\) 下：
+
+- \(N=16/32/64\)：one-hop 都 1.00；target_p 0.857/0.453/0.299；soft 2-hop 1.00/1.00/0.332（same），hard top-1 都 1.00；
+- \(K=2/4/8\)：当前指标不变；
+- \(d=4/8/16\)：one-hop 1.00/1.00/0.92；d=8 的多跳最好；d=16 出现静态泛化下降；
+- exception_frac=0/0.25/0.5/0.75：局部 exception 都可到 1.00；当前任务是每行单目标，尚未测试同一行多目标干扰。
+
+结构修正：N 增大时 soft 多跳需要更低温度或 hard/top-1；尺度参数与 gate 锐度耦合。d 需要与数据量/正则匹配。
+
+### 6.9 Hebbian/fast-weight baseline
+
+详见 [E8 报告](memsoul-2.0-experiment-08-hebbian-baseline.md)。同任务、同门控/局部修正：
+
+- B-backprop：one-hop 1.00、target_p 0.453；局部后 target_p 0.928/0.924；
+- B-Hebbian（按样本数归一化）：one-hop 0.89、target_p 0.290；局部后 target_p 0.968/0.968；
+- B-Hebbian raw：one-hop 0.51；说明尺度归一化必要；
+- B-dense/ top-1：one-hop 1.00；target_p 0.378 / 1.000；
+- B-MH type router：静态 0.85、局部后 1.00；A 表格：静态约 0.03。
+
+结论：Hebbian 外层积可作为共享算子的无梯度实现，局部修正仍是精度主来源；backprop B 的静态泛化更好。TTT/Titans-like、PathNet/HAT/RigL、独立外部查表、多目标干扰仍待做。
+
 ## 7　边界
 
 - 不研究新增神经元/连接（Level 3），不研究表征学习（Level 2）；短/长记忆分类与三系统对应归 mem-info。

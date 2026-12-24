@@ -141,6 +141,28 @@ E1 的判据（见 [数学规格第 4 节](memsoul-2.0-math-spec.md)）：
 
 结构修正：默认 timer 的“激活即重置”；λ_h 作为显式窗口变量；leaky 仅作积分器候选。
 
+### 5.7　尺度/例外比例结果（2026-12-24，5 seeds）
+
+详见 [E7 报告](memsoul-2.0-experiment-07-scale.md)：
+
+- N=16/32/64 one-hop 都 1.00；target_p 0.857/0.453/0.299；hard top-1 多跳都 1.00，soft 多跳 N=64 退化（0.332/0.681）；
+- K=2/4/8 不影响当前指标；
+- d=4/8/16 one-hop 1.00/1.00/0.92；d=8 多跳最好，d=16 静态泛化下降；
+- exception_frac 到 0.75 时局部 exception 仍 1.00；每行单目标，没有同源多目标干扰。
+
+结构修正：N 增大时 soft 多跳需要更低 T 或 top-1；尺度与 gate 锐度耦合。
+
+### 5.8　Hebbian/门控 baseline 结果（2026-12-24，5 seeds）
+
+详见 [E8 报告](memsoul-2.0-experiment-08-hebbian-baseline.md)：
+
+- 归一化 Hebbian：one-hop 0.89/0.290，局部后 1.00/1.00、target_p 0.968/0.968；
+- B-backprop：one-hop 1.00/0.453，局部后 target_p 0.928/0.924；
+- Hebbian raw：one-hop 0.51，说明归一化/尺度必要；
+- dense/top-1 target_p 0.378/1.000；B-MH type router 静态 0.85；A 静态约 0.03。
+
+结论：Hebbian 外层积是无梯度共享算子的可行 baseline；局部修正仍是精度主来源；backprop 的静态泛化更好。
+
 ## 6　当前约束
 
 - **固定神经元/表征**：Level 1 不训练 embedding、不新增概念。
