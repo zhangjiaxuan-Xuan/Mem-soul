@@ -71,3 +71,9 @@
 
 - **E42（无标签 EM）**：无标签 EM 产生了潜在专家分工（raw router 0.0445 vs shared 0.0648），但未恢复真实 mode（oracle gate 0.1562，context acc 0.264）；说明预测能力与 mode 可辨识性不同。见 [E42](memsoul-2.0-experiment-42-em-experts.md)。
 - **E43（HMM-EM）**：加入 sticky 时间先验后仍不能恢复真实 mode，router 0.0545/context 0.294，比 E42 更差；说明仅加时间平滑不够。见 [E43](memsoul-2.0-experiment-43-hmm-em.md)。
+
+## 7　环境与 GPU 约定
+
+- 项目使用独立 uv 虚拟环境 `.venv`，不使用全局 conda/python；
+- PyTorch CUDA 可用，所有训练/验证默认使用 GPU，并记录 `device`；
+- 环境与数据说明见 [项目环境与 GPU 约定](memsoul-2.0-environment.md)。
