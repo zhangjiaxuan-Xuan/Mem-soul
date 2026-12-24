@@ -317,3 +317,13 @@
 - addon 0.03239（43,924 params，paired 差 SE 0.00063，不显著）；
 - coded 0.03293（27,218 params）；activation-only E43 CPU 0.05452；
 - 结论：标准 Transformer 接近 oracle；activation FFN 替换无优势，add-on 多参数且不稳健，activation-only 尚未超过标准 Transformer。
+
+## 34　基础工作：因果 HMM filter 教师改善 router（E45，CPU）
+
+见 [E45 报告](memsoul-2.0-experiment-45-router-filter.md)。
+
+- 5 seeds CPU；E43 experts 固定，只用因果 HMM filter posterior 作为 router 辅助目标（λ=0.01）；
+- router MSE 0.05452→**0.03794**；matched context acc 0.736→0.874；
+- no-teacher 控制复现 E43（0.05452）；
+- 对比 E44 standard Transformer 0.03289、oracle 0.03171：activation-only 仍略低，但差距缩小；
+- 下一步需要验证教师/重启/训练预算，并继续拆分 experts、router、teacher 的贡献。

@@ -1,0 +1,7 @@
+{
+  "seed": 1,
+  "lambda_aux": 0.0,
+  "router_mse": 0.04730081930756569,
+  "raw_context_acc": 0.285,
+  "matched_context_acc": 0.46125
+}

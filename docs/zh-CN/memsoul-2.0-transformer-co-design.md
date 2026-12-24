@@ -119,3 +119,9 @@
 - activation-only E43（CPU）0.05452，仍未达到标准 Transformer。
 
 因此目前不能说 activation 是新的计算单元；下一步应先强化 activation-only，再谈替换/add-on。
+
+### E45 后更新
+
+- 因果 HMM filter 教师把 activation-only router 从 0.05452 改善到 0.03794（matched context acc 0.736→0.874）；
+- 仍略差于 standard Transformer 0.03289 / oracle 0.03171；
+- 下一步先继续强化 activation-only，暂不把 add-on/co-design 作为成功证据。

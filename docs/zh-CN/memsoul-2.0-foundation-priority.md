@@ -72,6 +72,7 @@
 - **E42（无标签 EM，CPU 当前默认）**：raw router 0.0445、matched context acc 0.672、matched oracle 0.0377；GPU 历史结果为 0.0416/0.929/0.0316（设备/RNG 差异明显）。见 [E42](memsoul-2.0-experiment-42-em-experts.md)。
 - **E43（HMM-EM，CPU 当前默认）**：raw router 0.0545、matched context acc 0.736、matched oracle 0.0317；GPU 历史结果为 0.0377/0.954/0.0317。见 [E43](memsoul-2.0-experiment-43-hmm-em.md)。
 - **E44（Transformer 共同设计阶梯，CPU）**：standard 0.03289、addon 0.03239（43,924 params，差异不显著）、coded 0.03293；标准 Transformer 已接近 oracle 0.03171，而 activation-only E43 0.05452 落后。见 [E44](memsoul-2.0-experiment-44-transformer-ladder.md)。
+- **E45（因果 HMM filter 教师，CPU）**：router MSE 0.05452→0.03794，matched context acc 0.736→0.874；no-teacher 控制复现 E43；仍略差于 standard Transformer 0.03289。见 [E45](memsoul-2.0-experiment-45-router-filter.md)。
 
 ## 6.1　实验协议与共同设计
 

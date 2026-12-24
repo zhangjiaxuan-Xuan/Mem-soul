@@ -101,6 +101,11 @@
 - activation-only E43 CPU 0.05452，低于标准 Transformer；
 - 结论：必须先把 activation-only 做到接近/超过强 baseline，再讨论新计算单元。
 
+### E45 后的当前证据
+
+- 因果 HMM filter 教师（无真实标签）将 activation-only router 从 0.05452 改善到 0.03794，matched context acc 0.736→0.874；
+- 仍略差于 standard Transformer 0.03289；下一步按 validation 选择 λ/epochs/restarts，并做硬/软 teacher 对照。
+
 ## 5　环境、设备与可复现
 
 - 当前基础测试统一使用 CPU；真实数据阶段再做 CPU/GPU 基准，记录 wall time/吞吐/显存，谁快用谁；最终仍需 CUDA 兼容；
