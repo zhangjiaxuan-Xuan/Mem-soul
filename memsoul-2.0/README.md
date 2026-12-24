@@ -52,6 +52,7 @@
 - [E40 DROID MLP 视觉基线](../../docs/zh-CN/memsoul-2.0-experiment-40-droid-mlp.md)。
 - [E41 ESC-50 真实音频世界模型](../../docs/zh-CN/memsoul-2.0-experiment-41-audio-world.md)。
 - [E42 无标签 EM 专家分化](../../docs/zh-CN/memsoul-2.0-experiment-42-em-experts.md)。
+- [E43 HMM-EM 时间先验](../../docs/zh-CN/memsoul-2.0-experiment-43-hmm-em.md)。
 
 ## 计划中的代码布局
 

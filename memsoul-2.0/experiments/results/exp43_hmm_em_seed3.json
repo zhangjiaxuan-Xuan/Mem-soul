@@ -1,0 +1,26 @@
+{
+  "seed": 3,
+  "config": {
+    "seed": 3,
+    "em_iters": 20,
+    "gamma": 200.0,
+    "stay": 0.8,
+    "ridge": 0.01
+  },
+  "oracle": {
+    "all_mse": 0.330012708902359,
+    "context_acc": null
+  },
+  "router": {
+    "all_mse": 0.10414114594459534,
+    "context_acc": 0.39125
+  },
+  "no_memory": {
+    "all_mse": 0.11524052917957306,
+    "context_acc": null
+  },
+  "shared": {
+    "all_mse": 0.10689129680395126,
+    "context_acc": null
+  }
+}
