@@ -32,6 +32,7 @@ class TypedGatedAttention(nn.Module):
         use_h: bool = True,
         use_local_learning: bool = True,
         use_bias: bool = True,
+        tie_types: bool = False,
         init_std: float = 0.1,
         seed: int | None = None,
     ) -> None:
@@ -48,6 +49,7 @@ class TypedGatedAttention(nn.Module):
         self.use_h = bool(use_h)
         self.use_local_learning = bool(use_local_learning)
         self.use_bias = bool(use_bias)
+        self.tie_types = bool(tie_types)
         self.dim = int(embeddings.shape[1])
 
         self.register_buffer("E", embeddings.detach().clone().float())
@@ -68,11 +70,17 @@ class TypedGatedAttention(nn.Module):
     # ------------------------------------------------------------------
     def shared_logits(self, source: torch.Tensor, type_idx: torch.Tensor) -> torch.Tensor:
         E_s = self.E[source]                      # (B, d)
-        A_t = self.A[type_idx]                    # (B, d, d)
+        if self.tie_types:
+            A_t = self.A[0].unsqueeze(0).expand(source.numel(), -1, -1)
+        else:
+            A_t = self.A[type_idx]                # (B, d, d)
         q = torch.bmm(E_s.unsqueeze(1), A_t).squeeze(1)  # (B, d)
         shared = q @ self.E.T                     # (B, N)
         if self.use_bias:
-            shared = shared + self.bias[type_idx]
+            if self.tie_types:
+                shared = shared + self.bias[0].unsqueeze(0)
+            else:
+                shared = shared + self.bias[type_idx]
         return shared
 
     def forward(

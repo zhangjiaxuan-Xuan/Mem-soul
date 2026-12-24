@@ -211,6 +211,7 @@ def run(args) -> dict:
             use_h=(args.mode == "B_fast"),
             use_local_learning=True,
             use_bias=args.use_bias,
+            tie_types=args.tie_types,
             seed=args.seed,
         )
         result["train"] = train_tga_shared(model, task, epochs=args.epochs, lr=args.lr)
@@ -288,6 +289,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--decay_steps", type=int, default=10)
     p.add_argument("--use_bias", action="store_true", default=True)
     p.add_argument("--no_bias", dest="use_bias", action="store_false")
+    p.add_argument("--tie_types", action="store_true", default=False)
     p.add_argument("--output", default="")
     return p
 
