@@ -222,3 +222,11 @@
 - learned_router MSE 0.0444、context acc 0.900；oracle 0.0317；
 - no-memory 0.0678、shared 0.0648；E33 error-input router 更稳（0.0370/0.930）；
 - 说明 raw 连续输入能学出隐藏 context，但 recurrence 稳定性仍需改进；expert 仍 ridge 冻结。
+
+## 24　连续世界第八轮（E35，joint experts + router 失败）
+
+见 [E35 报告](memsoul-2.0-experiment-35-joint-experts.md)。
+
+- random-init joint：oracle MSE 0.1572，learned 0.0554、context acc 0.431；experts 未分化；
+- ridge-init joint：0.0541/0.669，反而差于 E34 冻结 experts 0.0444/0.900；
+- 结论：当前不能声称所有自由度由任务 loss 训练得到；expert 对称性/信用分配是未解问题；需要辅助损失/EM/课程。

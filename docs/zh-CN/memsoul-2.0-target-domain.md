@@ -73,4 +73,5 @@ Mem-soul 2.0 的激活系统假设主要服务于：
 - E32 已完成：无 cue、隐藏 context；误差驱动的 fast trace filter 部分推断 mode，MSE 0.0527、context acc 58.3%，仍差于 oracle 0.0317；见 [E32](memsoul-2.0-experiment-32-hidden-context.md)。
 - E33 已完成：无 cue 隐藏 context 的可学习 recurrent router；MSE 0.0370、context acc 93.0%，接近 oracle 0.0317；见 [E33](memsoul-2.0-experiment-33-learned-router.md)。
 - E34 已完成：raw state/action 历史 router（去掉 per-expert error 特征）；MSE 0.0444、context acc 90.0%，但比 E33 更不稳定；见 [E34](memsoul-2.0-experiment-34-raw-router.md)。
-- 下一步需要：end-to-end 训练 experts+router、提高 raw router 稳定性、更长/非均匀切换、传感器噪声/失效、非线性/高维任务、更强闭环任务与基线。
+- E35 已完成：joint experts+router；random-init 不能分化 experts（oracle MSE 0.157），ridge-init 反而比 E34 冻结 experts 差（0.0541/0.669 vs 0.0444/0.900）；见 [E35](memsoul-2.0-experiment-35-joint-experts.md)。
+- 下一步需要：解决 expert 对称破缺/信用分配（辅助损失/EM/课程）；之后提高 raw router 稳定性、更长/非均匀切换、传感器噪声/失效、非线性/高维任务、更强闭环任务与基线。
