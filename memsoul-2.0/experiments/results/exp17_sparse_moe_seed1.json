@@ -1,0 +1,29 @@
+{
+  "seed": 1,
+  "config": {
+    "seed": 1,
+    "n_concepts": 128,
+    "n_types": 16,
+    "embedding_dim": 32,
+    "test_frac": 0.3,
+    "n_heads": 4,
+    "n_layers": 2,
+    "mlp_dim": 64,
+    "top_m": 2,
+    "n_experts": 4,
+    "top_k": 1,
+    "epochs": 2000,
+    "lr": 0.01,
+    "output": "experiments/results/exp17_sparse_moe_seed1.json"
+  },
+  "n_parameters": 43560,
+  "train_nll": 0.0020864957477897406,
+  "train_eval": {
+    "accuracy": 0.9986110925674438,
+    "target_p": 0.996357798576355
+  },
+  "test": {
+    "accuracy": 0.7763158082962036,
+    "target_p": 0.7716978192329407
+  }
+}

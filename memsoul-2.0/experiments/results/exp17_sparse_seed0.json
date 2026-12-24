@@ -1,0 +1,29 @@
+{
+  "seed": 0,
+  "config": {
+    "seed": 0,
+    "n_concepts": 128,
+    "n_types": 16,
+    "embedding_dim": 32,
+    "test_frac": 0.3,
+    "n_heads": 4,
+    "n_layers": 2,
+    "mlp_dim": 64,
+    "top_m": 2,
+    "n_experts": 0,
+    "top_k": 1,
+    "epochs": 2000,
+    "lr": 0.01,
+    "output": "experiments/results/exp17_sparse_seed0.json"
+  },
+  "n_parameters": 18144,
+  "train_nll": 0.016465555876493454,
+  "train_eval": {
+    "accuracy": 0.9916666746139526,
+    "target_p": 0.9870129227638245
+  },
+  "test": {
+    "accuracy": 0.7828947305679321,
+    "target_p": 0.7738348841667175
+  }
+}
