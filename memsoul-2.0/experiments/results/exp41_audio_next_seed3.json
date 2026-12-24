@@ -1,0 +1,16 @@
+{
+  "n_train_clips": 1600,
+  "n_test_clips": 400,
+  "n_train_frames": 499200,
+  "n_test_frames": 124800,
+  "feature_dim": 65,
+  "target_dim": 64,
+  "persistence_mse": 0.7196550369262695,
+  "frozen_ridge_mse": 0.6977398991584778,
+  "online_local_mse": 0.6925089359283447,
+  "eta": 0.0001,
+  "ridge": 1.0,
+  "seed": 3,
+  "horizon": 1,
+  "delta": false
+}

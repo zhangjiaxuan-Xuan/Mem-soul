@@ -267,3 +267,20 @@
 - h5 delta：persistence 0.04550；frozen 0.11260；online local 0.06515；
 - online local 改善 frozen，但都没有超过 persistence；
 - 说明当前固定视觉特征 + 线性激活核心不足以建模真实视觉未来；需要更强表征/时序/非线性/多头或不同任务。
+
+## 29　真实机器人数据补充（E40，DROID MLP 基线）
+
+见 [E40 报告](memsoul-2.0-experiment-40-droid-mlp.md)。
+
+- next-vision 上用 1046→256→256→512 MLP，20 epochs；5 seeds；
+- MLP 测试 MSE 0.18394 vs persistence 0.01342（严重过拟合）；
+- 说明并非“线性模型太弱”就能解释；高维视觉未来预测需要不同任务/结构/表征。
+
+## 30　真实音频第一轮（E41，ESC-50）
+
+见 [E41 报告](memsoul-2.0-experiment-41-audio-world.md)。
+
+- ESC-50 log-mel（64-d，16kHz，hop=256）；输入当前帧；
+- next frame 5 seeds：persistence 0.73466；frozen 0.71318；online local 0.70711；
+- h5 delta：persistence 4.07628；frozen 3.79120；online local 3.58384；
+- 真实音频上固定特征+局部在线更新超过 persistence；与 DROID 视觉的失败形成对照。

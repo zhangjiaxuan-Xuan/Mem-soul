@@ -48,6 +48,8 @@
 - [E37 supervised expert warmup + hidden router curriculum](../../docs/zh-CN/memsoul-2.0-experiment-37-curriculum.md)。
 - [E38 DROID 真实机器人视觉数据在线局部适应](../../docs/zh-CN/memsoul-2.0-experiment-38-droid-proprio.md)。
 - [E39 DROID 真实机器人视觉未来预测](../../docs/zh-CN/memsoul-2.0-experiment-39-droid-visual-world.md)。
+- [E40 DROID MLP 视觉基线](../../docs/zh-CN/memsoul-2.0-experiment-40-droid-mlp.md)。
+- [E41 ESC-50 真实音频世界模型](../../docs/zh-CN/memsoul-2.0-experiment-41-audio-world.md)。
 
 ## 计划中的代码布局
 

@@ -121,10 +121,11 @@
 - 旧 goal 已暂停；已创建新的真实模态验证 goal（`goal-58a185d3-913a-4f65-b077-99f5513e4c6d`，128 轮）；
 - 已建立真实机器人数据缓存：DROID droid_100 的 64×64 视觉/腕视/本体/动作；并用冻结 ResNet18 提取特征；
 - E38（next-proprio）与 E39（next-vision）已完成：online local 在视觉+本体上有效，但冻结 ResNet + 线性模型没有超过 persistence/无视觉版本；
+- E40（DROID MLP）也失败：MLP 测试 MSE 0.1839 vs persistence 0.0134（过拟合）；
+- E41（ESC-50 音频）完成：next-frame / h5-delta 上 frozen ridge 与 online local 均超过 persistence，online local 稳定改善；
 - 本地 DROID/OXE 可用；OXE/DROID 的 TFDS 可由 `/home/x/Xcode/New-IL/.venv` 读取；音频/触觉数据尚需下载；
-- P0 下一步：
-  1. 准备 TF/TFDS 环境并加载 DROID droid_100 的视觉+本体+动作字段；
-  2. 下载 ESC-50 并实现固定 log-mel 特征；
-  3. 下载 Touch and Go 小规模子集并确认视觉-触觉字段；
-  4. 之后用 RH20T 子集做视觉+音频+力/触觉+动作的多模态验证；
+- P0 进度：
+  1. 已通过 `/home/x/Xcode/New-IL/.venv` 加载 DROID droid_100，并完成视觉+本体+动作缓存与冻结 ResNet 特征；
+  2. ESC-50 已下载并完成固定 log-mel；E41 已完成 next-frame/h5-delta；
+  3. 下一步：Touch and Go 小规模子集、RH20T 子集，以及 DROID 视觉的时序/非线性改造；
 - 现有 E28–E37 的 2D 线性世界只是机制探针，不是真实模态验证。
