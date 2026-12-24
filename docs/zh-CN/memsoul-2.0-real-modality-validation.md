@@ -118,6 +118,7 @@
 
 ## 7　当前状态
 
+- **用户优先级调整：当前暂停继续扩大真实高维数据测试；先完成底层计算逻辑/训练/优化基础。** 数据与计划保留，见 [基础工作优先](memsoul-2.0-foundation-priority.md)。
 - 旧 goal 已暂停；已创建新的真实模态验证 goal（`goal-58a185d3-913a-4f65-b077-99f5513e4c6d`，128 轮）；
 - 已建立真实机器人数据缓存：DROID droid_100 的 64×64 视觉/腕视/本体/动作；并用冻结 ResNet18 提取特征；
 - E38（next-proprio）与 E39（next-vision）已完成：online local 在视觉+本体上有效，但冻结 ResNet + 线性模型没有超过 persistence/无视觉版本；

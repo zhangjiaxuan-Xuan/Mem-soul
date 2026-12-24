@@ -1,0 +1,68 @@
+# Mem-soul 2.0 基础工作优先（暂停真实高维数据）
+
+2026 年 12 月 24 日 · 当前阶段总纲
+
+## 1　为什么先暂停真实高维数据
+
+真实世界数据（DROID、ESC-50）已经准备并开始测试，但 E38–E41 暴露的是**基础模型/训练问题**，不是继续扩大数据就能解决：
+
+- DROID 视觉未来：线性模型、MLP 都没有超过 persistence；固定 ResNet 特征 + 线性/MLP 泛化差；
+- DROID next-proprio：视觉特征没有帮助，无视觉版本更好；
+- ESC-50 音频：固定 log-mel + 线性模型/online local 能超过 persistence，但优势有限；
+- 更关键的是 E35–E37：
+  - 随机初始化 joint 训练时 experts 不会分化；
+  - load-balance/diversity 辅助损失无效；
+  - 有监督 warmup + 冻结 experts + raw router 可行，但 joint fine-tune 会退化；
+  - 当前系统仍依赖 ridge/标签初始化、手工 error/feature 设计；
+  - 还没做到“所有内部自由度由训练决定”；
+  - 也未完成严格参数匹配与强基线对照。
+
+因此，当前阶段优先做底层逻辑和优化；真实多模态数据与计划保留，待基础问题解决后再恢复。
+
+## 2　当前最关键的未解问题
+
+1. **Expert 对称性 / 信用分配**
+   - 随机 init 时 experts 退化为近似共享；
+   - only prediction MSE 不能保证 experts 分化；
+   - 需要 EM、交替训练、约束更新、可辨识性/结构先验，或明确 curriculum。
+2. **End-to-end 训练**
+   - 目前最好路线是 supervised expert warmup → freeze experts → train raw router；
+   - 但 experts 仍不是与 router 一起从预测目标学出来的；
+   - 需要明确哪些部分必须监督、哪些可由预测目标学习，并验证最小监督。
+3. **统一 vs 模块化**
+   - 统一 gate 不是必要条件；
+   - unified 更省参数且 h/local 互补；split 也在多场景工作；
+   - 需要严格参数/状态/计算匹配，找出真正的结构优势。
+4. **手工设定**
+   - 已有：per-expert error、max local/h、ridge 初始化、fixed feature scaling 等；
+   - 需要逐步去掉，确认哪些是机制、哪些只是工程脚手架。
+5. **Fast trace / router 的一般形式**
+   - 现在有手工/半手工的 gate、leak、error likelihood；
+   - 需要可学习快状态、与 local memory 解耦，并解释 h 与 local 的分工。
+6. **最终单元简洁性**
+   - 当前连续版仍偏向 gated linear experts + recurrent router；
+   - 还没有形成像 Transformer 一样简洁、统一、可扩展的单元；
+   - 需要做消融并删掉无贡献自由度。
+
+## 3　建议的基础实验顺序
+
+1. **EM / 交替训练**：E-step 软/硬分配 mode，M-step 重拟合 experts + router；与 E35–E37 对比；
+2. **约束 expert 更新**：小步长/投影/只在高误差时更新；避免 joint fine-tune 破坏 router；
+3. **可辨识性机制**：共享 base + 低秩/稀疏/共享结构、先验或对比项；不靠标签；
+4. **减少手工输入**：raw history/router，禁止 error feature；逐步去掉 feature normalization/手工 gate；
+5. **严格参数匹配**：unified vs split；匹配 A/局部状态/参数预算；
+6. **因果/消融/强基线**：TTT、共享 fast-weight、离线 MLP、oracle；
+7. **之后再恢复真实数据**：DROID/OXE 视觉+本体+动作、ESC-50 音频、Touch and Go 触觉、RH20T 多模态。
+
+## 4　真实数据当前状态
+
+- DROID 缓存与固定 ResNet18 特征已完成；E38/E39/E40 已跑；
+- ESC-50 已下载、log-mel 已提取；E41 已跑；
+- DEPRECATED FOR NOW：不继续扩大 DROID/OXE/ESC-50/Touch and Go/RH20T 实验；数据保留，待基础工作完成后恢复；
+- 相关：[真实世界模态验证计划](memsoul-2.0-real-modality-validation.md)。
+
+## 5　文件
+
+- 当前 goal 已把优先级改为基础工作；
+- 关键失败记录：[E35](memsoul-2.0-experiment-35-joint-experts.md)、[E36](memsoul-2.0-experiment-36-joint-aux.md)、[E37](memsoul-2.0-experiment-37-curriculum.md)；
+- 真实数据结果：[E38](memsoul-2.0-experiment-38-droid-proprio.md)、[E39](memsoul-2.0-experiment-39-droid-visual-world.md)、[E40](memsoul-2.0-experiment-40-droid-mlp.md)、[E41](memsoul-2.0-experiment-41-audio-world.md)。
