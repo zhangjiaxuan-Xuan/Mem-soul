@@ -1,0 +1,68 @@
+{
+  "seed": 1,
+  "config": {
+    "seed": 1,
+    "n_concepts": 32,
+    "n_types": 4,
+    "embedding_dim": 8,
+    "test_frac": 0.3,
+    "top_m": 4,
+    "theta": 0.5,
+    "temperature": 0.1,
+    "epochs": 500,
+    "lr": 0.02,
+    "trials": 20,
+    "decay_steps": 50,
+    "output": "experiments/results/exp25_causal_seed1.json"
+  },
+  "n_queries": 16,
+  "baseline": {
+    "final_hard_acc": 1.0,
+    "final_soft_acc": 1.0,
+    "final_target_p": 0.41973173059523106,
+    "first_hop_correct": 1.0,
+    "first_hop_target": 16.3125
+  },
+  "ablate_local": {
+    "final_hard_acc": 0.3125,
+    "final_soft_acc": 0.0625,
+    "final_target_p": 0.06675997574348003,
+    "first_hop_correct": 0.3125,
+    "first_hop_target": 19.375
+  },
+  "clamp_high": {
+    "final_hard_acc": 1.0,
+    "final_soft_acc": 1.0,
+    "final_target_p": 0.419981611892581,
+    "first_hop_correct": 1.0,
+    "first_hop_target": 16.3125
+  },
+  "clamp_low": {
+    "final_hard_acc": 0.0,
+    "final_soft_acc": 0.0,
+    "final_target_p": 0.02632998034823686,
+    "first_hop_correct": 0.0,
+    "first_hop_target": 19.3125
+  },
+  "h_activated": {
+    "final_hard_acc": 1.0,
+    "final_soft_acc": 1.0,
+    "final_target_p": 0.41998159885406494,
+    "first_hop_correct": 1.0,
+    "first_hop_target": 16.3125
+  },
+  "h_decayed": {
+    "final_hard_acc": 1.0,
+    "final_soft_acc": 1.0,
+    "final_target_p": 0.4197442550212145,
+    "first_hop_correct": 1.0,
+    "first_hop_target": 16.3125
+  },
+  "perturb_target": {
+    "final_hard_acc": 1.0,
+    "final_soft_acc": 1.0,
+    "final_target_p": 0.4201104808598757,
+    "first_hop_correct": 1.0,
+    "first_hop_target": 15.3125
+  }
+}

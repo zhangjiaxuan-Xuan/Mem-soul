@@ -129,3 +129,12 @@
 - router memory ≈0.52；h 未被 split router 使用；
 - 结论：**统一 gate 不是必要条件**；激活系统能端到端实现四角色，但“必须共享同一 gate”的强主张不成立；
 - 参数预算未严格对齐（split 动态参数 68，unified E22 训练 A 时约 284），需要下一轮匹配对照。
+
+## 14　第七轮结果（E25，同一激活条目的因果干预）
+
+见 [E25 报告](memsoul-2.0-experiment-25-causal-probe.md)。
+
+- baseline final/first 0.988/1.000；ablate local 0.150/0.150；clamp low 0/0；clamp high 0.988/1.000；
+- perturb learning target 改变第一跳与最终目标（1.000）；
+- h 在 local 已学后不改变最终结果；h 的独立作用见 E23；
+- 结论：同一 local 条目同时被前向 gate 读取、被学习写入，并因果影响第一跳路由与两跳记忆。
