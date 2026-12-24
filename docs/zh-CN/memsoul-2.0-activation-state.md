@@ -196,3 +196,5 @@ $$
 - [Mem-Comet](../en/mem-comet.md)：彗星区域、感知降落与写入。
 - QASDMG（`codex/archive-qasdmg-theory` 分支的 `docs/zh-CN/query-adaptive-self-descriptive-memory-graph.md`）：查询自适应的访问路径与捷径。
 - mem-info：`meminfo/context/Memory_Timescales_and_Three_Systems.md`，三系统与短/长记忆的对应。
+- [相关工作与创新点定位](related-work-activation-state-memory.md)：已有工作的覆盖范围、我们的差异和实验对比矩阵。
+- [研究 goal 与最小实验](memsoul-2.0-research-goal.md)：第一阶段实验的命题、判据、baseline 和里程碑。
