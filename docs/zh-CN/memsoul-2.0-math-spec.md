@@ -204,19 +204,66 @@ memsoul-2.0/experiments/results/
 - 评估时不给目标；训练/局部学习时给目标；
 - 外部查表只作为 baseline，不参与主模型。
 
-## 6　后续：构造 B 与多跳
+## 6　构造 B：共享类型化门控注意力 + 局部记忆
 
-E1 通过后，构造 B 将把同一局部算子嵌入类型化门控注意力：
+构造 A 是表格型局部算子，不能把 train 行的反向传播初始化迁移到未见 \((source,type)\) 行。构造 B 因此引入**共享、可由反向传播初始化的完整算子**，同时保留每个神经元/头的局部激活算子与快痕迹。
+
+### 6.1 表达式
+
+固定概念表征 \(E\in\mathbb{R}^{N\times d}\)（不训练）。对类型 \(k\)，共享双线性算子 \(A_k\in\mathbb{R}^{d\times d}\) 给出共享 logit：
 
 \[
-A^{\mathrm{eff}}_{i;j,k}(t)
+\ell^{\mathrm{shared}}_{i;j,k}
 =
-A^{\mathrm{attn}}_{i;j,k}
-\cdot
-G_{i;j,k}(t),
+\langle A_k E_i,E_j\rangle
++b_{j,k}.
 \]
 
-并用与 E1 等价的 Level-1 任务比较：稠密 softmax/MoT 路由 vs 激活门控稀疏路由；看同一算子能否在 Transformer/MoT 中保留任务性能、减少活跃路径，并支持推理期局部学习。多跳路径、序列记忆、深度组合在构造 A/B 成立后再加入；它们不是本阶段的前提。
+每个神经元/类型仍有局部慢修正 \(\ell^{\mathrm{local}}_{i;j,k}\) 与快痕迹 \(h_{i;j,k}(t)\)：
+
+\[
+\ell^{\mathrm{eff}}_{i;j,k}(t)
+=
+\ell^{\mathrm{shared}}_{i;j,k}
++
+\ell^{\mathrm{local}}_{i;j,k}
++
+h_{i;j,k}(t),
+\qquad
+G_{i;j,k}(t)=\sigma\!\left(\frac{\ell^{\mathrm{eff}}_{i;j,k}(t)-\theta}{T}\right).
+\]
+
+输出分布 \(p\) 由 \(G\) 归一化（可 top-\(m\)）。在 Transformer 层中对应 \(A^{\mathrm{eff}}=A^{\mathrm{attn}}\odot G\)；这里是一个单头/类型化的双线性门控注意力。
+
+### 6.2 训练与推理
+
+- 共享 \(A_k,b\)：在 train 关联上用反向传播训练（dense softmax），之后冻结。
+- 局部 \(\ell^{\mathrm{local}}\)：初始为 0；推理期用局部 delta 更新，只更新当前查询的源/类型行。
+- 快痕迹 \(h\)：激活时重置，否则衰减；用于短时激活记忆。
+- 主结果使用**无 bias** 的共享算子：pilot 中带 bias 会在 train 上过拟合，测试 in-rule 准确率明显下降（5 seeds 约 0.10 vs 无 bias 约 1.00）。
+
+### 6.3 E2 任务与结果
+
+任务：循环关系任务。对每个类型 \(k\)，源 \(i\) 的 in-rule 目标是 \((i+\text{shift}_k)\bmod N\)；train/test 按源划分；test 再分为 in-rule（遵循共享关系）与 exception（随机目标，只能靠局部学习）。固定 \(N=32, M=4, d=8\)，\(K\) 个平移 \(1,2,3,5\)，test_frac=0.3，exception_frac=0.5，5 seeds。
+
+| 模型 | in-rule accuracy | in-rule target_p | exception accuracy | exception target_p |
+|---|---:|---:|---:|---:|
+| A（表格）train 后静态 | 0.03 | 0.023 | 0.03 | 0.023 |
+| A（表格）局部学习后 | 1.00 | 0.830 | 1.00 | 0.830 |
+| B 共享静态（无 bias） | 1.00 | 0.306 | 0.00 | 0.019 |
+| B 共享 + 局部学习 | 1.00 | 0.718 | 1.00 | 0.657 |
+| B 共享静态（dense softmax） | 1.00 | 0.189 | 0.00 | 0.024 |
+| B 共享静态（带 bias） | 0.10 | 0.166 | 0.04 | 0.032 |
+
+补充：
+
+- B 局部学习只改变 test 源行；未激活源行最大改变量为 0。
+- exception 局部路径消融：真实局部路径消融后 exception accuracy ≈0.11、target_p≈0.06；随机局部路径消融后 ≈1.00、target_p≈0.63。
+- B 的快痕迹：base exception accuracy 0.00；单次激活后 0.49；衰减后 0.05；再激活后 0.49（in-rule 始终 1.00）。
+
+结论：构造 B 的共享算子能泛化学习到的类型化关系；局部修正能在推理期学习共享算子不知道的例外/新连接；快痕迹能提供短时的激活偏好；稀疏门控相对 dense softmax 提高了目标概率（0.306 vs 0.189），但 accuracy 相同。bias 会在小样本 train 上过拟合，主设定应去掉或正则化。
+
+当前限制：任务仍是合成的循环关系；固定 circular embeddings；top-\(m\) 造成目标概率偏低（多个候选分数相近）；类型共享/去类型对照、多跳、Transformer 多头嵌入尚未做。这些是后续工作，不影响本阶段“共享算子 + 局部记忆 + 快痕迹”的最小验证。
 
 ## 7　边界
 

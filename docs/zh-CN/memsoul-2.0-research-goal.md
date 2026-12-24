@@ -83,6 +83,19 @@ E1 的判据（见 [数学规格第 4 节](memsoul-2.0-math-spec.md)）：
 
 下一候选是构造 B（共享参数的 typed gated attention/Transformer 层）；构造 B 之后再跑正式 E1/5-seed 和更难的设置。
 
+### 5.2　构造 B 结果（2026-12-24，5 seeds）
+
+构造 B（共享类型化门控注意力 + 局部记忆）已完成，详见 [E2 报告](memsoul-2.0-experiment-02-construction-b.md)：
+
+- A 的 train 静态测试准确率约 0.03；局部学习后 in-rule/exception 都到 1.00；
+- B（无 bias）静态 in-rule 1.00、exception 0.00；局部学习后 in-rule 1.00、exception 1.00；
+- B 的局部更新只改变 test 源行，未激活源行改变量 0；真实局部路径消融使 exception 失效，随机消融不影响；
+- B 的稀疏 top-4 门控相对 dense softmax 提高了目标概率（0.306 vs 0.189），accuracy 同为 1.00；
+- B 的快痕迹：exception 0.00→激活后 0.49→衰减后 0.05→再激活 0.49；
+- 带 bias 的共享算子会过拟合（in-rule 0.10），主结果使用无 bias。
+
+当前最合适的构造是 B：它同时展示了共享完整算子（反向传播初始化）、局部激活修正（推理学习）和快痕迹（短时偏好）。下一步是把同一算子嵌入多头/Transformer 版本、做类型 tie 消融、多跳/序列和更难的例外。
+
 ## 6　当前约束
 
 - **固定神经元/表征**：Level 1 不训练 embedding、不新增概念。
@@ -93,4 +106,4 @@ E1 的判据（见 [数学规格第 4 节](memsoul-2.0-math-spec.md)）：
 
 ## 7　下一步
 
-构造 A 的 pilot 已完成；下一步实现构造 B（共享参数的 typed gated attention）：反向传播初始化共享算子，测试对未见关联的泛化与推理期局部学习，并与稠密 softmax/MoT 路由对照。构造 B 之后再跑正式 E1、5 seed 和更难的设置；如果 B 也不能显示局部学习/路径消融的特异优势，就回到原语本身重新设计系统构造。
+构造 A 与 B 的 Level-1 对比已经完成。下一步：把 B 嵌入多头/Transformer 门控注意力，做类型 tie 消融、多跳/序列和更难的例外，并完成正式 E1 的 5-seed 汇总报告。若 B 的多头版本也不能显示局部学习/路径消融的特异优势，就回到原语本身重新设计系统构造。

@@ -1,0 +1,124 @@
+{
+  "mode": "B_fast",
+  "seed": 0,
+  "config": {
+    "mode": "B_fast",
+    "seed": 0,
+    "n_concepts": 32,
+    "n_types": 4,
+    "test_frac": 0.3,
+    "exception_frac": 0.5,
+    "shifts": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "embedding_dim": 8,
+    "top_m": 4,
+    "theta": 0.5,
+    "temperature": 0.2,
+    "lambda_h": 0.9,
+    "eta_r": 0.2,
+    "trials": 20,
+    "epochs": 500,
+    "lr": 0.02,
+    "decay_steps": 10,
+    "use_bias": false,
+    "output": "experiments/results/exp02_B_fast_seed0.json"
+  },
+  "n_train": 88,
+  "n_test": 40,
+  "n_inrule": 20,
+  "n_exception": 20,
+  "task_seed": 2024,
+  "train": {
+    "final_train_nll": 1.6682089567184448
+  },
+  "train_eval": {
+    "accuracy": 1.0,
+    "target_p": 0.3063185513019562,
+    "nll": 1.1831295490264893,
+    "entropy": 1.350108027458191
+  },
+  "base": {
+    "inrule": {
+      "accuracy": 1.0,
+      "target_p": 0.3063187599182129,
+      "nll": 1.1831289529800415,
+      "entropy": 1.3501083850860596
+    },
+    "exception": {
+      "accuracy": 0.0,
+      "target_p": 0.0,
+      "nll": 18.420682907104492,
+      "entropy": 1.3501085042953491
+    },
+    "all": {
+      "accuracy": 0.5,
+      "target_p": 0.15315939486026764,
+      "nll": 9.801904678344727,
+      "entropy": 1.3501085042953491
+    }
+  },
+  "activated": {
+    "inrule": {
+      "accuracy": 1.0,
+      "target_p": 0.332456111907959,
+      "nll": 1.1012474298477173,
+      "entropy": 1.3422333002090454
+    },
+    "exception": {
+      "accuracy": 0.6000000238418579,
+      "target_p": 0.2619241178035736,
+      "nll": 1.3412891626358032,
+      "entropy": 1.3844512701034546
+    },
+    "all": {
+      "accuracy": 0.800000011920929,
+      "target_p": 0.2971900999546051,
+      "nll": 1.2212684154510498,
+      "entropy": 1.36334228515625
+    }
+  },
+  "decayed": {
+    "inrule": {
+      "accuracy": 1.0,
+      "target_p": 0.3277210593223572,
+      "nll": 1.115592360496521,
+      "entropy": 1.343891978263855
+    },
+    "exception": {
+      "accuracy": 0.0,
+      "target_p": 0.0,
+      "nll": 18.420682907104492,
+      "entropy": 1.3501085042953491
+    },
+    "all": {
+      "accuracy": 0.5,
+      "target_p": 0.1638605296611786,
+      "nll": 9.768136978149414,
+      "entropy": 1.3470003604888916
+    }
+  },
+  "reactivated": {
+    "inrule": {
+      "accuracy": 1.0,
+      "target_p": 0.332456111907959,
+      "nll": 1.1012474298477173,
+      "entropy": 1.3422333002090454
+    },
+    "exception": {
+      "accuracy": 0.6000000238418579,
+      "target_p": 0.2619241178035736,
+      "nll": 1.3412891626358032,
+      "entropy": 1.3844512701034546
+    },
+    "all": {
+      "accuracy": 0.800000011920929,
+      "target_p": 0.2971900999546051,
+      "nll": 1.2212684154510498,
+      "entropy": 1.36334228515625
+    }
+  }
+}

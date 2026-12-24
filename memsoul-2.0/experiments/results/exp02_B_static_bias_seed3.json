@@ -1,0 +1,63 @@
+{
+  "mode": "B_static",
+  "seed": 3,
+  "config": {
+    "mode": "B_static",
+    "seed": 3,
+    "n_concepts": 32,
+    "n_types": 4,
+    "test_frac": 0.3,
+    "exception_frac": 0.5,
+    "shifts": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "embedding_dim": 8,
+    "top_m": 4,
+    "theta": 0.5,
+    "temperature": 0.2,
+    "lambda_h": 0.9,
+    "eta_r": 0.2,
+    "trials": 20,
+    "epochs": 500,
+    "lr": 0.02,
+    "use_bias": true,
+    "output": "experiments/results/exp02_B_static_bias_seed3.json"
+  },
+  "n_train": 88,
+  "n_test": 40,
+  "n_inrule": 20,
+  "n_exception": 20,
+  "task_seed": 2027,
+  "train": {
+    "final_train_nll": 0.09937553107738495
+  },
+  "train_eval": {
+    "accuracy": 1.0,
+    "target_p": 0.9099147319793701,
+    "nll": 0.09523408859968185,
+    "entropy": 0.3442555069923401
+  },
+  "static": {
+    "inrule": {
+      "accuracy": 0.05000000074505806,
+      "target_p": 0.1502300649881363,
+      "nll": 2.3212273120880127,
+      "entropy": 0.8765208125114441
+    },
+    "exception": {
+      "accuracy": 0.05000000074505806,
+      "target_p": 0.02635914646089077,
+      "nll": 17.016231536865234,
+      "entropy": 0.865408718585968
+    },
+    "all": {
+      "accuracy": 0.05000000074505806,
+      "target_p": 0.0882946029305458,
+      "nll": 9.668728828430176,
+      "entropy": 0.8709647059440613
+    }
+  }
+}

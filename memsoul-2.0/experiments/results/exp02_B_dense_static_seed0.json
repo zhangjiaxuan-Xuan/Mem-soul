@@ -1,0 +1,63 @@
+{
+  "mode": "B_dense_static",
+  "seed": 0,
+  "config": {
+    "mode": "B_dense_static",
+    "seed": 0,
+    "n_concepts": 32,
+    "n_types": 4,
+    "test_frac": 0.3,
+    "exception_frac": 0.5,
+    "shifts": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "embedding_dim": 8,
+    "top_m": 4,
+    "theta": 0.5,
+    "temperature": 0.2,
+    "lambda_h": 0.9,
+    "eta_r": 0.2,
+    "trials": 20,
+    "epochs": 500,
+    "lr": 0.02,
+    "use_bias": false,
+    "output": "experiments/results/exp02_B_dense_static_seed0.json"
+  },
+  "n_train": 88,
+  "n_test": 40,
+  "n_inrule": 20,
+  "n_exception": 20,
+  "task_seed": 2024,
+  "train": {
+    "final_train_nll": 1.6682089567184448
+  },
+  "train_eval": {
+    "accuracy": 1.0,
+    "target_p": 0.3063185513019562,
+    "nll": 1.1831295490264893,
+    "entropy": 1.350108027458191
+  },
+  "static_dense": {
+    "inrule": {
+      "accuracy": 1.0,
+      "target_p": 0.188584566116333,
+      "nll": 1.6682087182998657,
+      "entropy": 2.631169557571411
+    },
+    "exception": {
+      "accuracy": 0.0,
+      "target_p": 0.012887017801404,
+      "nll": 4.4740190505981445,
+      "entropy": 2.6311686038970947
+    },
+    "all": {
+      "accuracy": 0.5,
+      "target_p": 0.10073579847812653,
+      "nll": 3.0711138248443604,
+      "entropy": 2.631168842315674
+    }
+  }
+}
