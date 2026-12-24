@@ -21,6 +21,7 @@
 - [长期实验与结构设计计划](../../docs/zh-CN/memsoul-2.0-long-term-experiment-plan.md)：从 A/B 到多头/Transformer、多跳/序列、结构迭代的完整实验计划。
 - [Level-1.5 放大验证计划](../../docs/zh-CN/memsoul-2.0-scale-up-plan.md)：更大合成任务 + 小型 Transformer/MoT-like 门控注意力的下一阶段计划。
 - [Level-1.5 S1 放大报告](../../docs/zh-CN/memsoul-2.0-experiment-15-scale-up.md)：N≤128、K≤16、d≤32、M≤8 的尺度/容量结果。
+- [Level-1.5 S2 多跳/序列报告](../../docs/zh-CN/memsoul-2.0-experiment-16-multihop-scale.md)：N=128,K=16,d=32 下 L≤16 的路径组合。
 
 ## 计划中的代码布局
 
