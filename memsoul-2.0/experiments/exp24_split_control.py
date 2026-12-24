@@ -156,7 +156,9 @@ def run(args):
         use_bias=False, seed=args.seed,
     )
     train_base(base_model, task, args.epochs, args.lr)
-    E = base_model.E.detach().clone(); A = base_model.A.detach().clone()
+    E = base_model.E.detach().clone()
+    A_init = base_model.A.detach().clone()
+    A = base_model.A if args.train_A else base_model.A.detach().clone()
     train_sources, test_sources = get_sources(task)
     g = torch.Generator(); g.manual_seed(args.seed + 4242)
 
@@ -172,10 +174,10 @@ def run(args):
         b[:, 0] = 2.0  # start with compute-preferred router
     log_eta = torch.nn.Parameter(torch.full((args.n_types,), math.log(0.2)))
     log_lam = torch.nn.Parameter(torch.full((args.n_types,), math.log(0.9)))
-    opt = torch.optim.Adam(
-        [theta_c, log_Tc, theta_m, log_Tm, theta_h, log_Th, W, b, log_eta, log_lam],
-        lr=args.meta_lr,
-    )
+    params_opt = [theta_c, log_Tc, theta_m, log_Tm, theta_h, log_Th, W, b, log_eta, log_lam]
+    if args.train_A:
+        params_opt.append(A)
+    opt = torch.optim.Adam(params_opt, lr=args.meta_lr)
     for it in range(args.meta_iters):
         sup = sample_episode(train_sources, args.n_support, args.n_base,
                              args.n_concepts, args.n_types, shifts, g)
@@ -205,7 +207,7 @@ def run(args):
     out = {"seed": args.seed, "config": vars(args).copy()}
     for delay in args.eval_delays:
         g2 = torch.Generator(); g2.manual_seed(args.seed + 10000 + delay)
-        e0, b0, r0 = eval_params(E, A, init_b, test_sources, shifts, args.eval_episodes,
+        e0, b0, r0 = eval_params(E, A_init, init_b, test_sources, shifts, args.eval_episodes,
                                  delay, args.n_concepts, args.n_types, g2)
         g3 = torch.Generator(); g3.manual_seed(args.seed + 10000 + delay)
         e1, b1, r1 = eval_params(E, A, learned, test_sources, shifts, args.eval_episodes,
@@ -215,9 +217,10 @@ def run(args):
             "learned_exception_acc": e1, "learned_base_acc": b1,
             "learned_router_memory": r1,
         }
-    out["n_trainable"] = sum(
-        p.numel() for p in [theta_c, Tc, theta_m, Tm, theta_h, Th, W, b, eta, lam]
-    )
+    trainable = [theta_c, Tc, theta_m, Tm, theta_h, Th, W, b, eta, lam]
+    if args.train_A:
+        trainable.append(A)
+    out["n_trainable"] = sum(p.numel() for p in trainable)
     out["eta"] = eta.detach().tolist()
     out["lambda"] = lam.detach().tolist()
     no_local = list(learned); no_local[8] = torch.zeros_like(eta); no_local = tuple(no_local)
@@ -257,6 +260,7 @@ def build_parser():
     p.add_argument("--n_support", type=int, default=16)
     p.add_argument("--n_base", type=int, default=16)
     p.add_argument("--eval_episodes", type=int, default=20)
+    p.add_argument("--train_A", action="store_true", default=False)
     p.add_argument("--output", default="")
     return p
 

@@ -138,3 +138,12 @@
 - perturb learning target 改变第一跳与最终目标（1.000）；
 - h 在 local 已学后不改变最终结果；h 的独立作用见 E23；
 - 结论：同一 local 条目同时被前向 gate 读取、被学习写入，并因果影响第一跳路由与两跳记忆。
+
+## 15　第八轮结果（E26，unified vs split 参数/状态对照）
+
+见 [E26 报告](memsoul-2.0-experiment-26-parameter-matched.md)。
+
+- Unified E22（A 可训练，284 参数）：delay3 local+h 1.000；fast-only 0.377、slow-only 0.598；
+- Split（A 可训练，324 参数）：delay0/3/5/10 都 1.000；no-local 0.000、no-h 1.000；
+- 两边都能完成 joint capability；统一 gate 不是必需；unified 参数更少且 h 有独立贡献；
+- 仍需严格参数匹配的容量控制。

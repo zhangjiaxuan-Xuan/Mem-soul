@@ -32,6 +32,7 @@
 - [E23 fast-only 探针（修正版）](../../docs/zh-CN/memsoul-2.0-experiment-23-fast-only.md)。
 - [E24 模块化拆分对照](../../docs/zh-CN/memsoul-2.0-experiment-24-split-control.md)。
 - [E25 同一激活条目的因果干预](../../docs/zh-CN/memsoul-2.0-experiment-25-causal-probe.md)。
+- [E26 unified vs split 参数/状态对照](../../docs/zh-CN/memsoul-2.0-experiment-26-parameter-matched.md)。
 
 ## 计划中的代码布局
 
