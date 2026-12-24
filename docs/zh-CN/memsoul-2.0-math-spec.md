@@ -332,6 +332,16 @@ G_{i;j,k}(t)=\sigma\!\left(\frac{\ell^{\mathrm{eff}}_{i;j,k}(t)-\theta}{T}\right
 
 结论：Hebbian 外层积可作为共享算子的无梯度实现，局部修正仍是精度主来源；backprop B 的静态泛化更好。TTT/Titans-like、PathNet/HAT/RigL、独立外部查表、多目标干扰仍待做。
 
+### 6.10 多目标干扰
+
+详见 [E9 报告](memsoul-2.0-experiment-09-multitarget.md)。每个 \((source,type)\) 两个目标：
+
+- both：共享算子训练时学两个目标，静态 p1+p2=0.607、both top-2=1.00；局部后 p1+p2=0.925；
+- single：共享只学目标 1，目标 2 在 test 才出现；静态 p1+p2=0.453、both top-2=0.00；局部后 p1+p2=0.956、both top-2=1.00；top-1 始终 1.00；
+- 单头 B 可以表达双峰关联；局部记忆可以在已有共享目标上加入新目标而不破坏 top-2。
+
+尚未测试每个源 >2 个目标、冲突目标和跨类型干扰；目前多目标不构成容量上限。
+
 ## 7　边界
 
 - 不研究新增神经元/连接（Level 3），不研究表征学习（Level 2）；短/长记忆分类与三系统对应归 mem-info。

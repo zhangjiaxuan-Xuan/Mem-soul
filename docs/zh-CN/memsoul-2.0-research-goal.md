@@ -163,6 +163,16 @@ E1 的判据（见 [数学规格第 4 节](memsoul-2.0-math-spec.md)）：
 
 结论：Hebbian 外层积是无梯度共享算子的可行 baseline；局部修正仍是精度主来源；backprop 的静态泛化更好。
 
+### 5.9　多目标干扰结果（2026-12-24，5 seeds）
+
+详见 [E9 报告](memsoul-2.0-experiment-09-multitarget.md)：
+
+- both（共享学两个目标）：静态 p1+p2=0.607、both top-2=1.00；局部后 p1+p2=0.925；
+- single（目标 2 在 test 才出现）：静态 p1+p2=0.453、both top-2=0.00；局部后 p1+p2=0.956、both top-2=1.00；
+- 单头 B 能表达双峰；局部记忆可增量加入新目标而不破坏 top-2。
+
+待补：每源 >2 目标、冲突目标、跨类型干扰，以及 TTT/Titans-like、PathNet/HAT/RigL、独立外部查表 baseline。
+
 ## 6　当前约束
 
 - **固定神经元/表征**：Level 1 不训练 embedding、不新增概念。

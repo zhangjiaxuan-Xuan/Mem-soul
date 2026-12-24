@@ -164,6 +164,20 @@ class TypedGatedAttention(nn.Module):
         return delta.detach()
 
     @torch.no_grad()
+    def local_update_dist(self, source, type_idx, target_dist, eta: float | None = None) -> torch.Tensor:
+        """Multi-target local delta update; target_dist is (B, N) and row-normalized."""
+        if not self.use_local_learning:
+            return torch.zeros_like(target_dist)
+        eta = self.eta_r if eta is None else float(eta)
+        p, _ = self.forward(source, type_idx, use_h=False, use_local=True)
+        delta = target_dist - p
+        for b in range(source.numel()):
+            s = int(source[b])
+            t = int(type_idx[b])
+            self.local[s, t] = self.local[s, t] + eta * delta[b].detach()
+        return delta.detach()
+
+    @torch.no_grad()
     def ablate_pairs(self, pairs: list[tuple[int, int, int]], reset_local: bool = True, reset_h: bool = True) -> None:
         for s, t, j in pairs:
             if reset_local:
