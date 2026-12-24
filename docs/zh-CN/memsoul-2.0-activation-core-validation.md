@@ -147,3 +147,13 @@
 - Split（A 可训练，324 参数）：delay0/3/5/10 都 1.000；no-local 0.000、no-h 1.000；
 - 两边都能完成 joint capability；统一 gate 不是必需；unified 参数更少且 h 有独立贡献；
 - 仍需严格参数匹配的容量控制。
+
+## 16　第九轮结果（E27，共享算子 A 的因果干预）
+
+见 [E27 报告](memsoul-2.0-experiment-27-shared-causal.md)。
+
+- 共享算子 raw argmax：baseline 第一跳/最终 1.000/1.000；
+- ablate A：第一跳/最终 0.025/0.013；redirect A 第一跳 1.000、最终 0.875；
+- clamp A ×5/×0.2：都保持 1.000；
+- 说明 A 是第一跳的计算因果来源；gate 饱和下 top-1 会并列，raw argmax 更干净；
+- 因果证据已覆盖 local、shared A、h 三个部分。

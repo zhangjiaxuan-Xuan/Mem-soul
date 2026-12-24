@@ -33,6 +33,7 @@
 - [E24 模块化拆分对照](../../docs/zh-CN/memsoul-2.0-experiment-24-split-control.md)。
 - [E25 同一激活条目的因果干预](../../docs/zh-CN/memsoul-2.0-experiment-25-causal-probe.md)。
 - [E26 unified vs split 参数/状态对照](../../docs/zh-CN/memsoul-2.0-experiment-26-parameter-matched.md)。
+- [E27 共享算子 A 的因果干预](../../docs/zh-CN/memsoul-2.0-experiment-27-shared-causal.md)。
 
 ## 计划中的代码布局
 

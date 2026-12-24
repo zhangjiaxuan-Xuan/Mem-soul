@@ -1,0 +1,44 @@
+{
+  "seed": 3,
+  "config": {
+    "seed": 3,
+    "n_concepts": 32,
+    "n_types": 4,
+    "embedding_dim": 8,
+    "test_frac": 0.3,
+    "top_m": 4,
+    "theta": 0.5,
+    "temperature": 0.1,
+    "epochs": 500,
+    "lr": 0.02,
+    "alpha": 3.0,
+    "redirect": 5,
+    "output": "experiments/results/exp27_shared_causal_seed3.json"
+  },
+  "n_queries": 16,
+  "baseline": {
+    "final_hard_acc": 1.0,
+    "final_target_p": 1.0,
+    "first_hop_correct": 1.0
+  },
+  "redirect_A": {
+    "final_hard_acc": 0.875,
+    "final_target_p": 0.875,
+    "first_hop_correct": 1.0
+  },
+  "ablate_A": {
+    "final_hard_acc": 0.0625,
+    "final_target_p": 0.0625,
+    "first_hop_correct": 0.125
+  },
+  "clamp_A_high": {
+    "final_hard_acc": 1.0,
+    "final_target_p": 1.0,
+    "first_hop_correct": 1.0
+  },
+  "clamp_A_low": {
+    "final_hard_acc": 1.0,
+    "final_target_p": 1.0,
+    "first_hop_correct": 1.0
+  }
+}
