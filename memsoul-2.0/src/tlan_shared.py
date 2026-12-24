@@ -32,6 +32,7 @@ class TypedGatedAttention(nn.Module):
         use_h: bool = True,
         use_local_learning: bool = True,
         use_bias: bool = True,
+        local_rule: str = "delta",
         tie_types: bool = False,
         init_std: float = 0.1,
         seed: int | None = None,
@@ -49,6 +50,7 @@ class TypedGatedAttention(nn.Module):
         self.use_h = bool(use_h)
         self.use_local_learning = bool(use_local_learning)
         self.use_bias = bool(use_bias)
+        self.local_rule = str(local_rule)
         self.tie_types = bool(tie_types)
         self.dim = int(embeddings.shape[1])
 
@@ -139,7 +141,12 @@ class TypedGatedAttention(nn.Module):
         eta = self.eta_r if eta is None else float(eta)
         p, _ = self.forward(source, type_idx, use_h=False, use_local=True)
         y = F.one_hot(target, num_classes=self.n_concepts).to(p.dtype)
-        delta = y - p
+        if self.local_rule == "delta":
+            delta = y - p
+        elif self.local_rule == "hebbian":
+            delta = y
+        else:
+            raise ValueError(f"unknown local_rule: {self.local_rule}")
         for b in range(source.numel()):
             s = int(source[b])
             t = int(type_idx[b])

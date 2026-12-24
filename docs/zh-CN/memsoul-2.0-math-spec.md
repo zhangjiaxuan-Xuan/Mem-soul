@@ -286,6 +286,18 @@ G_{i;j,k}(t)=\sigma\!\left(\frac{\ell^{\mathrm{eff}}_{i;j,k}(t)-\theta}{T}\right
 
 结构修正：多跳精确性需要足够稀疏/锐利的激活（hard/top-1 或更强 gate）；soft 激活会随跳数扩散。快痕迹能提高多跳路径精度，但会衰减。
 
+### 6.6 门控/稀疏/温度/阈值/局部规则扫描
+
+详见 [E5 报告](memsoul-2.0-experiment-05-gate-scan.md)。关键结果：
+
+- top-4/T=0.2 是坏中间组合：2-hop same/mixed soft 0.395/0.657；top-1、top-8、dense 都是 1.00；hard top-1 始终 1.00；
+- T=0.05/0.1 时 top-4 也精确（2-hop 1.00）；T=0.5/1.0 时 one-hop 掉到 0.69/0.44；
+- theta=0 失败（one-hop 0.09）；theta=0.5/1.0 可工作；theta=1.0 在 top-4/T=0.2 下 2-hop 也回到 1.00；
+- delta 与 Hebbian（target-only）在当前任务上等价（exception 局部学习都 1.00）；
+- 类型私有 vs tie 1.00 vs 0.25、bias 0.10 vs 1.00（E2）仍是有效结构结论。
+
+结构修正：多跳应使用 top-1 hard 或低温（T≤0.1）top-m，或用更完整的 dense 分布；不要默认 top-4/T=0.2。门控锐度/阈值必须作为结构变量报告。
+
 ## 7　边界
 
 - 不研究新增神经元/连接（Level 3），不研究表征学习（Level 2）；短/长记忆分类与三系统对应归 mem-info。

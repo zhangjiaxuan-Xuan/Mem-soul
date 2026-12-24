@@ -120,6 +120,16 @@ E1 的判据（见 [数学规格第 4 节](memsoul-2.0-math-spec.md)）：
 
 结构修正：多跳需要稀疏/锐利激活；soft top-4 会扩散；快痕迹可暂时稳定多跳路径。
 
+### 5.5　结构扫描结果（2026-12-24，5 seeds）
+
+门控/稀疏/温度/阈值/局部规则扫描已完成，详见 [E5 报告](memsoul-2.0-experiment-05-gate-scan.md)：
+
+- top-4/T=0.2 是坏中间组合（2-hop 0.395/0.657）；top-1、top-8、dense 都 1.00；hard top-1 始终 1.00；
+- T=0.05/0.1 时 top-4 也精确；T=0.5/1.0 的 one-hop 掉到 0.69/0.44；
+- theta=0 失败（one-hop 0.09）；theta=1.0 可把 top-4/T=0.2 的 2-hop 拉回 1.00；
+- delta 与 Hebbian 在当前任务上等价（exception 局部学习都 1.00）；
+- 结构修正：多跳推荐 top-1 hard 或低温（T≤0.1）top-m，或 dense 分布；不要默认 top-4/T=0.2。
+
 ## 6　当前约束
 
 - **固定神经元/表征**：Level 1 不训练 embedding、不新增概念。

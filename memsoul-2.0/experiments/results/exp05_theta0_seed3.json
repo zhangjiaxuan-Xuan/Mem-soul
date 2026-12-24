@@ -1,0 +1,76 @@
+{
+  "seed": 3,
+  "config": {
+    "seed": 3,
+    "n_concepts": 32,
+    "n_types": 4,
+    "test_frac": 0.3,
+    "exception_frac": 0.5,
+    "shifts": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "embedding_dim": 8,
+    "top_m": 4,
+    "theta": 0.0,
+    "temperature": 0.2,
+    "lambda_h": 0.9,
+    "eta_r": 0.2,
+    "local_rule": "delta",
+    "epochs": 500,
+    "lr": 0.02,
+    "trials": 20,
+    "output": "experiments/results/exp05_theta0_seed3.json"
+  },
+  "n_parameters": 384,
+  "one_hop_test": {
+    "accuracy": 0.15000000596046448,
+    "target_p": 0.11250074207782745
+  },
+  "static": {
+    "inrule": {
+      "accuracy": 0.15000000596046448,
+      "target_p": 0.11250074207782745
+    },
+    "exception": {
+      "accuracy": 0.05000000074505806,
+      "target_p": 0.02500000037252903
+    },
+    "all": {
+      "accuracy": 0.10000000149011612,
+      "target_p": 0.06875036656856537
+    }
+  },
+  "local": {
+    "inrule": {
+      "accuracy": 0.5,
+      "target_p": 0.200236514210701
+    },
+    "exception": {
+      "accuracy": 0.550000011920929,
+      "target_p": 0.17500397562980652
+    },
+    "all": {
+      "accuracy": 0.5249999761581421,
+      "target_p": 0.18762025237083435
+    }
+  },
+  "compose_same2_soft": {
+    "accuracy": 0.05000000074505806,
+    "target_p": 0.029687893576920033
+  },
+  "compose_mixed2_soft": {
+    "accuracy": 0.058333334202567734,
+    "target_p": 0.037500259350053966
+  },
+  "compose_same2_hard": {
+    "accuracy": 0.05000000074505806,
+    "target_p": 0.05000000074505806
+  },
+  "compose_mixed2_hard": {
+    "accuracy": 0.06666666766007741,
+    "target_p": 0.06666666766007741
+  }
+}
