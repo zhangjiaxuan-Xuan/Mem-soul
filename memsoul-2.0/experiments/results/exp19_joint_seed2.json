@@ -1,0 +1,156 @@
+{
+  "seed": 2,
+  "config": {
+    "seed": 2,
+    "n_concepts": 32,
+    "n_types": 4,
+    "embedding_dim": 8,
+    "test_frac": 0.3,
+    "top_m": 4,
+    "theta": 0.5,
+    "temperature": 0.1,
+    "epochs": 500,
+    "lr": 0.02,
+    "trials": 20,
+    "exceptions_per_type": 2,
+    "decay_steps": 50,
+    "output": "experiments/results/exp19_joint_seed2.json"
+  },
+  "base_2hop": {
+    "soft": {
+      "accuracy": 1.0,
+      "target_p": 0.33990214616060255,
+      "n": 160
+    },
+    "hard": {
+      "accuracy": 1.0,
+      "target_p": 1.0,
+      "n": 160
+    }
+  },
+  "exception_before": {
+    "soft": {
+      "accuracy": 0.0,
+      "target_p": 0.02061456674709916,
+      "n": 16
+    },
+    "hard": {
+      "accuracy": 0.0,
+      "target_p": 0.0,
+      "n": 16
+    }
+  },
+  "n_exception_queries": 16,
+  "exception_isolated_after_local": {
+    "soft": {
+      "accuracy": 1.0,
+      "target_p": 0.4306185394525528,
+      "n": 16
+    },
+    "hard": {
+      "accuracy": 1.0,
+      "target_p": 1.0,
+      "n": 16
+    }
+  },
+  "exception_h_before_local_activated": {
+    "soft": {
+      "accuracy": 0.5,
+      "target_p": 0.2146788565441966,
+      "n": 16
+    },
+    "hard": {
+      "accuracy": 1.0,
+      "target_p": 1.0,
+      "n": 16
+    }
+  },
+  "exception_h_before_local_decayed": {
+    "soft": {
+      "accuracy": 0.0,
+      "target_p": 0.020769792143255472,
+      "n": 16
+    },
+    "hard": {
+      "accuracy": 0.0,
+      "target_p": 0.0,
+      "n": 16
+    }
+  },
+  "exception_h_before_local_reactivated": {
+    "soft": {
+      "accuracy": 0.5,
+      "target_p": 0.2146788565441966,
+      "n": 16
+    },
+    "hard": {
+      "accuracy": 1.0,
+      "target_p": 1.0,
+      "n": 16
+    }
+  },
+  "exception_after_local": {
+    "soft": {
+      "accuracy": 1.0,
+      "target_p": 0.4227171614766121,
+      "n": 16
+    },
+    "hard": {
+      "accuracy": 1.0,
+      "target_p": 1.0,
+      "n": 16
+    }
+  },
+  "exception_after_local_first": {
+    "soft": {
+      "accuracy": 1.0,
+      "target_p": 0.4187619686126709,
+      "n": 8
+    },
+    "hard": {
+      "accuracy": 1.0,
+      "target_p": 1.0,
+      "n": 8
+    }
+  },
+  "exception_after_local_second": {
+    "soft": {
+      "accuracy": 1.0,
+      "target_p": 0.4266723543405533,
+      "n": 8
+    },
+    "hard": {
+      "accuracy": 1.0,
+      "target_p": 1.0,
+      "n": 8
+    }
+  },
+  "base_2hop_after_local": {
+    "soft": {
+      "accuracy": 0.58125,
+      "target_p": 0.22353602291550487,
+      "n": 160
+    },
+    "hard": {
+      "accuracy": 0.5875,
+      "target_p": 0.5875,
+      "n": 160
+    }
+  },
+  "base_2hop_untouched_after_local": {
+    "soft": {
+      "accuracy": 0.9893617021276596,
+      "target_p": 0.33431268340729653,
+      "n": 94
+    },
+    "hard": {
+      "accuracy": 1.0,
+      "target_p": 1.0,
+      "n": 94
+    }
+  },
+  "locality": {
+    "max_change_touched_rows": 1.0944817066192627,
+    "max_change_untouched_rows": 0.0
+  }
+}
