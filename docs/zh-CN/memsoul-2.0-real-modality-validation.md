@@ -13,7 +13,9 @@
 
 这不是要把它们变成 LLM/VLM 的 token 上下文，而是把它们当作**连续时间序列/传感器流**，验证激活系统在真实世界子集上的在线预测、适应、记忆和路由。
 
-## 2　本地已有数据
+## 2　选定的真实世界数据
+
+### 视觉 + 机器人多模态（本地已有）
 
 `/home/x/Xcode/data/robot_rlds/` 已存在真实机器人 RLDS 数据：
 
@@ -21,16 +23,47 @@
   - austin_buds, austin_sailor, austin_sirius, berkeley_fanuc_manipulation,
     berkeley_gnm_cory_hall, berkeley_gnm_sac_son, cmu_stretch, jaco_play,
     utaustin_mutex, viola；
-- **DROID**：droid_100，约 2.1G。
+- **DROID**：droid_100，约 2.1G；[DROID 官方](https://droid-dataset.github.io/)。
 
-这些数据包含真实机器人视角的连续观测、本体状态/动作，适合做：
+这些数据包含真实机器人视角的连续观测、本体状态/动作，是社区常用的真实机器人视觉+动作数据。
 
-- 视觉+动作/状态的在线世界模型；
-- 新环境/新 embodiment 下的在线适应；
-- 传感器噪声、丢帧、相机变化；
-- 多任务/跨机器人泛化。
+### 音频（选定）
 
-目前本地**尚未发现现成的音频和触觉数据集**；需要后续补充真实机器人音频或触觉数据（例如带触觉/音频的机器人操作数据集）。
+- **ESC-50**：2,000 个 4 秒环境声片段，50 类，5 个官方 fold；社区标准环境声基准，真实录音。
+  - 官方：[ESC-50](https://github.com/karolpiczak/ESC-50)
+  - 用途：连续波形/log-mel 的下一帧预测、事件/变化检测、噪声下在线适应；不做语音转文字。
+  - 许可证：整体 CC BY-NC（研究/非商业），需遵守原始文件许可。
+
+### 触觉 + 视觉（选定）
+
+- **Touch and Go**：真实配对视觉-触觉数据，13.9k 次触觉交互、约 4k 个物体，GelSight 触觉传感器；社区常用的 visuo-tactile 数据。
+  - 官方：[Touch and Go](https://touch-and-go.github.io/)
+  - 用途：视觉+触觉的连续接触/材料/滑移预测、跨模态路由；
+  - 许可证：research-only（不可商用）。
+
+### 视觉 + 音频 + 触觉/力 + 动作（选定，多模态）
+
+- **RH20T**：真实机器人操作，超过 110k 条接触丰富的轨迹；包含视觉、力/力矩、音频、部分触觉、动作和机器人状态。
+  - 官方：[RH20T](https://rh20t.github.io/)
+  - 规模很大；先下载/使用一个 cfg 子集，不一次性全量下载；
+  - 许可证：dual CC BY-SA 4.0 / CC BY-NC 4.0 风格（以数据集页面为准），研究使用。
+
+### 默认优先级
+
+1. **P0 smoke**：DROID-100 视觉+本体+动作；ESC-50 音频；Touch and Go 小规模视觉-触觉。
+2. **P1 scale**：OXE 跨 embodiment；RH20T 的视觉+音频+力/触觉+动作子集。
+3. **P2 optional scale-up**：AudioSet/FSD50K 等更大音频集（在 P0/P1 稳定后再考虑）。
+
+### 当前环境依赖
+
+- Emu3p5 环境有 `torch`/`torchvision`/`soundfile`，但**缺 TensorFlow/TFDS**；
+  本地 OXE/DROID 是 TFRecord/RLDS，加载需要安装 `tensorflow-cpu` + `tensorflow_datasets`，或使用带 TF/TFDS 的独立环境；
+- 音频侧当前也缺 `librosa`；
+- 触觉/多模态数据需要先下载并确认字段对齐。
+
+## 2.1　本地已有数据的定位
+
+本地 OXE/DROID 是真实机器人视觉+本体+动作数据；音频和触觉数据目前本地不存在，需要从上述公开源补齐。
 
 ## 3　固定外部表征
 
@@ -85,6 +118,11 @@
 
 ## 7　当前状态
 
-- goal 已暂停，尚未开始真实模态实验；
-- 后续第一步建议：用 DROID/OXE 做视觉+本体+动作的连续预测/适应 smoke test，再补音频与触觉数据；
+- 旧 goal 已暂停；已创建新的真实模态验证 goal（`goal-58a185d3-913a-4f65-b077-99f5513e4c6d`，128 轮）；
+- 尚未开始真实模态实验；本地 DROID/OXE 可用，但 Emu3p5 缺 TensorFlow/TFDS；音频缺 librosa；
+- P0 下一步：
+  1. 准备 TF/TFDS 环境并加载 DROID droid_100 的视觉+本体+动作字段；
+  2. 下载 ESC-50 并实现固定 log-mel 特征；
+  3. 下载 Touch and Go 小规模子集并确认视觉-触觉字段；
+  4. 之后用 RH20T 子集做视觉+音频+力/触觉+动作的多模态验证；
 - 现有 E28–E37 的 2D 线性世界只是机制探针，不是真实模态验证。

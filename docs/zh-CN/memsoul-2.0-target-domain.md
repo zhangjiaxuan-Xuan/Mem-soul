@@ -82,5 +82,6 @@ Mem-soul 2.0 的激活系统假设主要服务于：
 
 - 高维验证优先使用真实视觉、音频、触觉与多模态连续数据，而不是继续只用 2D 线性合成任务；
 - 本地已有 `/home/x/Xcode/data/robot_rlds/`：OXE 10 个真实机器人数据集（约 87G）+ DROID droid_100（约 2.1G）；
-- 音频/触觉数据目前本地未发现，后续补充；
+- 已选定公开真实数据：视觉 OXE/DROID；音频 ESC-50；触觉/视觉 Touch and Go；多模态 RH20T 子集（视觉+音频+力/触觉+动作）；
+- 当前环境缺 TensorFlow/TFDS（OXE/DROID 的 RLDS/TFRecord 加载）与 librosa（音频特征），需要补充；
 - 计划与边界见 [真实世界模态验证计划](memsoul-2.0-real-modality-validation.md)。
