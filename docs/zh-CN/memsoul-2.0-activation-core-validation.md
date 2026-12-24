@@ -78,3 +78,14 @@
 重要修正：例外目标必须按全局 exception map 沿路径定义；按“每个查询只算自己的例外”会得到假干扰（0.8），实际是地面真值不一致。
 
 结论：B 能通过四角色联合能力探针；但 B 的角色仍是人工设置的，尚未证明训练后自然分工或拆分版做不到。下一轮进入计算逻辑设计 v0：可训练多 factor/混合/门控、模块化拆分对照和因果干预。
+
+## 9　第二轮结果（E20，ActivationCore v0）
+
+见 [E20 报告](memsoul-2.0-experiment-20-meta-dynamics.md)。
+
+- 冻结共享 A，只训练 per-type gate \(\theta/T\)、局部更新率 \(\eta\)、共享/局部混合权重；
+- 1 步局部学习的 exception accuracy 0.058 → 1.000，base 1.000；
+- 训练得到：T 0.1→0.018、theta 0.5→0.674、eta 0.2→0.579、mix_local 1→1.574；
+- 5 seeds 稳定；但仍是 shared/local 两因子、A 冻结、无 h、单步 one-hop。
+
+下一步：加入可训练 fast trace/混合，联合训练 A，多因子/多头，模块化拆分对照与因果干预。
