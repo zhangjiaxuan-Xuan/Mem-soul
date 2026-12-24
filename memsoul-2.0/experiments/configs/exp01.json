@@ -1,0 +1,17 @@
+{
+  "n_concepts": 32,
+  "n_types": 4,
+  "test_frac": 0.3,
+  "top_m": 4,
+  "theta": 0.5,
+  "temperature": 0.2,
+  "lambda_h": 0.9,
+  "eta_r": 0.2,
+  "init": "zeros",
+  "trials": 20,
+  "decay_steps": 10,
+  "epochs": 200,
+  "lr": 0.05,
+  "seeds": [0, 1, 2, 3, 4],
+  "modes": ["fast_only", "local_only", "local_h", "backprop_local", "static", "softmax_ft"]
+}

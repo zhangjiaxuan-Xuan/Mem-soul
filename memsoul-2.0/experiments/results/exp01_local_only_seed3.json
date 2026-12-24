@@ -1,0 +1,223 @@
+{
+  "mode": "local_only",
+  "seed": 3,
+  "config": {
+    "mode": "local_only",
+    "seed": 3,
+    "n_concepts": 32,
+    "n_types": 4,
+    "test_frac": 0.3,
+    "top_m": 4,
+    "theta": 0.5,
+    "temperature": 0.2,
+    "lambda_h": 0.9,
+    "eta_r": 0.2,
+    "init": "zeros",
+    "init_std": 0.1,
+    "trials": 20,
+    "decay_steps": 10,
+    "epochs": 200,
+    "lr": 0.05,
+    "output": "experiments/results/exp01_local_only_seed3.json"
+  },
+  "n_train": 88,
+  "n_test": 40,
+  "task_seed": 12348,
+  "initial": {
+    "accuracy": 0.02500000037252903,
+    "target_p": 0.02500000037252903,
+    "nll": 16.717243194580078,
+    "entropy": 1.3862944841384888,
+    "active_fraction": 0.125
+  },
+  "learning_curve": [
+    {
+      "accuracy": 1.0,
+      "target_p": 0.43986010551452637,
+      "nll": 0.8219388723373413,
+      "entropy": 1.3007975816726685,
+      "active_fraction": 0.125,
+      "trial": 1
+    },
+    {
+      "accuracy": 1.0,
+      "target_p": 0.5478927493095398,
+      "nll": 0.6018845438957214,
+      "entropy": 1.1849998235702515,
+      "active_fraction": 0.125,
+      "trial": 2
+    },
+    {
+      "accuracy": 1.0,
+      "target_p": 0.6219550371170044,
+      "nll": 0.47495999932289124,
+      "entropy": 1.0783075094223022,
+      "active_fraction": 0.125,
+      "trial": 3
+    },
+    {
+      "accuracy": 1.0,
+      "target_p": 0.6719925999641418,
+      "nll": 0.39753633737564087,
+      "entropy": 0.993054211139679,
+      "active_fraction": 0.125,
+      "trial": 4
+    },
+    {
+      "accuracy": 1.0,
+      "target_p": 0.7065931558609009,
+      "nll": 0.3473127782344818,
+      "entropy": 0.9274845123291016,
+      "active_fraction": 0.125,
+      "trial": 5
+    },
+    {
+      "accuracy": 1.0,
+      "target_p": 0.7312542200088501,
+      "nll": 0.3130001127719879,
+      "entropy": 0.8772382736206055,
+      "active_fraction": 0.125,
+      "trial": 6
+    },
+    {
+      "accuracy": 1.0,
+      "target_p": 0.7493272423744202,
+      "nll": 0.28858262300491333,
+      "entropy": 0.8384557962417603,
+      "active_fraction": 0.125,
+      "trial": 7
+    },
+    {
+      "accuracy": 1.0,
+      "target_p": 0.7628852725028992,
+      "nll": 0.27064934372901917,
+      "entropy": 0.808222770690918,
+      "active_fraction": 0.125,
+      "trial": 8
+    },
+    {
+      "accuracy": 1.0,
+      "target_p": 0.7732518315315247,
+      "nll": 0.2571515440940857,
+      "entropy": 0.7844221591949463,
+      "active_fraction": 0.125,
+      "trial": 9
+    },
+    {
+      "accuracy": 1.0,
+      "target_p": 0.7926294207572937,
+      "nll": 0.23240259289741516,
+      "entropy": 0.7382478713989258,
+      "active_fraction": 0.125,
+      "trial": 10
+    },
+    {
+      "accuracy": 1.0,
+      "target_p": 0.7992914319038391,
+      "nll": 0.22403006255626678,
+      "entropy": 0.7218824625015259,
+      "active_fraction": 0.125,
+      "trial": 11
+    },
+    {
+      "accuracy": 1.0,
+      "target_p": 0.8045728802680969,
+      "nll": 0.21744397282600403,
+      "entropy": 0.7086950540542603,
+      "active_fraction": 0.125,
+      "trial": 12
+    },
+    {
+      "accuracy": 1.0,
+      "target_p": 0.8091425895690918,
+      "nll": 0.21178030967712402,
+      "entropy": 0.6971412897109985,
+      "active_fraction": 0.125,
+      "trial": 13
+    },
+    {
+      "accuracy": 1.0,
+      "target_p": 0.8132920265197754,
+      "nll": 0.20666523277759552,
+      "entropy": 0.6865330934524536,
+      "active_fraction": 0.125,
+      "trial": 14
+    },
+    {
+      "accuracy": 1.0,
+      "target_p": 0.8173068761825562,
+      "nll": 0.20174077153205872,
+      "entropy": 0.6761609315872192,
+      "active_fraction": 0.125,
+      "trial": 15
+    },
+    {
+      "accuracy": 1.0,
+      "target_p": 0.8215256929397583,
+      "nll": 0.19659225642681122,
+      "entropy": 0.6651450395584106,
+      "active_fraction": 0.125,
+      "trial": 16
+    },
+    {
+      "accuracy": 1.0,
+      "target_p": 0.8256770968437195,
+      "nll": 0.1915515959262848,
+      "entropy": 0.6541869640350342,
+      "active_fraction": 0.125,
+      "trial": 17
+    },
+    {
+      "accuracy": 1.0,
+      "target_p": 0.8272675275802612,
+      "nll": 0.18962709605693817,
+      "entropy": 0.6499583721160889,
+      "active_fraction": 0.125,
+      "trial": 18
+    },
+    {
+      "accuracy": 1.0,
+      "target_p": 0.8287006616592407,
+      "nll": 0.18789628148078918,
+      "entropy": 0.6461318135261536,
+      "active_fraction": 0.125,
+      "trial": 19
+    },
+    {
+      "accuracy": 1.0,
+      "target_p": 0.8297802805900574,
+      "nll": 0.18659423291683197,
+      "entropy": 0.6432395577430725,
+      "active_fraction": 0.125,
+      "trial": 20
+    }
+  ],
+  "final": {
+    "accuracy": 1.0,
+    "target_p": 0.8297802805900574,
+    "nll": 0.18659423291683197,
+    "entropy": 0.6432395577430725,
+    "active_fraction": 0.125
+  },
+  "r_locality": {
+    "max_abs_change_touched_rows": 1.1674566268920898,
+    "max_abs_change_untouched_rows": 0.0,
+    "mean_abs_change_touched_rows": 0.0728822723031044
+  },
+  "ablation": {
+    "true_path_ablated": {
+      "accuracy": 1.0,
+      "target_p": 0.27694547176361084,
+      "nll": 1.2839348316192627,
+      "entropy": 1.3844016790390015,
+      "active_fraction": 0.125
+    },
+    "random_path_ablated": {
+      "accuracy": 1.0,
+      "target_p": 0.822817325592041,
+      "nll": 0.19502100348472595,
+      "entropy": 0.6613582968711853,
+      "active_fraction": 0.125
+    }
+  }
+}

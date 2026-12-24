@@ -1,0 +1,54 @@
+{
+  "mode": "fast_only",
+  "seed": 0,
+  "config": {
+    "mode": "fast_only",
+    "seed": 0,
+    "n_concepts": 32,
+    "n_types": 4,
+    "test_frac": 0.3,
+    "top_m": 4,
+    "theta": 0.5,
+    "temperature": 0.2,
+    "lambda_h": 0.9,
+    "eta_r": 0.2,
+    "init": "zeros",
+    "init_std": 0.1,
+    "trials": 20,
+    "decay_steps": 10,
+    "epochs": 200,
+    "lr": 0.05,
+    "output": "experiments/results/exp01_fast_only_seed0.json"
+  },
+  "n_train": 88,
+  "n_test": 40,
+  "task_seed": 12345,
+  "base": {
+    "accuracy": 0.0,
+    "target_p": 0.01875000074505806,
+    "nll": 17.14310073852539,
+    "entropy": 1.3862944841384888,
+    "active_fraction": 0.125
+  },
+  "activated": {
+    "accuracy": 1.0,
+    "target_p": 0.8024041056632996,
+    "nll": 0.22014299035072327,
+    "entropy": 0.7141329050064087,
+    "active_fraction": 0.125
+  },
+  "decayed": {
+    "accuracy": 1.0,
+    "target_p": 0.5839267373085022,
+    "nll": 0.5379798412322998,
+    "entropy": 1.1360961198806763,
+    "active_fraction": 0.125
+  },
+  "reactivated": {
+    "accuracy": 1.0,
+    "target_p": 0.8024041056632996,
+    "nll": 0.22014299035072327,
+    "entropy": 0.7141329050064087,
+    "active_fraction": 0.125
+  }
+}
