@@ -29,6 +29,8 @@
 - [真实世界模态验证计划](../../docs/zh-CN/memsoul-2.0-real-modality-validation.md)：真实视觉/音频/触觉+多模态连续数据；本地已有 OXE/DROID。
 - [基础工作优先](../../docs/zh-CN/memsoul-2.0-foundation-priority.md)：暂停扩大真实高维数据，先解决 expert 对称性、信用分配、end-to-end 训练与简洁单元。
 - [项目环境与 GPU 约定](../../docs/zh-CN/memsoul-2.0-environment.md)：项目级 `.venv`、CUDA、`.env` 与数据路径。
+- [实验设计与文献检索协议](../../docs/zh-CN/memsoul-2.0-research-protocol.md)：baseline 阶梯、统计设计、实验后 literature check。
+- [与 Transformer 的共同设计原则](../../docs/zh-CN/memsoul-2.0-transformer-co-design.md)：外挂/共设计/替换三级对照。
 - [激活系统能力验证与设计稿](../../docs/zh-CN/memsoul-2.0-activation-core-validation.md) 与 [E19 联合能力探针](../../docs/zh-CN/memsoul-2.0-experiment-19-joint-capability.md)。
 - [E20 ActivationCore v0：内部动力学元训练](../../docs/zh-CN/memsoul-2.0-experiment-20-meta-dynamics.md)。
 - [E21 联合训练共享 A 与内部动力学](../../docs/zh-CN/memsoul-2.0-experiment-21-joint-dynamics.md)。

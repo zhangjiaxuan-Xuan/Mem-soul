@@ -1,5 +1,6 @@
 {
   "seed": 2,
+  "device": "cuda",
   "config": {
     "seed": 2,
     "em_iters": 20,
@@ -8,19 +9,28 @@
     "ridge": 0.01
   },
   "oracle": {
-    "all_mse": 0.1446298360824585,
+    "all_mse": 0.09405763447284698,
     "context_acc": null
   },
   "router": {
-    "all_mse": 0.04180673509836197,
-    "context_acc": 0.0
+    "all_mse": 0.042850006371736526,
+    "context_acc": 0.25
   },
   "no_memory": {
-    "all_mse": 0.06711967289447784,
+    "all_mse": 0.06711966544389725,
     "context_acc": null
   },
   "shared": {
     "all_mse": 0.06584583967924118,
     "context_acc": null
+  },
+  "permuted": {
+    "permutation": [
+      1,
+      0,
+      2
+    ],
+    "matched_context_acc": 0.9925,
+    "matched_oracle_mse": 0.041396912187337875
   }
 }

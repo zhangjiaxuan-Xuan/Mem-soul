@@ -289,16 +289,18 @@
 
 见 [E42 报告](memsoul-2.0-experiment-42-em-experts.md)。
 
-- 无标签 EM（weighted ridge, γ=200）+ raw router；5 seeds；
-- oracle 真实 mode gate MSE 0.1562；router 0.0445、context acc 0.264；no-memory 0.0673；shared 0.0648；
-- EM 产生潜在分工但未恢复真实 mode；专家 MSE 0.1187；
-- 结论：EM 部分缓解平均化，但 hidden context 可辨识性未解决。
+- 5 seeds GPU；无标签 EM + raw router；
+- raw router 0.0416；raw context acc 0.394；
+- **permutation-matched context acc 0.929；matched oracle MSE 0.0316**；
+- no-memory 0.0677；shared 0.0648；
+- 结论：EM 在 expert 标签置换下恢复了真实 mode；之前“未恢复”是标签对齐错误。
 
 ## 32　基础工作：时间先验 HMM-EM（E43）
 
 见 [E43 报告](memsoul-2.0-experiment-43-hmm-em.md)。
 
-- E-step 用 sticky HMM（stay=0.8）forward-backward；γ=200；5 seeds；
-- oracle 0.1459；router 0.0545、context acc 0.294；no-memory 0.0677；shared 0.0648；
-- 比 E42 的 router 0.0445 更差；时间先验仍未恢复真实 mode；
-- 说明需要更强的可辨识性结构/重启/硬分配，而不是仅加时间平滑。
+- E-step 用 sticky HMM（stay=0.8）forward-backward；γ=200；5 seeds GPU；
+- raw router 0.0377；raw context acc 0.400；
+- **permutation-matched context acc 0.954；matched oracle MSE 0.0317**；
+- no-memory 0.0677；shared 0.0648；
+- 结论：HMM-EM 在置换下恢复真实 mode；时间先验有效；此前结论是标签对齐错误。

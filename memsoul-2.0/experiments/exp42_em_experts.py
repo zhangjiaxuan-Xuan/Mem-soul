@@ -11,6 +11,7 @@ Goal: address the E35 expert-symmetry/credit-assignment failure without labels.
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import math
 import random
@@ -62,23 +63,24 @@ def make_data(seed, episodes, horizon, noise, seg=5):
 
 
 def fit_ridge(X, Y, ridge=1e-2):
-    return torch.linalg.solve(X.T @ X + ridge * torch.eye(X.shape[1]), X.T @ Y).T
+    return torch.linalg.solve(X.T @ X + ridge * torch.eye(X.shape[1], device=X.device), X.T @ Y).T
 
 
 def weighted_ridge(X, Y, w, ridge):
     # w: (N,)
     Xw = X * w[:, None]
-    return torch.linalg.solve(Xw.T @ X + ridge * torch.eye(X.shape[1]), Xw.T @ Y).T
+    return torch.linalg.solve(Xw.T @ X + ridge * torch.eye(X.shape[1], device=X.device), Xw.T @ Y).T
 
 
 def raw_router_train(W, Xtr, Ytr, router, epochs, lr):
     K = len(W); H = router[0].shape[0]
+    device = W[0].device
     opt = torch.optim.Adam(router, lr=lr)
     Wd = [w.detach() for w in W]
     for _ in range(epochs):
         opt.zero_grad(); loss = 0.0
         for e in range(Xtr.shape[0]):
-            h = torch.zeros(H)
+            h = torch.zeros(H, device=device)
             for t in range(Xtr.shape[1]):
                 h = torch.tanh(Xtr[e, t] @ router[0].T + h @ router[1].T + router[2])
                 g = torch.softmax(h @ router[3].T, dim=0)
@@ -89,19 +91,20 @@ def raw_router_train(W, Xtr, Ytr, router, epochs, lr):
 
 def eval_router(W, W_shared, router, Xte, Yte, Kte):
     K = len(W); H = router[0].shape[0]
+    device = W[0].device
     names = ["oracle", "router", "no_memory", "shared"]
     out = {}
     for name in names:
         mse, acc = [], []
         for e in range(Xte.shape[0]):
-            h = torch.zeros(H)
+            h = torch.zeros(H, device=device)
             for t in range(Xte.shape[1]):
                 if name == "oracle":
-                    g = torch.zeros(K); g[int(Kte[e, t])] = 1.0
+                    g = torch.zeros(K, device=device); g[int(Kte[e, t])] = 1.0
                 elif name == "no_memory":
                     g = torch.ones(K) / K
                 elif name == "shared":
-                    g = torch.zeros(K); g[0] = 1.0
+                    g = torch.zeros(K, device=device); g[0] = 1.0
                 else:
                     h = torch.tanh(Xte[e, t] @ router[0].T + h @ router[1].T + router[2])
                     g = torch.softmax(h @ router[3].T, dim=0)
@@ -114,6 +117,39 @@ def eval_router(W, W_shared, router, Xte, Yte, Kte):
             "context_acc": float(sum(acc) / len(acc)) if acc else None,
         }
     return out
+
+
+def eval_permuted(W, router, Xte, Yte, Kte):
+    """Diagnostic: context labels are identifiable only up to permutation."""
+    K = len(W); H = router[0].shape[0]
+    device = W[0].device
+    conf = torch.zeros(K, K, device=device)
+    pk_all, true_all, target_all = [], [], []
+    for e in range(Xte.shape[0]):
+        h = torch.zeros(H, device=device)
+        for t in range(Xte.shape[1]):
+            h = torch.tanh(Xte[e, t] @ router[0].T + h @ router[1].T + router[2])
+            g = torch.softmax(h @ router[3].T, dim=0)
+            true_all.append(int(Kte[e, t]))
+            conf[int(Kte[e, t]), int(g.argmax())] += 1
+            pk_all.append(torch.stack([W[k] @ Xte[e, t] for k in range(K)]))
+            target_all.append(Yte[e, t])
+    best = None
+    for perm in itertools.permutations(range(K)):
+        score = sum(conf[i, perm[i]] for i in range(K)).item()
+        if best is None or score > best[0]:
+            best = (score, perm)
+    score, perm = best
+    matched_acc = score / len(true_all)
+    # matched oracle gate: true mode i -> expert perm[i]
+    matched_mse = []
+    for pk, true, target in zip(pk_all, true_all, target_all):
+        matched_mse.append((pk[perm[true]] - target) ** 2)
+    return {
+        "permutation": list(perm),
+        "matched_context_acc": matched_acc,
+        "matched_oracle_mse": float(torch.stack(matched_mse).mean().item()),
+    }
 
 
 def main():
@@ -131,12 +167,15 @@ def main():
     p.add_argument("--hidden", type=int, default=16)
     args = p.parse_args()
     set_seed(args.seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     Xtr, Ytr, Ktr = make_data(args.seed + 11, args.train_episodes, args.horizon, args.noise)
     Xte, Yte, Kte = make_data(args.seed + 22, args.test_episodes, args.horizon, args.noise)
+    Xtr, Ytr, Ktr = Xtr.to(device), Ytr.to(device), Ktr.to(device)
+    Xte, Yte, Kte = Xte.to(device), Yte.to(device), Kte.to(device)
     K = 3
     Xf = Xtr.reshape(-1, 5); Yf = Ytr.reshape(-1, 2); Kf = Ktr.reshape(-1)
     W_shared = fit_ridge(Xf, Yf, args.ridge)
-    W = [torch.nn.Parameter(torch.randn(2, 5) * 0.3) for _ in range(K)]
+    W = [torch.nn.Parameter(torch.randn(2, 5, device=device) * 0.3) for _ in range(K)]
     for it in range(args.em_iters):
         with torch.no_grad():
             errs = torch.stack([((Yf - Xf @ W[k].T) ** 2).mean(1) for k in range(K)], dim=1)
@@ -150,17 +189,18 @@ def main():
         expert_mse = []
         for k in range(K):
             expert_mse.append(((Xte.reshape(-1, 5) @ W[k].T - Yte.reshape(-1, 2)) ** 2).mean().item())
-    out = {"seed": args.seed, "config": vars(args).copy(), "expert_mse": expert_mse}
+    out = {"seed": args.seed, "device": str(device), "config": vars(args).copy(), "expert_mse": expert_mse}
 
     H = args.hidden
     router = [
-        torch.nn.Parameter(torch.randn(H, 5) * 0.5),
-        torch.nn.Parameter(torch.randn(H, H) * 0.3),
-        torch.nn.Parameter(torch.zeros(H)),
-        torch.nn.Parameter(torch.randn(K, H) * 0.5),
+        torch.nn.Parameter(torch.randn(H, 5, device=device) * 0.5),
+        torch.nn.Parameter(torch.randn(H, H, device=device) * 0.3),
+        torch.nn.Parameter(torch.zeros(H, device=device)),
+        torch.nn.Parameter(torch.randn(K, H, device=device) * 0.5),
     ]
     raw_router_train(W, Xtr, Ytr, router, args.router_epochs, args.router_lr)
     out.update(eval_router(W, W_shared, router, Xte, Yte, Kte))
+    out["permuted"] = eval_permuted(W, router, Xte, Yte, Kte)
     print(json.dumps(out, ensure_ascii=False, indent=2))
 
 

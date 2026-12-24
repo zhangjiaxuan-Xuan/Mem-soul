@@ -1,0 +1,108 @@
+# Mem-soul 2.0 实验设计与文献检索协议
+
+2026 年 12 月 24 日 · 基础工作阶段
+
+本协议遵循 `experimental-design`、`hypothesis-generation`、`statistical-power`、`statistical-analysis`、`paper-lookup` 等技能；每次实验前后都按本协议执行。
+
+## 1　实验前：问题与设计
+
+1. **冻结问题**：写成可证伪的 research question / hypothesis；区分 observation、hypothesis、prediction、alternative、negative control。
+2. **明确单位与重复**：episode/sequence 是主要分析单位；随机种子是独立重复；不要把同一 episode 内多个 transition 当成独立样本（避免 pseudoreplication）。
+3. **固定数据与切分**：所有 baseline 共用同一 train/val/test 切分；在 test 上不调参；需要预注册的预测和决策规则。
+4. **设计**：
+   - 因子实验（如 activation 集成级别 × 是否 fast trace/router）；
+   - 按 seed/task block；同一 seed 下做 paired comparison；
+   - 匹配参数、状态、FLOPs、训练步数、活跃路径数和延迟；
+   - 先做 pilot，必要时做 simulation-based power / 敏感性分析；
+   - 多个主要指标/比较时预定义多重比较策略。
+5. **报告**：均值、方差、paired difference/CI；5 seeds 起步，方差大时增加 seeds；不能只报最好 seed。
+
+## 2　Baseline 设计阶梯
+
+任何新机制都至少对齐以下 baseline 阶梯；不能只和“no activation”或“旧版本”比较。
+
+### B0　Trivial / negative controls
+
+- persistence / mean / uniform prediction；
+- shuffled context / randomized labels / context cue dropout；
+- 随机初始化但不训练的激活模块。
+
+### B1　Readout baselines
+
+- ridge / linear readout（诊断特征是否足够）；
+- MLP（诊断线性/容量限制）；
+- 同一固定表征、同一 train/test。
+
+### B2　Memory / adaptation baselines
+
+- frozen（全局共享，无适应）；
+- local-only（无 shared compute）；
+- online local（逐 episode/逐任务局部更新）；
+- shared fast-weight / TTT；
+- fast-only / slow-only；
+- oracle local（上界，不计入公平主比较）。
+
+### B3　Context / routing baselines
+
+- no-context；
+- cue / known context；
+- learned router（raw history）；
+- supervised expert warmup / curriculum；
+- EM / HMM-EM（无标签）；
+- oracle context；
+- permutation-aware metrics（label permutation invariant）。
+
+### B4　Architecture baselines（与 Transformer 的责任分化）
+
+- 标准 Tiny Transformer（作为强基线/对照）；
+- Transformer + activation add-on（外挂）；
+- co-designed hybrid（activation 替换 FFN 或 router，职责不重复）；
+- activation-only（最小序列混合/残差）；
+- state-space / TTT 对照；
+- 见 [与 Transformer 的共同设计原则](memsoul-2.0-transformer-co-design.md)。
+
+### B5　Budget / negative-control 对照
+
+- 参数、状态、FLOPs、延迟、活跃路径比例匹配；
+- 移除每个组件（activation 子部分、attention/FFN、router、fast trace、local memory）的因果消融；
+- oracle context / oracle dynamics；
+- 说明哪些 baseline 是上界，哪些是公平对照。
+
+## 3　实验后：文献检索协议
+
+每次实验出现趋势或问题后，先做 bounded literature lookup，再写新计划：
+
+- 数据库：常用 arXiv、OpenAlex、Semantic Scholar；必要时 Crossref/PubMed；
+- 记录：查询、日期、数据库、返回总数、纳入/排除、关键论文；
+- 问四个问题：
+  1. 这个现象是否已有报告？
+  2. 已有工作是否已解决/如何解决？
+  3. 我们使用的 baseline 是否已是标准？
+  4. 下一步应采用什么结构/训练方法？
+- 不允许用“模型自己推理”替代文献检查；没有搜到要写“在本次检索边界内未发现”，不能写“不存在”。
+- 检索结果存入本协议/报告，下一步实验注明来源。
+
+## 4　当前问题对应的文献检查（E42/E43）
+
+针对 expert 对称性、EM 局部最优、context 对齐问题，已做的检索：
+
+- **MoE 可辨识性**：mixtures-of-experts 的专家标签存在置换不变性；可辨识性需要排序/初始化等条件。见 Jiang & Tanner (1999), *Neural Networks* 12(9), 1253–1258, DOI 10.1016/S0893-6080(99)00066-0.
+  - 结果：E42/E43 的 raw context accuracy 受标签置换影响；加入 permutation 匹配后 E42 0.929、E43 0.954。
+- **EM 局部最优**：mixture of linear regressions 用 EM 会受局部最优影响；有 spectral/tensor method 的替代。见 Chaganty & Liang (2013), *Spectral Experts for Estimating Mixtures of Linear Regressions*, arXiv:1306.3729.
+- **MoE load balancing**：load balancing 可能造成 pseudo-balance/knowledge overlap，而不是真正 specialization；需要更合理的路由。见 Hou et al. (2026), *From Pseudo-Balancing to True Specialization: Memory-Aware Routing for Mixture-of-Experts*, ACL Findings, DOI 10.18653/v1/2026.findings-acl.857.
+- **Switched linear identification**：切换系统存在可辨识性/持续激励（persistence of excitation）条件，hidden mode 并非总能任意恢复。
+
+据此，下一步不应把 E42/E43 的 raw context acc 解释为“EM 失败”；应使用 permutation-aware metric，并考虑 spectral/重启/结构可辨识性方法。
+
+## 5　环境、设备与可复现
+
+- 训练/验证默认使用项目 `.venv` + CUDA；记录 `device`；
+- 大模型/大批量优先 GPU；小模型逐时间 step 的 Python 循环需向量化，避免 kernel launch 开销导致“GPU 更慢”；
+- 每个实验报告记录 commit、seeds、数据切分、设备与主要指标。
+
+## 6　当前阶段的执行顺序
+
+1. 先完成激活核心的基础训练/优化/可辨识性；
+2. 用上述 baseline ladder 做严格对照；
+3. 真实高维数据继续暂停；
+4. 基础工作结束后，再恢复 DROID/OXE、ESC-50、Touch and Go、RH20T。

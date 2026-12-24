@@ -69,8 +69,16 @@
 
 ## 6　基础实验进展
 
-- **E42（无标签 EM）**：无标签 EM 产生了潜在专家分工（raw router 0.0445 vs shared 0.0648），但未恢复真实 mode（oracle gate 0.1562，context acc 0.264）；说明预测能力与 mode 可辨识性不同。见 [E42](memsoul-2.0-experiment-42-em-experts.md)。
-- **E43（HMM-EM）**：加入 sticky 时间先验后仍不能恢复真实 mode，router 0.0545/context 0.294，比 E42 更差；说明仅加时间平滑不够。见 [E43](memsoul-2.0-experiment-43-hmm-em.md)。
+- **E42（无标签 EM，GPU）**：permutation-matched context acc 0.929、router 0.0416、matched oracle 0.0316；在标签置换下恢复真实 mode。raw context acc 0.394 是标签对齐问题。见 [E42](memsoul-2.0-experiment-42-em-experts.md)。
+- **E43（HMM-EM，GPU）**：permutation-matched context acc 0.954、router 0.0377、matched oracle 0.0317；时间先验有效。见 [E43](memsoul-2.0-experiment-43-hmm-em.md)。
+
+## 6.1　实验协议与共同设计
+
+- 所有实验按 [实验设计与文献检索协议](memsoul-2.0-research-protocol.md) 执行：
+  - 实验前用 experimental-design / hypothesis-generation 设计；
+  - 实验后必须用 paper-lookup 检查相关工作和已有解决方案；
+  - baseline 按 B0–B5 阶梯匹配，而不是只和旧版本比较；
+- 与 Transformer 的关系按 [共同设计原则](memsoul-2.0-transformer-co-design.md)：外挂 / 共设计 / 替换三级对照，避免重复职责。
 
 ## 7　环境与 GPU 约定
 

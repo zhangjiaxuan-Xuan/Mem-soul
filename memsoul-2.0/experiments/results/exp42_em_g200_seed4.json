@@ -1,5 +1,6 @@
 {
   "seed": 4,
+  "device": "cuda",
   "config": {
     "seed": 4,
     "train_episodes": 80,
@@ -14,24 +15,33 @@
     "hidden": 16
   },
   "expert_mse": [
-    0.061607904732227325,
-    0.07577598839998245,
-    0.06666706502437592
+    0.06354077905416489,
+    0.07232619822025299,
+    0.12566837668418884
   ],
   "oracle": {
-    "all_mse": 0.08074052631855011,
+    "all_mse": 0.025055192410945892,
     "context_acc": null
   },
   "router": {
-    "all_mse": 0.045323632657527924,
-    "context_acc": 0.311875
+    "all_mse": 0.029821166768670082,
+    "context_acc": 0.941875
   },
   "no_memory": {
-    "all_mse": 0.04278012737631798,
+    "all_mse": 0.0445779412984848,
     "context_acc": null
   },
   "shared": {
-    "all_mse": 0.042102791368961334,
+    "all_mse": 0.04210278391838074,
     "context_acc": null
+  },
+  "permuted": {
+    "permutation": [
+      0,
+      1,
+      2
+    ],
+    "matched_context_acc": 0.941875,
+    "matched_oracle_mse": 0.025055192410945892
   }
 }
