@@ -1,0 +1,99 @@
+{
+  "seed": 0,
+  "config": {
+    "seed": 0,
+    "n_concepts": 32,
+    "n_types": 4,
+    "test_frac": 0.3,
+    "exception_frac": 0.5,
+    "shifts": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "embedding_dim": 8,
+    "top_m": 4,
+    "theta": 0.5,
+    "temperature": 0.1,
+    "lambda_h": 0.9,
+    "trace_mode": "leaky",
+    "eta_r": 0.2,
+    "decay_steps": [
+      10,
+      50,
+      100
+    ],
+    "epochs": 500,
+    "lr": 0.02,
+    "output": "experiments/results/exp06_leaky_lam0.9_seed0.json"
+  },
+  "one_hop_test": {
+    "accuracy": 1.0,
+    "target_p": 0.45326104760169983
+  },
+  "exception_base": {
+    "accuracy": 0.0,
+    "target_p": 0.0
+  },
+  "exception_activated": {
+    "accuracy": 0.0,
+    "target_p": 0.018591199070215225
+  },
+  "exception_decay10": {
+    "accuracy": 0.0,
+    "target_p": 0.0
+  },
+  "exception_decay50": {
+    "accuracy": 0.0,
+    "target_p": 0.0
+  },
+  "exception_decay100": {
+    "accuracy": 0.0,
+    "target_p": 0.0
+  },
+  "exception_reactivated": {
+    "accuracy": 0.0,
+    "target_p": 0.018591612577438354
+  },
+  "compose_activated_same2": {
+    "accuracy": 1.0,
+    "target_p": 0.38190386444330215
+  },
+  "compose_activated_mixed2": {
+    "accuracy": 1.0,
+    "target_p": 0.3822553778688113
+  },
+  "compose_decay10_same2": {
+    "accuracy": 1.0,
+    "target_p": 0.3552961125969887
+  },
+  "compose_decay10_mixed2": {
+    "accuracy": 1.0,
+    "target_p": 0.35572026421626407
+  },
+  "compose_decay50_same2": {
+    "accuracy": 1.0,
+    "target_p": 0.3397996425628662
+  },
+  "compose_decay50_mixed2": {
+    "accuracy": 1.0,
+    "target_p": 0.3402806247274081
+  },
+  "compose_decay100_same2": {
+    "accuracy": 1.0,
+    "target_p": 0.33949826657772064
+  },
+  "compose_decay100_mixed2": {
+    "accuracy": 1.0,
+    "target_p": 0.33998053272565204
+  },
+  "compose_reactivated_same2": {
+    "accuracy": 1.0,
+    "target_p": 0.3819047138094902
+  },
+  "compose_reactivated_mixed2": {
+    "accuracy": 1.0,
+    "target_p": 0.3822562247514725
+  }
+}

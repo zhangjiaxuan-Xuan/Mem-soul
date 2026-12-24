@@ -130,6 +130,17 @@ E1 的判据（见 [数学规格第 4 节](memsoul-2.0-math-spec.md)）：
 - delta 与 Hebbian 在当前任务上等价（exception 局部学习都 1.00）；
 - 结构修正：多跳推荐 top-1 hard 或低温（T≤0.1）top-m，或 dense 分布；不要默认 top-4/T=0.2。
 
+### 5.6　快痕迹扫描结果（2026-12-24，5 seeds）
+
+快痕迹的衰减/重置扫描已完成，详见 [E6 报告](memsoul-2.0-experiment-06-fasttrace-scan.md)：
+
+- timer 单次激活 exception accuracy 1.00；leaky（λ=0.9）仍 0.00，λ=0.5 为 0.45；
+- timer λ=0.8/0.9 的激活在 10 步后基本衰减；0.95 在 10 步仍有 0.61；0.99 在 50 步 0.61、100 步 0.11；
+- timer 再激活恢复到 1.00；leaky 只回到弱单次激活；
+- 2-hop target_p 随 h 衰减，但 T=0.1 下 accuracy 保持 1.00。
+
+结构修正：默认 timer 的“激活即重置”；λ_h 作为显式窗口变量；leaky 仅作积分器候选。
+
 ## 6　当前约束
 
 - **固定神经元/表征**：Level 1 不训练 embedding、不新增概念。

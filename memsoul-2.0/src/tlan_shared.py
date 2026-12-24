@@ -33,6 +33,7 @@ class TypedGatedAttention(nn.Module):
         use_local_learning: bool = True,
         use_bias: bool = True,
         local_rule: str = "delta",
+        trace_mode: str = "timer",
         tie_types: bool = False,
         init_std: float = 0.1,
         seed: int | None = None,
@@ -51,6 +52,7 @@ class TypedGatedAttention(nn.Module):
         self.use_local_learning = bool(use_local_learning)
         self.use_bias = bool(use_bias)
         self.local_rule = str(local_rule)
+        self.trace_mode = str(trace_mode)
         self.tie_types = bool(tie_types)
         self.dim = int(embeddings.shape[1])
 
@@ -124,7 +126,15 @@ class TypedGatedAttention(nn.Module):
     @torch.no_grad()
     def reset_h(self, source, type_idx, target, value: float = 1.0) -> None:
         if self.use_h:
-            self.h[source, type_idx, target] = float(value)
+            if self.trace_mode == "timer":
+                self.h[source, type_idx, target] = float(value)
+            elif self.trace_mode == "leaky":
+                self.h[source, type_idx, target] = (
+                    self.lambda_h * self.h[source, type_idx, target]
+                    + (1.0 - self.lambda_h) * float(value)
+                ).clamp_(min=0.0, max=1.0)
+            else:
+                raise ValueError(f"unknown trace_mode: {self.trace_mode}")
 
     @torch.no_grad()
     def zero_h(self) -> None:

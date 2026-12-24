@@ -1,0 +1,99 @@
+{
+  "seed": 4,
+  "config": {
+    "seed": 4,
+    "n_concepts": 32,
+    "n_types": 4,
+    "test_frac": 0.3,
+    "exception_frac": 0.5,
+    "shifts": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "embedding_dim": 8,
+    "top_m": 4,
+    "theta": 0.5,
+    "temperature": 0.1,
+    "lambda_h": 0.95,
+    "trace_mode": "leaky",
+    "eta_r": 0.2,
+    "decay_steps": [
+      10,
+      50,
+      100
+    ],
+    "epochs": 500,
+    "lr": 0.02,
+    "output": "experiments/results/exp06_leaky_lam0.95_seed4.json"
+  },
+  "one_hop_test": {
+    "accuracy": 1.0,
+    "target_p": 0.4532666802406311
+  },
+  "exception_base": {
+    "accuracy": 0.0,
+    "target_p": 0.0
+  },
+  "exception_activated": {
+    "accuracy": 0.0,
+    "target_p": 0.004581840243190527
+  },
+  "exception_decay10": {
+    "accuracy": 0.0,
+    "target_p": 0.0038193832151591778
+  },
+  "exception_decay50": {
+    "accuracy": 0.0,
+    "target_p": 0.0030624759383499622
+  },
+  "exception_decay100": {
+    "accuracy": 0.0,
+    "target_p": 0.002903556916862726
+  },
+  "exception_reactivated": {
+    "accuracy": 0.0,
+    "target_p": 0.004594760946929455
+  },
+  "compose_activated_same2": {
+    "accuracy": 1.0,
+    "target_p": 0.3621017709374428
+  },
+  "compose_activated_mixed2": {
+    "accuracy": 1.0,
+    "target_p": 0.36244599521160126
+  },
+  "compose_decay10_same2": {
+    "accuracy": 1.0,
+    "target_p": 0.353167362511158
+  },
+  "compose_decay10_mixed2": {
+    "accuracy": 1.0,
+    "target_p": 0.35353538145621616
+  },
+  "compose_decay50_same2": {
+    "accuracy": 1.0,
+    "target_p": 0.3423147574067116
+  },
+  "compose_decay50_mixed2": {
+    "accuracy": 1.0,
+    "target_p": 0.34271655480066937
+  },
+  "compose_decay100_same2": {
+    "accuracy": 1.0,
+    "target_p": 0.33975355327129364
+  },
+  "compose_decay100_mixed2": {
+    "accuracy": 1.0,
+    "target_p": 0.3401643807689349
+  },
+  "compose_reactivated_same2": {
+    "accuracy": 1.0,
+    "target_p": 0.362238310277462
+  },
+  "compose_reactivated_mixed2": {
+    "accuracy": 1.0,
+    "target_p": 0.3625821943084399
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "seed": 2,
+  "config": {
+    "seed": 2,
+    "n_concepts": 32,
+    "n_types": 4,
+    "test_frac": 0.3,
+    "exception_frac": 0.5,
+    "shifts": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "embedding_dim": 8,
+    "top_m": 4,
+    "theta": 0.5,
+    "temperature": 0.1,
+    "lambda_h": 0.95,
+    "trace_mode": "leaky",
+    "eta_r": 0.2,
+    "decay_steps": [
+      10,
+      50,
+      100
+    ],
+    "epochs": 500,
+    "lr": 0.02,
+    "output": "experiments/results/exp06_leaky_lam0.95_seed2.json"
+  },
+  "one_hop_test": {
+    "accuracy": 1.0,
+    "target_p": 0.4532649517059326
+  },
+  "exception_base": {
+    "accuracy": 0.0,
+    "target_p": 0.040282171219587326
+  },
+  "exception_activated": {
+    "accuracy": 0.0,
+    "target_p": 0.05753666162490845
+  },
+  "exception_decay10": {
+    "accuracy": 0.0,
+    "target_p": 0.05225861817598343
+  },
+  "exception_decay50": {
+    "accuracy": 0.0,
+    "target_p": 0.04613432288169861
+  },
+  "exception_decay100": {
+    "accuracy": 0.0,
+    "target_p": 0.04470640420913696
+  },
+  "exception_reactivated": {
+    "accuracy": 0.0,
+    "target_p": 0.057619888335466385
+  },
+  "compose_activated_same2": {
+    "accuracy": 1.0,
+    "target_p": 0.36213594675064087
+  },
+  "compose_activated_mixed2": {
+    "accuracy": 1.0,
+    "target_p": 0.36242173115412396
+  },
+  "compose_decay10_same2": {
+    "accuracy": 1.0,
+    "target_p": 0.35320309549570084
+  },
+  "compose_decay10_mixed2": {
+    "accuracy": 1.0,
+    "target_p": 0.3535088648398717
+  },
+  "compose_decay50_same2": {
+    "accuracy": 1.0,
+    "target_p": 0.3423529788851738
+  },
+  "compose_decay50_mixed2": {
+    "accuracy": 1.0,
+    "target_p": 0.34268709023793537
+  },
+  "compose_decay100_same2": {
+    "accuracy": 1.0,
+    "target_p": 0.33979251980781555
+  },
+  "compose_decay100_mixed2": {
+    "accuracy": 1.0,
+    "target_p": 0.3401341736316681
+  },
+  "compose_reactivated_same2": {
+    "accuracy": 1.0,
+    "target_p": 0.3622724637389183
+  },
+  "compose_reactivated_mixed2": {
+    "accuracy": 1.0,
+    "target_p": 0.36255794763565063
+  }
+}

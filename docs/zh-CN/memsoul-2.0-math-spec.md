@@ -298,6 +298,17 @@ G_{i;j,k}(t)=\sigma\!\left(\frac{\ell^{\mathrm{eff}}_{i;j,k}(t)-\theta}{T}\right
 
 结构修正：多跳应使用 top-1 hard 或低温（T≤0.1）top-m，或用更完整的 dense 分布；不要默认 top-4/T=0.2。门控锐度/阈值必须作为结构变量报告。
 
+### 6.7 快痕迹衰减/重置扫描
+
+详见 [E6 报告](memsoul-2.0-experiment-06-fasttrace-scan.md)。关键结果：
+
+- timer（激活置 1）单次激活使 exception accuracy 1.00；leaky（\(h\leftarrow\lambda h+(1-\lambda)\)）在 \(\lambda=0.9\) 时仅 0.00，\(\lambda=0.5\) 时 0.45；
+- timer 的 retention：\(\lambda=0.8/0.9\) 在 10 步后基本衰减；0.95 在 10 步仍有 0.61；0.99 在 50 步 0.61、100 步 0.11；
+- 再激活可恢复 timer 的 1.00；leaky 只能回到其弱单次激活水平；
+- 2-hop target_p 随 \(h\) 衰减，但 T=0.1 下 accuracy 保持 1.00；fast trace 影响概率/置信度，不仅 accuracy。
+
+结构修正：默认使用 timer 的“激活即重置”语义；\(\lambda_h\) 作为显式窗口变量（10/50/100 步分别近似 0.8–0.9/0.95/0.99）；leaky 作为积分器候选，不作为默认。
+
 ## 7　边界
 
 - 不研究新增神经元/连接（Level 3），不研究表征学习（Level 2）；短/长记忆分类与三系统对应归 mem-info。

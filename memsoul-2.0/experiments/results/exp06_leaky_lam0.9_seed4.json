@@ -1,0 +1,99 @@
+{
+  "seed": 4,
+  "config": {
+    "seed": 4,
+    "n_concepts": 32,
+    "n_types": 4,
+    "test_frac": 0.3,
+    "exception_frac": 0.5,
+    "shifts": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "embedding_dim": 8,
+    "top_m": 4,
+    "theta": 0.5,
+    "temperature": 0.1,
+    "lambda_h": 0.9,
+    "trace_mode": "leaky",
+    "eta_r": 0.2,
+    "decay_steps": [
+      10,
+      50,
+      100
+    ],
+    "epochs": 500,
+    "lr": 0.02,
+    "output": "experiments/results/exp06_leaky_lam0.9_seed4.json"
+  },
+  "one_hop_test": {
+    "accuracy": 1.0,
+    "target_p": 0.4532666802406311
+  },
+  "exception_base": {
+    "accuracy": 0.0,
+    "target_p": 0.0
+  },
+  "exception_activated": {
+    "accuracy": 0.0,
+    "target_p": 0.01569921337068081
+  },
+  "exception_decay10": {
+    "accuracy": 0.0,
+    "target_p": 0.003995354752987623
+  },
+  "exception_decay50": {
+    "accuracy": 0.0,
+    "target_p": 0.0029130023904144764
+  },
+  "exception_decay100": {
+    "accuracy": 0.0,
+    "target_p": 0.0
+  },
+  "exception_reactivated": {
+    "accuracy": 0.0,
+    "target_p": 0.01569954678416252
+  },
+  "compose_activated_same2": {
+    "accuracy": 1.0,
+    "target_p": 0.38198357075452805
+  },
+  "compose_activated_mixed2": {
+    "accuracy": 1.0,
+    "target_p": 0.3822835336128871
+  },
+  "compose_decay10_same2": {
+    "accuracy": 1.0,
+    "target_p": 0.3553924337029457
+  },
+  "compose_decay10_mixed2": {
+    "accuracy": 1.0,
+    "target_p": 0.3557542438308398
+  },
+  "compose_decay50_same2": {
+    "accuracy": 1.0,
+    "target_p": 0.3399085998535156
+  },
+  "compose_decay50_mixed2": {
+    "accuracy": 1.0,
+    "target_p": 0.34031884620587033
+  },
+  "compose_decay100_same2": {
+    "accuracy": 1.0,
+    "target_p": 0.33960751444101334
+  },
+  "compose_decay100_mixed2": {
+    "accuracy": 1.0,
+    "target_p": 0.3400188485781352
+  },
+  "compose_reactivated_same2": {
+    "accuracy": 1.0,
+    "target_p": 0.3819844126701355
+  },
+  "compose_reactivated_mixed2": {
+    "accuracy": 1.0,
+    "target_p": 0.38228437552849454
+  }
+}
