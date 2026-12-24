@@ -4,6 +4,8 @@
 
 > 修正：之前用“gate argmax == 真实 mode 标签”计算 context accuracy，忽略了 expert 标签可**置换**；因此错误地得出“EM 没有恢复真实 mode”。加入 Hungarian/permutation 匹配后，结论改变。
 
+> 设备说明：本报告结果在 GPU 上完成；按新约定，后续基础测试默认使用 CPU；跨设备对比需固定 device。
+
 ## 1　设置
 
 - 连续切换线性动力学，3 modes，无 cue，每 5 步切换；train/test=80/40 episodes，horizon=40，noise=0.05；

@@ -96,8 +96,8 @@
 
 ## 5　环境、设备与可复现
 
-- 训练/验证默认使用项目 `.venv` + CUDA；记录 `device`；
-- 大模型/大批量优先 GPU；小模型逐时间 step 的 Python 循环需向量化，避免 kernel launch 开销导致“GPU 更慢”；
+- 当前基础测试统一使用 CPU；真实数据阶段再做 CPU/GPU 基准，记录 wall time/吞吐/显存，谁快用谁；最终仍需 CUDA 兼容；
+- 小模型逐时间 step 的 Python 循环用 GPU 容易出现 kernel launch 开销；若使用 GPU，需要先向量化/批量化；
 - 每个实验报告记录 commit、seeds、数据切分、设备与主要指标。
 
 ## 6　当前阶段的执行顺序

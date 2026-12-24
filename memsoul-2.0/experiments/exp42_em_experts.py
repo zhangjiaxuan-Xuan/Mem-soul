@@ -14,6 +14,7 @@ import argparse
 import itertools
 import json
 import math
+import os
 import random
 import sys
 from pathlib import Path
@@ -167,7 +168,12 @@ def main():
     p.add_argument("--hidden", type=int, default=16)
     args = p.parse_args()
     set_seed(args.seed)
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    device_name = os.environ.get("MEMSOUL_DEVICE", "cpu").lower()
+    if device_name == "auto":
+        device_name = "cuda" if torch.cuda.is_available() else "cpu"
+    if device_name == "cuda" and not torch.cuda.is_available():
+        raise RuntimeError("MEMSOUL_DEVICE=cuda requested but CUDA is unavailable")
+    device = torch.device(device_name)
     Xtr, Ytr, Ktr = make_data(args.seed + 11, args.train_episodes, args.horizon, args.noise)
     Xte, Yte, Kte = make_data(args.seed + 22, args.test_episodes, args.horizon, args.noise)
     Xtr, Ytr, Ktr = Xtr.to(device), Ytr.to(device), Ktr.to(device)

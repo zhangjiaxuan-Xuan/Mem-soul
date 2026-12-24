@@ -1,4 +1,4 @@
-# Mem-soul 2.0 项目环境与 GPU 约定
+# Mem-soul 2.0 项目环境与 CPU/GPU 约定
 
 2026 年 12 月 24 日
 
@@ -23,9 +23,11 @@
 
 ```text
 CUDA_VISIBLE_DEVICES=0
-MEMSOUL_DEVICE=cuda
+MEMSOUL_DEVICE=cpu
 MEMSOUL_ENV=.venv
 ```
+
+当前基础测试阶段 `MEMSOUL_DEVICE=cpu`；真实数据阶段可切换为 `cuda` 做速度基准。
 
 `.env.example` 提交到仓库，`.env` 仅本地保留。
 
@@ -49,13 +51,15 @@ python memsoul-2.0/experiments/exp42_em_experts.py --seed 0
 set -a; source .env; set +a
 ```
 
-## 4　GPU 运行约定
+## 4　CPU/GPU 使用约定
 
-- 所有训练/验证/实验默认使用 CUDA；
-- 脚本必须打印并记录 `device`（`cuda`/`cpu`）；
+- **当前基础测试阶段：默认 CPU**，避免小模型逐 step Python 循环的 kernel launch 开销；统一记录 `device=cpu`；
+- **真实世界数据阶段：做 CPU/GPU 速度基准**，比较实际 wall time、吞吐和显存，谁快用谁；最终模型仍需 CUDA 兼容；
+- 脚本应读取 `MEMSOUL_DEVICE`（默认 `cpu`；可设 `cuda`/`auto`），并打印/记录实际 device；
 - 数据、模型、优化器、评估张量必须移到同一 device；
-- 不应再使用全局 conda 环境或 `Emu3p5`/`New-IL` 的全局解释器运行项目实验；
-- 若 CUDA 不可用，脚本应显式报错或记录 fallback，不要静默在 CPU 上长时间运行。
+- 不应使用全局 conda 环境或 `Emu3p5`/`New-IL` 的解释器运行项目实验；
+- 不在小模型上强行使用 GPU，也不因 GPU 慢而放弃 CUDA 兼容性；
+- 跨设备比较结果时必须固定 device，避免把数值/随机性差异误读为算法差异。
 
 验证：
 

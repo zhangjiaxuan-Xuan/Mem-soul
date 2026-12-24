@@ -83,5 +83,5 @@
 ## 7　环境与 GPU 约定
 
 - 项目使用独立 uv 虚拟环境 `.venv`，不使用全局 conda/python；
-- PyTorch CUDA 可用，所有训练/验证默认使用 GPU，并记录 `device`；
+- 当前基础测试默认使用 CPU，并记录 `device`；真实数据阶段再做 CPU/GPU 速度基准，谁快用谁；最终仍需 CUDA 兼容；
 - 环境与数据说明见 [项目环境与 GPU 约定](memsoul-2.0-environment.md)。
