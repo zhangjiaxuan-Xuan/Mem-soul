@@ -274,6 +274,18 @@ G_{i;j,k}(t)=\sigma\!\left(\frac{\ell^{\mathrm{eff}}_{i;j,k}(t)-\theta}{T}\right
 - 共享 A + source router 4 头静态 in-rule 0.38，明显弱于 type router；
 - 结论：B 仍是当前 Level-1 单关系任务的最小/最合适构造；多头留给多关系/多目标/多跳任务。
 
+### 6.5 B-R（多跳/序列）结果
+
+只在一跳关系上训练 B 的共享算子，再用同一类型化转移矩阵组合成 2-hop/3-hop。结果见 [E4 报告](memsoul-2.0-experiment-04-multihop.md)：
+
+- hard top-1 路径：2-hop/3-hop accuracy 1.00；
+- soft top-4 路径：2-hop 同类型/混合 accuracy 0.395/0.657，3-hop 0.425/0.703；
+- one-hop 测试 accuracy 1.00，单步 baseline 对组合目标 accuracy 0.00；
+- 对 one-hop 边重置快痕迹 \(h\) 后，2-hop accuracy 回到 1.00；衰减 50 步回到 soft 基线；再激活恢复；
+- 第二跳真实边消融 accuracy 0.00，随机边消融 0.45；第一跳消融不特异（soft 转移可重路由）。
+
+结构修正：多跳精确性需要足够稀疏/锐利的激活（hard/top-1 或更强 gate）；soft 激活会随跳数扩散。快痕迹能提高多跳路径精度，但会衰减。
+
 ## 7　边界
 
 - 不研究新增神经元/连接（Level 3），不研究表征学习（Level 2）；短/长记忆分类与三系统对应归 mem-info。

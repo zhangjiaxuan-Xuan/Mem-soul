@@ -108,6 +108,18 @@ E1 的判据（见 [数学规格第 4 节](memsoul-2.0-math-spec.md)）：
 - 共享 A + source router 4 头静态 in-rule 0.38；
 - 结构修正：保持 B 为 Level-1 默认构造；多头只在多关系/多目标/多跳任务中启用；路由器至少需要 type/关系条件。
 
+### 5.4　B-R 多跳结果（2026-12-24，5 seeds）
+
+多跳/序列组合已完成，详见 [E4 报告](memsoul-2.0-experiment-04-multihop.md)：
+
+- hard top-1 路径：2-hop/3-hop accuracy 1.00；
+- soft top-4 路径：2-hop 同类型/混合 0.395/0.657，3-hop 0.425/0.703；
+- one-hop 测试 1.00，单步 baseline 对组合目标 0.00；
+- 快痕迹 \(h\) 激活后 2-hop accuracy 1.00；衰减 50 步回到 soft 基线；再激活恢复；
+- 第二跳真实边消融 accuracy 0.00，随机边消融 0.45；第一跳消融不特异。
+
+结构修正：多跳需要稀疏/锐利激活；soft top-4 会扩散；快痕迹可暂时稳定多跳路径。
+
 ## 6　当前约束
 
 - **固定神经元/表征**：Level 1 不训练 embedding、不新增概念。

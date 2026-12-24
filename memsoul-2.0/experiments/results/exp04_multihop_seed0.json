@@ -1,0 +1,125 @@
+{
+  "mode": "multihop",
+  "seed": 0,
+  "config": {
+    "seed": 0,
+    "n_concepts": 32,
+    "n_types": 4,
+    "test_frac": 0.3,
+    "exception_frac": 0.5,
+    "shifts": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "embedding_dim": 8,
+    "top_m": 4,
+    "theta": 0.5,
+    "temperature": 0.2,
+    "lambda_h": 0.9,
+    "eta_r": 0.2,
+    "epochs": 500,
+    "lr": 0.02,
+    "decay_steps": 50,
+    "output": "experiments/results/exp04_multihop_seed0.json"
+  },
+  "n_test_sources_per_type": 10,
+  "one_hop_test": {
+    "accuracy": 1.0,
+    "target_p": 0.30631863325834274
+  },
+  "same2_soft": {
+    "accuracy": 0.20000000670552254,
+    "target_p": 0.24752596765756607,
+    "n_sequences": 4
+  },
+  "mixed2_soft": {
+    "accuracy": 0.6999999961505333,
+    "target_p": 0.25844625011086464,
+    "n_sequences": 12
+  },
+  "same3_soft": {
+    "accuracy": 0.20000000298023224,
+    "target_p": 0.20231599733233452,
+    "n_sequences": 4
+  },
+  "mixed3_soft": {
+    "accuracy": 0.7699999971936147,
+    "target_p": 0.21021558120846748,
+    "n_sequences": 60
+  },
+  "same2_hard": {
+    "accuracy": 1.0,
+    "target_p": 1.0,
+    "n_sequences": 4
+  },
+  "mixed2_hard": {
+    "accuracy": 1.0,
+    "target_p": 1.0,
+    "n_sequences": 12
+  },
+  "same3_hard": {
+    "accuracy": 1.0,
+    "target_p": 1.0,
+    "n_sequences": 4
+  },
+  "same2_one_step_baseline": {
+    "accuracy": 0.0,
+    "target_p": 0.10445812717080116
+  },
+  "path_ablation_true": {
+    "first_hop": {
+      "accuracy": 0.2,
+      "target_p": 0.22156408950686454,
+      "n": 40
+    },
+    "second_hop": {
+      "accuracy": 0.0,
+      "target_p": 0.15369487702846527,
+      "n": 40
+    }
+  },
+  "path_ablation_random": {
+    "first_hop": {
+      "accuracy": 0.275,
+      "target_p": 0.2479756001383066,
+      "n": 40
+    },
+    "second_hop": {
+      "accuracy": 0.275,
+      "target_p": 0.24970130547881125,
+      "n": 40
+    }
+  },
+  "same2_h_activated": {
+    "accuracy": 1.0,
+    "target_p": 0.2528577297925949,
+    "n_sequences": 4
+  },
+  "mixed2_h_activated": {
+    "accuracy": 1.0,
+    "target_p": 0.26297059655189514,
+    "n_sequences": 12
+  },
+  "same2_h_decayed": {
+    "accuracy": 0.20000000670552254,
+    "target_p": 0.24763123691082,
+    "n_sequences": 4
+  },
+  "mixed2_h_decayed": {
+    "accuracy": 0.6999999961505333,
+    "target_p": 0.2585320721069972,
+    "n_sequences": 12
+  },
+  "same2_h_reactivated": {
+    "accuracy": 1.0,
+    "target_p": 0.2528577297925949,
+    "n_sequences": 4
+  },
+  "mixed2_h_reactivated": {
+    "accuracy": 1.0,
+    "target_p": 0.26297059655189514,
+    "n_sequences": 12
+  }
+}
