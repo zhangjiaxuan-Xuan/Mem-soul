@@ -194,6 +194,15 @@ E1 的判据（见 [数学规格第 4 节](memsoul-2.0-math-spec.md)）：
 
 待补：PathNet/HAT/RigL、独立外部查表、跨类型/冲突目标。
 
+### 5.12　硬路由与外部查表结果（2026-12-24，5 seeds）
+
+详见 [E12 报告](memsoul-2.0-experiment-12-hard-router-lookup.md)：
+
+- 硬 type router：静态 in-rule 0.56 / target_p 0.287；局部后 1.00，target_p 0.682/0.620；
+- soft type router 静态 0.85；单头 B 静态 1.00；
+- 外部查表：train 1.00；held-out 静态 0.01；局部后 1.00；
+- 完整 PathNet/HAT/RigL 未复现，当前为结构 analog；外部表不能作为主模型。
+
 ## 6　当前约束
 
 - **固定神经元/表征**：Level 1 不训练 embedding、不新增概念。

@@ -154,6 +154,7 @@ def run(args) -> dict:
         tie_types=args.tie_types,
         share_A=args.share_A,
         type_router=args.type_router,
+        hard_router=args.hard_router,
         seed=args.seed,
     )
     result["n_parameters"] = sum(p.numel() for p in model.parameters())
@@ -219,6 +220,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--tie_types", action="store_true", default=False)
     p.add_argument("--share_A", action="store_true", default=False)
     p.add_argument("--type_router", action="store_true", default=False)
+    p.add_argument("--hard_router", action="store_true", default=False)
     p.add_argument("--output", default="")
     return p
 

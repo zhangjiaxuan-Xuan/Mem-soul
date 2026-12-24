@@ -33,6 +33,7 @@ class TypedMultiHeadGatedAttention(nn.Module):
         tie_types: bool = False,
         share_A: bool = False,
         type_router: bool = False,
+        hard_router: bool = False,
         init_std: float = 0.1,
         seed: int | None = None,
     ) -> None:
@@ -54,6 +55,7 @@ class TypedMultiHeadGatedAttention(nn.Module):
         self.tie_types = bool(tie_types)
         self.share_A = bool(share_A)
         self.type_router = bool(type_router)
+        self.hard_router = bool(hard_router)
 
         self.register_buffer("E", embeddings.detach().clone().float())
         g = torch.Generator()
@@ -69,7 +71,12 @@ class TypedMultiHeadGatedAttention(nn.Module):
             torch.randn(self.n_types, self.n_heads, self.dim, generator=g)
             * float(init_std)
         )
-        self.router = nn.Parameter(torch.zeros(self.n_types, self.n_heads))
+        if self.hard_router:
+            self.router = nn.Parameter(
+                torch.randn(self.n_types, self.n_heads, generator=g) * 0.1
+            )
+        else:
+            self.router = nn.Parameter(torch.zeros(self.n_types, self.n_heads))
         self.bias = nn.Parameter(
             torch.zeros(self.n_types, self.n_heads, self.n_concepts)
         )
@@ -84,13 +91,21 @@ class TypedMultiHeadGatedAttention(nn.Module):
 
     def head_weights(self, source: torch.Tensor, type_idx: torch.Tensor) -> torch.Tensor:
         if self.type_router:
-            return torch.softmax(self.router[type_idx], dim=-1)
-        E_s = self.E[source]  # (B,d)
-        if self.tie_types:
-            U_t = self.U[0].unsqueeze(0).expand(source.numel(), -1, -1)
+            logits = self.router[type_idx]
         else:
-            U_t = self.U[type_idx]  # (B,H,d)
-        logits = torch.einsum("bd,bhd->bh", E_s, U_t)
+            E_s = self.E[source]  # (B,d)
+            if self.tie_types:
+                U_t = self.U[0].unsqueeze(0).expand(source.numel(), -1, -1)
+            else:
+                U_t = self.U[type_idx]  # (B,H,d)
+            logits = torch.einsum("bd,bhd->bh", E_s, U_t)
+        if self.hard_router:
+            probs = torch.softmax(logits, dim=-1)
+            idx = probs.argmax(dim=-1, keepdim=True)
+            hard = torch.zeros_like(probs)
+            hard.scatter_(-1, idx, 1.0)
+            # straight-through hard routing
+            return hard - probs.detach() + probs
         return torch.softmax(logits, dim=-1)
 
     def _head_gates(

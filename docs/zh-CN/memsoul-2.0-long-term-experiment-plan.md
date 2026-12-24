@@ -16,6 +16,7 @@
 - M4 继续：多目标干扰见 [E9](memsoul-2.0-experiment-09-multitarget.md)；TTT/Titans-like、PathNet/HAT/RigL、外部查表仍待做。
 - M4 继续：容量曲线见 [E10](memsoul-2.0-experiment-10-capacity.md)；TTT/Titans-like、PathNet/HAT/RigL、外部查表仍待做。
 - M4 继续：TTT/Titans-like 见 [E11](memsoul-2.0-experiment-11-ttt-titans.md)；PathNet/HAT/RigL、外部查表仍待做。
+- M4 继续：硬路由/外部查表见 [E12](memsoul-2.0-experiment-12-hard-router-lookup.md)；完整 PathNet/HAT/RigL 未复现，覆盖的是结构 analog。
 
 ## 1　范围与边界
 
@@ -91,7 +92,7 @@
 | M1 | B-MH 多头/Transformer 版本（已完成） | 代码、B vs B-MH 对照、报告 |
 | M2 | 多跳/序列 B-R（已完成） | 多跳任务、路径消融、报告 |
 | M3 | 门控/类型/bias/局部规则/快痕迹扫描（已完成） | 结构消融表、最佳设定 |
-| M4 | 尺度与 baseline（部分完成：尺度/例外、Hebbian/dense/top1/MoT、多目标干扰/容量、TTT/Titans-like 已做；PathNet/HAT/RigL、外部查表待做） | 5-seed 汇总、公平对比 |
+| M4 | 尺度与 baseline（尺度/例外、Hebbian/dense/top1/MoT、多目标干扰/容量、TTT/Titans-like、硬路由/外部查表已做；完整 PathNet/HAT/RigL 与跨类型/冲突目标待做） | 5-seed 汇总、公平对比 |
 | M5 | 定稿规格与完整实验报告 | 文档、代码、结果归档 |
 | M6 | 决策 | 支持/收窄/失败，以及下一阶段建议（论文另议） |
 

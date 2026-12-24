@@ -1,0 +1,50 @@
+{
+  "seed": 1,
+  "config": {
+    "seed": 1,
+    "n_concepts": 32,
+    "n_types": 4,
+    "test_frac": 0.3,
+    "exception_frac": 0.5,
+    "shifts": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "trials": 20,
+    "output": "experiments/results/exp12_lookup_seed1.json"
+  },
+  "train": {
+    "accuracy": 1.0,
+    "target_p": 1.0
+  },
+  "static": {
+    "inrule": {
+      "accuracy": 0.0,
+      "target_p": 0.03125
+    },
+    "exception": {
+      "accuracy": 0.05000000074505806,
+      "target_p": 0.03125
+    },
+    "all": {
+      "accuracy": 0.02500000037252903,
+      "target_p": 0.03125
+    }
+  },
+  "final": {
+    "inrule": {
+      "accuracy": 1.0,
+      "target_p": 1.0
+    },
+    "exception": {
+      "accuracy": 1.0,
+      "target_p": 1.0
+    },
+    "all": {
+      "accuracy": 1.0,
+      "target_p": 1.0
+    }
+  }
+}

@@ -363,6 +363,15 @@ G_{i;j,k}(t)=\sigma\!\left(\frac{\ell^{\mathrm{eff}}_{i;j,k}(t)-\theta}{T}\right
 
 结论：共享 fast-weight 会在同一类型的多个关联间产生干扰；逐边局部修正的记忆粒度更适合当前 Level-1 任务。TTT 的超参数未完整扫描，比较的是相同 20-trial 预算下的简化版。
 
+### 6.13 硬路由与外部查表 baseline
+
+详见 [E12 报告](memsoul-2.0-experiment-12-hard-router-lookup.md)。同任务、5 seeds：
+
+- B-MH hard type router（straight-through top-1）：静态 in-rule 0.56 / target_p 0.287；局部学习后 in-rule/exception 1.00，target_p 0.682/0.620；
+- B-MH soft type router（E3）：静态 0.85；单头 B：静态 1.00；
+- 外部查表：train 1.00，held-out 静态 in-rule 0.01 / target_p 0.031；局部后 1.00；
+- 结论：硬路由/硬注意力在单关系任务上降低静态泛化；外部表只记忆不泛化；完整 PathNet/HAT/RigL 算法未复现，当前覆盖的是结构 analog（模块/type 路由、top-m 激活、硬路径）。
+
 ## 7　边界
 
 - 不研究新增神经元/连接（Level 3），不研究表征学习（Level 2）；短/长记忆分类与三系统对应归 mem-info。
