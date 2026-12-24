@@ -159,3 +159,12 @@
 - clamp A ×5/×0.2：都保持 1.000；
 - 说明 A 是第一跳的计算因果来源；gate 饱和下 top-1 会并列，raw argmax 更干净；
 - 因果证据已覆盖 local、shared A、h 三个部分。
+
+## 17　目标域：连续世界第一版（E28）
+
+见 [E28 连续世界探针](memsoul-2.0-experiment-28-continuous-world.md)。
+
+- 连续状态/动作 + 切换线性动力学 + 中段 drift；
+- online local（只更新活跃专家）pre/post MSE 0.0119/0.0210；
+- shared online 0.0672/0.0455；local 明显更好；
+- 这是连续世界/机器人方向的第一版最小验证；尚未加入 fast trace、隐藏 context、闭环控制。

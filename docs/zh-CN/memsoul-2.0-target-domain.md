@@ -62,3 +62,9 @@ Mem-soul 2.0 的激活系统假设主要服务于：
 - 设计哲学：[memsoul-2.0-design-philosophy.md](memsoul-2.0-design-philosophy.md)
 - Level-1.5 放大计划：[memsoul-2.0-scale-up-plan.md](memsoul-2.0-scale-up-plan.md)
 - 能力验证/计算逻辑：[memsoul-2.0-activation-core-validation.md](memsoul-2.0-activation-core-validation.md)
+
+## 8　当前连续世界进展
+
+- 第一版连续世界探针 **E28** 已完成：连续状态/动作、切换线性动力学、上下文已知、测试中段 drift；比较 frozen/shared/local online。
+- 结果：online local pre/post MSE 0.0119/0.0210，明显优于 shared online 0.0672/0.0455；见 [E28](memsoul-2.0-experiment-28-continuous-world.md)。
+- 下一步需要：fast trace/隐藏 context、闭环控制、多任务切换、噪声/漂移/传感器失效。

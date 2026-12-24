@@ -1,0 +1,30 @@
+{
+  "seed": 0,
+  "config": {
+    "seed": 0,
+    "k_modes": 3,
+    "train_episodes": 80,
+    "test_episodes": 40,
+    "horizon": 20,
+    "noise": 0.05,
+    "ridge": 0.01,
+    "eta": 0.05,
+    "output": "experiments/results/exp28_continuous_seed0.json"
+  },
+  "frozen_local": {
+    "pre_drift_mse": 0.02379605732858181,
+    "post_drift_mse": 0.049008507281541824
+  },
+  "online_local": {
+    "pre_drift_mse": 0.012160121463239193,
+    "post_drift_mse": 0.025116726756095886
+  },
+  "frozen_shared": {
+    "pre_drift_mse": 0.06368707865476608,
+    "post_drift_mse": 0.05813807621598244
+  },
+  "online_shared": {
+    "pre_drift_mse": 0.062299944460392,
+    "post_drift_mse": 0.05294794589281082
+  }
+}
