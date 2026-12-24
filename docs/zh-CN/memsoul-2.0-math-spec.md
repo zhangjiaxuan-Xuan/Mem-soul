@@ -265,6 +265,15 @@ G_{i;j,k}(t)=\sigma\!\left(\frac{\ell^{\mathrm{eff}}_{i;j,k}(t)-\theta}{T}\right
 
 当前限制：任务仍是合成的循环关系；固定 circular embeddings；top-\(m\) 造成目标概率偏低（多个候选分数相近）；类型共享/去类型对照、多跳、Transformer 多头嵌入尚未做。这些是后续工作，不影响本阶段“共享算子 + 局部记忆 + 快痕迹”的最小验证。
 
+### 6.4 B-MH（多头/Transformer 版本）结果
+
+把 B 扩展为多头：类型 \(k\)、头 \(h\) 有共享双线性算子 \(A_{k,h}\)；头路由 \(\alpha_{k,h}\)（type router）或 \(\alpha_{i,k,h}\)（source router）；组合门控为各头门控的加权和。实验结果见 [E3 报告](memsoul-2.0-experiment-03-bmh.md)：
+
+- 每类型 4 头（无共享）静态 in-rule 1.00、target_p 0.306，与单头 B 相同，但参数约 4 倍；
+- 共享 A + type router 4 头静态 in-rule 0.85，略低于 B；推理期局部学习后 in-rule/exception 都到 1.00；
+- 共享 A + source router 4 头静态 in-rule 0.38，明显弱于 type router；
+- 结论：B 仍是当前 Level-1 单关系任务的最小/最合适构造；多头留给多关系/多目标/多跳任务。
+
 ## 7　边界
 
 - 不研究新增神经元/连接（Level 3），不研究表征学习（Level 2）；短/长记忆分类与三系统对应归 mem-info。

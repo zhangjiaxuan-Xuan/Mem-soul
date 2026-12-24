@@ -1,0 +1,69 @@
+{
+  "mode": "B_MH_static",
+  "seed": 4,
+  "n_heads": 4,
+  "config": {
+    "mode": "B_MH_static",
+    "seed": 4,
+    "n_heads": 4,
+    "n_concepts": 32,
+    "n_types": 4,
+    "test_frac": 0.3,
+    "exception_frac": 0.5,
+    "shifts": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "embedding_dim": 8,
+    "top_m": 4,
+    "theta": 0.5,
+    "temperature": 0.2,
+    "lambda_h": 0.9,
+    "eta_r": 0.2,
+    "trials": 20,
+    "decay_steps": 10,
+    "epochs": 1000,
+    "lr": 0.02,
+    "use_bias": false,
+    "tie_types": false,
+    "share_A": true,
+    "type_router": true,
+    "output": "experiments/results/exp03_BMH_shared_typerouter_static_seed4.json"
+  },
+  "n_train": 88,
+  "n_test": 40,
+  "n_inrule": 20,
+  "n_exception": 20,
+  "n_parameters": 1680,
+  "train": {
+    "final_train_nll": 1.6780394315719604
+  },
+  "train_eval": {
+    "accuracy": 0.8181818127632141,
+    "target_p": 0.29386889934539795,
+    "nll": 1.2254773378372192,
+    "entropy": 1.364478588104248
+  },
+  "static": {
+    "inrule": {
+      "accuracy": 0.6499999761581421,
+      "target_p": 0.2938290238380432,
+      "nll": 1.225602149963379,
+      "entropy": 1.3643321990966797
+    },
+    "exception": {
+      "accuracy": 0.0,
+      "target_p": 0.014286953024566174,
+      "nll": 16.773197174072266,
+      "entropy": 1.3644856214523315
+    },
+    "all": {
+      "accuracy": 0.32499998807907104,
+      "target_p": 0.15405800938606262,
+      "nll": 8.999399185180664,
+      "entropy": 1.3644088506698608
+    }
+  }
+}

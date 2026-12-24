@@ -99,6 +99,15 @@ E1 的判据（见 [数学规格第 4 节](memsoul-2.0-math-spec.md)）：
 
 当前最合适的构造是 B：它同时展示了共享完整算子（反向传播初始化）、局部激活修正（推理学习）、快痕迹（短时偏好）和类型化门控；类型 tie 消融已经完成。本阶段 goal 的数学规格、A/B 对比、5-seed 复现、对照/消融与实验报告均已形成。下一阶段可另立 goal：把同一算子嵌入多头/Transformer 版本、多跳/序列和更难的例外。
 
+### 5.3　B-MH 结果（2026-12-24，5 seeds）
+
+多头 B-MH 已实现并测试，详见 [E3 报告](memsoul-2.0-experiment-03-bmh.md)：
+
+- 每类型 4 头静态 in-rule 1.00、target_p 0.306，与单头 B 相同但参数约 4 倍；
+- 共享 A + type router 4 头静态 in-rule 0.85；局部学习后 in-rule/exception 1.00；
+- 共享 A + source router 4 头静态 in-rule 0.38；
+- 结构修正：保持 B 为 Level-1 默认构造；多头只在多关系/多目标/多跳任务中启用；路由器至少需要 type/关系条件。
+
 ## 6　当前约束
 
 - **固定神经元/表征**：Level 1 不训练 embedding、不新增概念。
