@@ -230,3 +230,12 @@
 - random-init joint：oracle MSE 0.1572，learned 0.0554、context acc 0.431；experts 未分化；
 - ridge-init joint：0.0541/0.669，反而差于 E34 冻结 experts 0.0444/0.900；
 - 结论：当前不能声称所有自由度由任务 loss 训练得到；expert 对称性/信用分配是未解问题；需要辅助损失/EM/课程。
+
+## 25　连续世界第九轮（E36，辅助损失仍未打破对称性）
+
+见 [E36 报告](memsoul-2.0-experiment-36-joint-aux.md)。
+
+- load balance（λ_bal=0.01）5 seeds：learned 0.0564、context acc 0.423；oracle gate 0.1598；
+- seed0 网格：更强 λ_bal/λ_div 使 oracle 升到 0.258、context acc 降到 0.205；
+- 辅助损失没有让专家分化；gate 均匀不等于 expert 专化；
+- 仍需 EM/curriculum/部分监督或可辨识性机制。

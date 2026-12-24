@@ -43,6 +43,7 @@
 - [E33 可学习 recurrent router 隐藏 context](../../docs/zh-CN/memsoul-2.0-experiment-33-learned-router.md)。
 - [E34 raw state/action recurrent router](../../docs/zh-CN/memsoul-2.0-experiment-34-raw-router.md)。
 - [E35 joint experts + router：失败与收窄](../../docs/zh-CN/memsoul-2.0-experiment-35-joint-experts.md)。
+- [E36 辅助损失仍未打破 expert 对称性](../../docs/zh-CN/memsoul-2.0-experiment-36-joint-aux.md)。
 
 ## 计划中的代码布局
 
