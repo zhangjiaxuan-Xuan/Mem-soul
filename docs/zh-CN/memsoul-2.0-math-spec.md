@@ -382,6 +382,16 @@ G_{i;j,k}(t)=\sigma\!\left(\frac{\ell^{\mathrm{eff}}_{i;j,k}(t)-\theta}{T}\right
 
 结论：单头共享算子静态容量在 M>4 开始饱和；局部逐边修正可把 M=8 全部放入 top-8。容量限制来自共享表达，不只是 top_m 槽数；M>8 与冲突目标仍未测。
 
+### 6.15 bias/正则扫描
+
+详见 [E14 报告](memsoul-2.0-experiment-14-regularization.md)。weight decay（top_m=4,T=0.1,无 bias）：
+
+- wd=0/1e-4/1e-3/1e-2：one-hop 1.00、target_p 0.453–0.450、局部 1.00、2-hop 1.00；
+- wd=0.1：one-hop 0.99、target_p 0.416、2-hop soft 0.935/hard 0.985；局部仍 1.00；
+- bias 会过拟合（E2：带 bias 0.10 vs 无 bias 1.00）。
+
+结论：当前规模不需要额外 weight decay；默认无 bias、无强正则。
+
 ## 7　边界
 
 - 不研究新增神经元/连接（Level 3），不研究表征学习（Level 2）；短/长记忆分类与三系统对应归 mem-info。

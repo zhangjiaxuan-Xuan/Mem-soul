@@ -212,6 +212,15 @@ E1 的判据（见 [数学规格第 4 节](memsoul-2.0-math-spec.md)）：
 - 静态正目标质量 0.69–0.75（both）；局部后 0.914–1.000；
 - 单头共享静态容量在 M>4 饱和；逐边局部修正可撑到 M=8。
 
+### 5.14　bias/正则扫描结果（2026-12-24，5 seeds）
+
+详见 [E14 报告](memsoul-2.0-experiment-14-regularization.md)：
+
+- weight decay 0–1e-2：one-hop 1.00、target_p 0.453–0.450、局部 1.00、2-hop 1.00；
+- wd=0.1：one-hop 0.99、target_p 0.416、2-hop soft 0.935/hard 0.985；局部仍 1.00；
+- bias 会过拟合（E2：带 bias 0.10 vs 无 bias 1.00）；
+- 当前默认无 bias、无强正则。
+
 ## 6　当前约束
 
 - **固定神经元/表征**：Level 1 不训练 embedding、不新增概念。

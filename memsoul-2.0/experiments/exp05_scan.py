@@ -60,11 +60,11 @@ def eval_all(task, fn) -> dict:
     }
 
 
-def train_b(model, task, epochs: int, lr: float) -> None:
+def train_b(model, task, epochs: int, lr: float, weight_decay: float = 0.0) -> None:
     s, t, y = task.train_pairs()
     model.zero_h()
     model.zero_local()
-    opt = torch.optim.Adam([model.A, model.bias], lr=lr)
+    opt = torch.optim.Adam([model.A, model.bias], lr=lr, weight_decay=weight_decay)
     for _ in range(epochs):
         opt.zero_grad()
         p, _ = model(s, t, use_h=False, use_local=False, top_m=None)
@@ -131,7 +131,7 @@ def run(args) -> dict:
         "config": vars(args).copy(),
         "n_parameters": sum(p.numel() for p in model.parameters()),
     }
-    train_b(model, task, epochs=args.epochs, lr=args.lr)
+    train_b(model, task, epochs=args.epochs, lr=args.lr, weight_decay=args.weight_decay)
     model.zero_h()
     model.zero_local()
     result["one_hop_test"] = eval_pairs(model, task.test_inrule_pairs(), use_h=False, use_local=False)
@@ -186,6 +186,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--local_rule", default="delta", choices=["delta", "hebbian"])
     p.add_argument("--epochs", type=int, default=500)
     p.add_argument("--lr", type=float, default=0.02)
+    p.add_argument("--weight_decay", type=float, default=0.0)
     p.add_argument("--trials", type=int, default=20)
     p.add_argument("--output", default="")
     return p
