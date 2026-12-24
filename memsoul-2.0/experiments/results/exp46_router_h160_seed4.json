@@ -1,0 +1,10 @@
+{
+  "seed": 4,
+  "lambda_aux": 0.01,
+  "hidden": 160,
+  "target": "filter",
+  "n_params": 27070,
+  "router_mse": 0.05080987140536308,
+  "raw_context_acc": 0.515625,
+  "matched_context_acc": 0.515625
+}

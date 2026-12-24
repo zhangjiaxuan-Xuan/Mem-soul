@@ -115,10 +115,12 @@ def main():
     p.add_argument("--ridge", type=float, default=1e-2)
     p.add_argument("--lambda_aux", type=float, default=0.1)
     p.add_argument("--epochs", type=int, default=100)
+    p.add_argument("--hidden", type=int, default=16)
+    p.add_argument("--target", choices=["filter", "true"], default="filter")
     args = p.parse_args()
     set_seed(args.seed)
     device = torch.device("cpu")
-    Xtr, Ytr, _ = make_data(args.seed + 11, 80, 40, 0.05)
+    Xtr, Ytr, Ktr = make_data(args.seed + 11, 80, 40, 0.05)
     Xte, Yte, Kte = make_data(args.seed + 22, 40, 40, 0.05)
     Xtr, Ytr, Xte, Yte, Kte = Xtr.to(device), Ytr.to(device), Xte.to(device), Yte.to(device), Kte.to(device)
     K = 3; Xf = Xtr.reshape(-1, 5); Yf = Ytr.reshape(-1, 2)
@@ -144,9 +146,12 @@ def main():
             w = post.reshape(-1, K)
             for k in range(K):
                 W[k].copy_(weighted_ridge(Xf, Yf, w[:, k], args.ridge))
-    with torch.no_grad():
-        targets = hmm_filter_targets(Xtr, Ytr, W, args.gamma, args.stay)
-    H = 16
+    if args.target == "true":
+        targets = torch.nn.functional.one_hot(Ktr.reshape(-1), K).float().view(80, 40, K)
+    else:
+        with torch.no_grad():
+            targets = hmm_filter_targets(Xtr, Ytr, W, args.gamma, args.stay)
+    H = args.hidden
     router = [
         torch.nn.Parameter(torch.randn(H, 5, device=device) * 0.5),
         torch.nn.Parameter(torch.randn(H, H, device=device) * 0.3),
@@ -173,8 +178,11 @@ def main():
             g = torch.softmax(h @ router[3].T, dim=-1)
             conf[int(Kte[e, t]), int(g.argmax())] += 1
     best = max(sum(conf[i, p[i]] for i in range(K)).item() for p in permutations(range(K)))
+    n_params = sum(p.numel() for p in router) + sum(p.numel() for p in W)
     print(json.dumps({
-        "seed": args.seed, "lambda_aux": args.lambda_aux,
+        "seed": args.seed, "lambda_aux": args.lambda_aux, "hidden": args.hidden,
+        "target": args.target,
+        "n_params": n_params,
         "router_mse": float(torch.stack(mse).mean().item()),
         "raw_context_acc": sum(conf[i, i] for i in range(K)).item() / (Xte.shape[0] * Xte.shape[1]),
         "matched_context_acc": best / (Xte.shape[0] * Xte.shape[1]),

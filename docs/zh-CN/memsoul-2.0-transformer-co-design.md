@@ -125,3 +125,8 @@
 - 因果 HMM filter 教师把 activation-only router 从 0.05452 改善到 0.03794（matched context acc 0.736→0.874）；
 - 仍略差于 standard Transformer 0.03289 / oracle 0.03171；
 - 下一步先继续强化 activation-only，暂不把 add-on/co-design 作为成功证据。
+
+### E46 后更新
+
+- 把 activation router 从 430 params 增到 27,070 params（匹配 Transformer）反而退化：0.06548 vs H=16 0.03794；
+- 参数匹配没有缩小差距；问题更可能在 router 架构/训练，而非单纯容量。

@@ -106,6 +106,11 @@
 - 因果 HMM filter 教师（无真实标签）将 activation-only router 从 0.05452 改善到 0.03794，matched context acc 0.736→0.874；
 - 仍略差于 standard Transformer 0.03289；下一步按 validation 选择 λ/epochs/restarts，并做硬/软 teacher 对照。
 
+### E46 后的当前证据
+
+- activation router H=16/32/160 的 router MSE 分别 0.03794/0.04299/0.06548；参数匹配 H=160（27,070 params）反而更差；
+- 标准 Transformer 0.03289 仍是强基线；参数预算不是主要瓶颈。
+
 ## 5　环境、设备与可复现
 
 - 当前基础测试统一使用 CPU；真实数据阶段再做 CPU/GPU 基准，记录 wall time/吞吐/显存，谁快用谁；最终仍需 CUDA 兼容；

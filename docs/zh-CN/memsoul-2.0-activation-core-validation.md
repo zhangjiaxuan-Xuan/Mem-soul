@@ -327,3 +327,13 @@
 - no-teacher 控制复现 E43（0.05452）；
 - 对比 E44 standard Transformer 0.03289、oracle 0.03171：activation-only 仍略低，但差距缩小；
 - 下一步需要验证教师/重启/训练预算，并继续拆分 experts、router、teacher 的贡献。
+
+## 35　基础工作：router 参数预算对照（E46，CPU）
+
+见 [E46 报告](memsoul-2.0-experiment-46-router-capacity.md)。
+
+- 5 seeds CPU；E45 同一 HMM-EM + filter teacher，只改 router hidden H；
+- H=16/430 params：0.03794、matched 0.874；
+- H=32/1,342：0.04299、matched 0.821；
+- H=160/27,070（约等于 Transformer 27,010）：0.06548、matched 0.502；
+- 结论：参数匹配后 activation-only 反而更差；容量不是瓶颈；standard Transformer 0.03289 仍最佳。
