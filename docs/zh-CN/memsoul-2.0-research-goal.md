@@ -10,6 +10,8 @@
 
 核心设想见 [核心原语](memsoul-2.0-core-primitive.md)，第一版数学见 [数学规格](memsoul-2.0-math-spec.md)，相关工作见 [相关工作定位](related-work-activation-state-memory.md)。
 
+长期实验与结构设计迭代见 [长期计划](memsoul-2.0-long-term-experiment-plan.md)。
+
 要点：
 
 - 每个神经元/概念有一个局部的、类型化的激活算子；它决定激活如何以稀疏、概率性、状态化的方式传到下游；
