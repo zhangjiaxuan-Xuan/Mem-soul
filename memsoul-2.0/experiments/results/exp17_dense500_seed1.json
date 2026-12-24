@@ -1,0 +1,29 @@
+{
+  "seed": 1,
+  "config": {
+    "seed": 1,
+    "n_concepts": 128,
+    "n_types": 16,
+    "embedding_dim": 32,
+    "test_frac": 0.3,
+    "n_heads": 4,
+    "n_layers": 2,
+    "mlp_dim": 64,
+    "top_m": 0,
+    "n_experts": 0,
+    "top_k": 1,
+    "epochs": 500,
+    "lr": 0.01,
+    "output": "experiments/results/exp17_dense500_seed1.json"
+  },
+  "n_parameters": 18144,
+  "train_nll": 0.4541686177253723,
+  "train_eval": {
+    "accuracy": 0.8847222328186035,
+    "target_p": 0.8177598118782043
+  },
+  "test": {
+    "accuracy": 0.6891447305679321,
+    "target_p": 0.629786491394043
+  }
+}

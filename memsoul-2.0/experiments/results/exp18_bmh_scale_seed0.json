@@ -1,0 +1,82 @@
+{
+  "mode": "B_MH_static",
+  "seed": 0,
+  "n_heads": 4,
+  "config": {
+    "mode": "B_MH_static",
+    "seed": 0,
+    "n_heads": 4,
+    "n_concepts": 128,
+    "n_types": 16,
+    "test_frac": 0.3,
+    "exception_frac": 0.0,
+    "shifts": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21,
+      23,
+      25,
+      27,
+      29,
+      31
+    ],
+    "embedding_dim": 32,
+    "top_m": 4,
+    "theta": 0.5,
+    "temperature": 0.1,
+    "lambda_h": 0.9,
+    "eta_r": 0.2,
+    "trials": 20,
+    "decay_steps": 10,
+    "epochs": 500,
+    "lr": 0.02,
+    "use_bias": false,
+    "tie_types": false,
+    "share_A": true,
+    "type_router": true,
+    "hard_router": false,
+    "output": "experiments/results/exp18_bmh_scale_seed0.json"
+  },
+  "n_train": 1440,
+  "n_test": 608,
+  "n_inrule": 608,
+  "n_exception": 0,
+  "n_parameters": 75840,
+  "train": {
+    "final_train_nll": 2.05079984664917
+  },
+  "train_eval": {
+    "accuracy": 0.16875000298023224,
+    "target_p": 0.13538450002670288,
+    "nll": 9.10529613494873,
+    "entropy": 1.385501742362976
+  },
+  "static": {
+    "inrule": {
+      "accuracy": 0.16118420660495758,
+      "target_p": 0.09568498283624649,
+      "nll": 11.8670072555542,
+      "entropy": 1.3851191997528076
+    },
+    "exception": {
+      "accuracy": null,
+      "target_p": null,
+      "nll": null,
+      "entropy": null
+    },
+    "all": {
+      "accuracy": 0.16118420660495758,
+      "target_p": 0.09568498283624649,
+      "nll": 11.8670072555542,
+      "entropy": 1.3851191997528076
+    }
+  }
+}

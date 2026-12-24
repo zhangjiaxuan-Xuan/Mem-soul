@@ -23,7 +23,7 @@ Level-1（E1–E14）在合成任务上支持了构造 B：共享类型化算子
 - S1 已完成：合成单跳/多目标/容量放大到 N≤128,K≤16,d≤32,M≤8；见 [E15 报告](memsoul-2.0-experiment-15-scale-up.md)。共享泛化保持；N 增大降低置信度；d 需与数据量匹配；M≤8 基本可容纳。
 - S2 已完成：多跳/序列长度放大到 N=128,K=16,d=32,L≤16；hard top-1 可组合到 L=16，soft 随长度稀释；见 [E16 报告](memsoul-2.0-experiment-16-multihop-scale.md)。
 - S3 已完成：固定 embedding 小型 Transformer/MoT；dense test 0.894，稀疏 top-2 0.784，MoE 0.805；B 对照 1.000；见 [E17 报告](memsoul-2.0-experiment-17-tiny-transformer.md)。
-- 下一步：S4 10-seed 确认、公平预算/本地学习对照与 Level-1.5 报告。
+- S4 已完成：10-seed 确认、放大 baseline（B-MH/A/Hebbian/TTT/Titans）与 Level-1.5 报告；见 [Level-1.5 最终报告](memsoul-2.0-level1.5-report.md)。
 
 ## 1　候选方向与选择
 
@@ -105,7 +105,7 @@ Level-1（E1–E14）在合成任务上支持了构造 B：共享类型化算子
 | S1 | 放大合成单跳/多目标/容量：N/K/d/M（已完成） | 尺度曲线、容量/干扰报告 |
 | S2 | 多跳/序列 L=4–16，hops=1–4（已完成） | 路径组合、长序列/干扰报告 |
 | S3 | 小型 Transformer/MoT-like 门控注意力（已完成） | B-Transformer、dense、MoT 对照 |
-| S4 | 关键配置 10-seed 确认与结构修正 | 定稿报告、数学规格更新 |
+| S4 | 关键配置 10-seed 确认与结构修正（已完成） | 定稿报告、数学规格更新 |
 | S4b（可选） | 固定预训练特征的小自然任务 | 外部效度报告（不阻塞主计划） |
 
 ## 4　交付物

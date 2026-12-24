@@ -454,3 +454,33 @@ G=\sigma\!\left(\frac{\ell^{\mathrm{eff}}-\theta}{T}\right),
 - M4 尺度/干扰/baseline：完成（含已声明的结构 analog 与限制）。
 - M5 最终实验报告：`memsoul-2.0-final-report.md`。
 - M6 决策：保留 B 为 Level-1 最小构造；后续进入真实架构/自然任务时另立目标。
+
+## 9　Level-1.5 放大规格
+
+### 9.1 范围
+
+固定 token embedding/概念表征，不新增神经元、不训练表征、不写论文。放大到 \(N\le128,K\le16,d\le32,M\le8,L\le16\)。短/长记忆与三系统归 mem-info。
+
+### 9.2 结果摘要
+
+- **B 单头**：N128/K16/d32/M1 的 one-hop top1/all-top-M 为 1.00，static target_p 0.414、local 0.917（10 seeds）。
+- **M=8**：满配静态 all-top-M 0.982，局部 0.994（10 seeds）。
+- **多跳**：hard top1 在 L=16 仍 1.00；soft top4 在 L=16 降到 0.844/0.868（10 seeds）。
+- **B-MH**：每类型 4 头静态 0.977；共享 A + type router 0.116（5 seeds）。
+- **Tiny Transformer**：固定 embedding 2 层 dense test 0.865（10 seeds）；稀疏 top2 0.784、MoE 0.805、sparse+MoE 0.800（5 seeds）；500-epoch dense 0.697。
+- **baseline**：A 静态 0.008，局部 1.0；归一化 Hebbian one-hop 0.777，局部 1.0；带例外时 B 局部 1.0，TTT 0.889，Titans-like 0.009。
+
+### 9.3 定稿建议
+
+- 默认仍是 **B 单头 + 类型私有 A_k + 无 bias + 逐边 delta + timer 快痕迹**。
+- 长序列/多跳用 hard top-1 或低温门控；soft top4 在长序列会稀释。
+- B-MH 只在多关系/多目标/多跳且单头容量不足时考虑；共享头 + type router 在放大后不能作为默认。
+- 小型 Transformer/MoT 不是当前任务的更优替代；若要进入真实 Transformer/自然任务，必须另立目标，并重新做公平预算、局部学习/快痕迹和 dense/MoT 对照。
+- 数据少时不要孤立放大 d；N 增大主要降低置信度；共享单头容量在 M>4 饱和。
+
+### 9.4 阶段状态
+
+- S1 尺度/容量：完成（[E15](memsoul-2.0-experiment-15-scale-up.md)）。
+- S2 多跳/序列：完成（[E16](memsoul-2.0-experiment-16-multihop-scale.md)）。
+- S3 Tiny Transformer/MoT：完成（[E17](memsoul-2.0-experiment-17-tiny-transformer.md)）。
+- S4 10-seed 确认与 baseline：完成（[Level-1.5 最终报告](memsoul-2.0-level1.5-report.md)）。
