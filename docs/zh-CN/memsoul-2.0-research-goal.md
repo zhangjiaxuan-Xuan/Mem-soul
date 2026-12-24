@@ -203,6 +203,15 @@ E1 的判据（见 [数学规格第 4 节](memsoul-2.0-math-spec.md)）：
 - 外部查表：train 1.00；held-out 静态 0.01；局部后 1.00；
 - 完整 PathNet/HAT/RigL 未复现，当前为结构 analog；外部表不能作为主模型。
 
+### 5.13　容量上限结果（2026-12-24，5 seeds）
+
+详见 [E13 报告](memsoul-2.0-experiment-13-capacity8.md)：
+
+- top_m=8，M=5–8：both 静态 all-top-M 0.50/0.25/0.00/0.00；局部后都 1.00；
+- single 静态 all-top-M 全 0、top1 1.00；局部后 all-top-M 都 1.00；
+- 静态正目标质量 0.69–0.75（both）；局部后 0.914–1.000；
+- 单头共享静态容量在 M>4 饱和；逐边局部修正可撑到 M=8。
+
 ## 6　当前约束
 
 - **固定神经元/表征**：Level 1 不训练 embedding、不新增概念。

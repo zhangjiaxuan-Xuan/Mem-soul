@@ -372,6 +372,16 @@ G_{i;j,k}(t)=\sigma\!\left(\frac{\ell^{\mathrm{eff}}_{i;j,k}(t)-\theta}{T}\right
 - 外部查表：train 1.00，held-out 静态 in-rule 0.01 / target_p 0.031；局部后 1.00；
 - 结论：硬路由/硬注意力在单关系任务上降低静态泛化；外部表只记忆不泛化；完整 PathNet/HAT/RigL 算法未复现，当前覆盖的是结构 analog（模块/type 路由、top-m 激活、硬路径）。
 
+### 6.14 容量上限（M=5–8，top_m=8）
+
+详见 [E13 报告](memsoul-2.0-experiment-13-capacity8.md)。top_m=8，每行 M=5–8 目标：
+
+- both：静态 all-top-M 0.50/0.25/0.00/0.00（M=5/6/7/8），top1 0.885/0.500/0.440/0.745；局部后 all-top-M 都 1.00；
+- single：静态 all-top-M 全 0，top1 1.00；局部后 all-top-M 都 1.00；
+- 静态正目标质量 0.69–0.75（both）、0.426（single）；局部后 0.914–1.000。
+
+结论：单头共享算子静态容量在 M>4 开始饱和；局部逐边修正可把 M=8 全部放入 top-8。容量限制来自共享表达，不只是 top_m 槽数；M>8 与冲突目标仍未测。
+
 ## 7　边界
 
 - 不研究新增神经元/连接（Level 3），不研究表征学习（Level 2）；短/长记忆分类与三系统对应归 mem-info。
