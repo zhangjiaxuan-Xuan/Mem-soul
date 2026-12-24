@@ -177,3 +177,12 @@
 - fast trace gate 训练 \(\lambda≈0.835,\beta≈5.36\)；
 - fast trace 的 no-cue MSE 0.0310 ≈ oracle 0.0315；no-memory 0.0660、shared 0.0627；
 - 说明 fast trace 可以在连续世界中承载隐藏 context；仍无 local 在线更新/闭环/漂移。
+
+## 19　连续世界第三轮（E30，fast trace + online local + drift）
+
+见 [E30 报告](memsoul-2.0-experiment-30-continuous-local-fast.md)。
+
+- 连续切换线性动力学；cue 仅 segment 起点；中段 drift；在线 local；
+- fast_local pre/post MSE 0.0160/0.0205；oracle_local 0.0156/0.0189；
+- no-memory 0.0553/0.0633；shared online 0.0602/0.0505；
+- 连续世界中同时展示计算/记忆/学习/路由/快痕迹；仍无闭环/真实机器人。

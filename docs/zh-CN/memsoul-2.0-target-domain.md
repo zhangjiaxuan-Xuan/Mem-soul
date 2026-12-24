@@ -68,4 +68,5 @@ Mem-soul 2.0 的激活系统假设主要服务于：
 - 第一版连续世界探针 **E28** 已完成：连续状态/动作、切换线性动力学、上下文已知、测试中段 drift；比较 frozen/shared/local online。
 - 结果：online local pre/post MSE 0.0119/0.0210，明显优于 shared online 0.0672/0.0455；见 [E28](memsoul-2.0-experiment-28-continuous-world.md)。
 - E29 已完成：连续世界里的瞬态 context cue + fast trace；fast trace 的 no-cue MSE 0.0310，接近 oracle 0.0315，无记忆 0.0660；见 [E29](memsoul-2.0-experiment-29-continuous-fast-trace.md)。
-- 下一步需要：合并 online local + fast trace、无 cue/隐藏 context、闭环控制、多任务切换、噪声/漂移/传感器失效。
+- E30 已完成：fast trace + online local + 中段漂移；fast_local pre/post MSE 0.0160/0.0205，接近 oracle_local 0.0156/0.0189，明显优于 no-memory/shared；见 [E30](memsoul-2.0-experiment-30-continuous-local-fast.md)。
+- 下一步需要：无 cue/隐藏 context、闭环控制、多任务切换、噪声/漂移/传感器失效、非线性/高维任务。

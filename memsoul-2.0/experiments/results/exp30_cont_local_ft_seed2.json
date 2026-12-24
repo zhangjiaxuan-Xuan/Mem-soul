@@ -1,0 +1,47 @@
+{
+  "seed": 2,
+  "config": {
+    "seed": 2,
+    "train_episodes": 80,
+    "test_episodes": 40,
+    "horizon": 40,
+    "noise": 0.05,
+    "ridge": 0.01,
+    "epochs": 100,
+    "lr": 0.05,
+    "eta": 0.05,
+    "output": "experiments/results/exp30_cont_local_ft_seed2.json"
+  },
+  "lambda": 0.8357839584350586,
+  "beta": 5.33995246887207,
+  "oracle_frozen": {
+    "pre_mse": 0.0429319329559803,
+    "post_mse": 0.02510676346719265,
+    "no_cue_mse": 0.033320195972919464
+  },
+  "oracle_local": {
+    "pre_mse": 0.011193538084626198,
+    "post_mse": 0.012322110123932362,
+    "no_cue_mse": 0.011611329391598701
+  },
+  "fast_frozen": {
+    "pre_mse": 0.04175807908177376,
+    "post_mse": 0.025028780102729797,
+    "no_cue_mse": 0.032745104283094406
+  },
+  "fast_local": {
+    "pre_mse": 0.01226950902491808,
+    "post_mse": 0.012941693887114525,
+    "no_cue_mse": 0.012607874348759651
+  },
+  "no_memory": {
+    "pre_mse": 0.06423891335725784,
+    "post_mse": 0.03800985962152481,
+    "no_cue_mse": 0.054701488465070724
+  },
+  "shared_online": {
+    "pre_mse": 0.06154821813106537,
+    "post_mse": 0.03440289571881294,
+    "no_cue_mse": 0.042950887233018875
+  }
+}
