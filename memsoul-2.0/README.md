@@ -77,6 +77,7 @@
 - [E62 连续漂移下的保留/遗忘测试](../../docs/zh-CN/memsoul-2.0-experiment-62-forgetting.md)。
 - [E63 TTT 学习率与灾难性遗忘边界](../../docs/zh-CN/memsoul-2.0-experiment-63-ttt-lr.md)。
 - [E64 validation 选择 eta 与 TTT lr](../../docs/zh-CN/memsoul-2.0-experiment-64-validation.md)。
+- [E65 跨 episode 持续学习与遗忘](../../docs/zh-CN/memsoul-2.0-experiment-65-continual.md)。
 - [基础阶段复盘与方向讨论（截至 E57）](../../docs/zh-CN/memsoul-2.0-progress-review.md)。
 - [全部实验索引](../../docs/zh-CN/memsoul-2.0-experiment-index.md)。
 
