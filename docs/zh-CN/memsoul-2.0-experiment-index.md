@@ -64,5 +64,6 @@
 | E59 | [memsoul-2.0-experiment-59-attribution.md](memsoul-2.0-experiment-59-attribution.md) | Mem-soul 2.0 E59：Transformer 真理 + activation 动态记忆的归因实验（初步） |
 | E60 | [memsoul-2.0-experiment-60-attribution-ext.md](memsoul-2.0-experiment-60-attribution-ext.md) | Mem-soul 2.0 E60：eta 扫描与 TTT 遗忘基线 |
 | E61 | [memsoul-2.0-experiment-61-fast.md](memsoul-2.0-experiment-61-fast.md) | Mem-soul 2.0 E61：向量化 activation + GPU 快速归因 |
+| E62 | [memsoul-2.0-experiment-62-forgetting.md](memsoul-2.0-experiment-62-forgetting.md) | Mem-soul 2.0 E62：连续漂移下的保留/遗忘测试 |
 
-说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E61 为当前基础阶段。E18 没有独立报告；E58 是设备计时实验，E59–E60 是归因/保留实验，E61 是速度工具验证。
+说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E62 为当前基础阶段。E18 没有独立报告；E58 是设备计时实验，E59–E60 是归因/保留实验，E61 是速度工具验证，E62 是顺序漂移遗忘测试。

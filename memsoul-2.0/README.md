@@ -74,6 +74,7 @@
 - [E59 Transformer 真理 + activation 动态记忆归因（初步）](../../docs/zh-CN/memsoul-2.0-experiment-59-attribution.md)。
 - [E60 eta 扫描与 TTT 基线](../../docs/zh-CN/memsoul-2.0-experiment-60-attribution-ext.md)。
 - [E61 向量化 activation + GPU 快速归因](../../docs/zh-CN/memsoul-2.0-experiment-61-fast.md)。
+- [E62 连续漂移下的保留/遗忘测试](../../docs/zh-CN/memsoul-2.0-experiment-62-forgetting.md)。
 - [基础阶段复盘与方向讨论（截至 E57）](../../docs/zh-CN/memsoul-2.0-progress-review.md)。
 - [全部实验索引](../../docs/zh-CN/memsoul-2.0-experiment-index.md)。
 
