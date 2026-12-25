@@ -151,6 +151,11 @@
 - hidden-context full TTT 0.03068/0.03111，activation online 0.01116/0.01850；
 - 简单 TTT 不足以解释 activation 优势；仍需 validation/预算对照。
 
+### E55 后的当前证据
+
+- TTT lr=1e-5/1e-4：drift 0.03052/0.03111；activation online 0.01850；
+- 学习率敏感但仍明显落后；下一步做完整 validation/其他 TTT 和噪声任务。
+
 ## 5　环境、设备与可复现
 
 - 当前基础测试统一使用 CPU；真实数据阶段再做 CPU/GPU 基准，记录 wall time/吞吐/显存，谁快用谁；最终仍需 CUDA 兼容；

@@ -171,3 +171,8 @@
 
 - hidden-context full TTT 0.03068/0.03111，较 frozen 略好；activation online 0.01116/0.01850；
 - 简单 TTT 仍未解释 activation 优势；下一步做 validation 选型与更强 TTT。
+
+### E55 后更新
+
+- full TTT lr=1e-5 drift 0.03052、lr=1e-4 0.03111；activation online 0.01850；
+- 调 lr 不足以消除差距；仍需完整 TTT 超参/更新方式对照。

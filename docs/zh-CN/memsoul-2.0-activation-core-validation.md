@@ -411,3 +411,12 @@
 - Transformer frozen：0.03289/0.03156；
 - activation online local：0.01116/0.01850；
 - 结论：TTT 轻微改善 clean、几乎不改善 drift；activation online 仍明显更好；TTT 超参仍待 validation。
+
+## 44　基础工作：hidden-TTT 学习率敏感性（E55，CPU）
+
+见 [E55 报告](memsoul-2.0-experiment-55-ttt-lr.md)。
+
+- full TTT lr=1e-5：clean/drift 0.03136/0.03052；
+- full TTT lr=1e-4：0.03068/0.03111；
+- activation online：0.01116/0.01850；
+- 结论：TTT 对 lr 敏感，但都远未达到 activation online；仍需完整 validation/其他 TTT 变体。

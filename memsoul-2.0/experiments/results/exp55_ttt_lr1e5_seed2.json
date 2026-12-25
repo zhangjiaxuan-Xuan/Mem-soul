@@ -1,0 +1,14 @@
+{
+  "seed": 2,
+  "device": "cpu",
+  "transformer_clean": 0.045701827853918076,
+  "transformer_drift": 0.03383096307516098,
+  "ttt_clean": 0.04316895635317081,
+  "ttt_drift": 0.03149133781921137,
+  "ttt_scope": "full",
+  "ttt_lr": 1e-05,
+  "activation_frozen_clean": 0.04240458831191063,
+  "activation_online_clean": 0.01129171159118414,
+  "activation_frozen_drift": 0.03135821595788002,
+  "activation_online_drift": 0.016562728211283684
+}
