@@ -86,6 +86,7 @@
 - [E71 去掉 EM 后 joint gate/experts 训练](../../docs/zh-CN/memsoul-2.0-experiment-71-noem-gate.md)。
 - [E72 gate 稳定性：EM warm-up vs 多重启](../../docs/zh-CN/memsoul-2.0-experiment-72-gate-stability.md)。
 - [E73 4 latent modes 泛化测试](../../docs/zh-CN/memsoul-2.0-experiment-73-four-modes.md)。
+- [E74 K=4 EM warm-up + joint 微调](../../docs/zh-CN/memsoul-2.0-experiment-74-four-modes-emwarm.md)。
 - [基础阶段复盘与方向讨论（截至 E57）](../../docs/zh-CN/memsoul-2.0-progress-review.md)。
 - [全部实验索引](../../docs/zh-CN/memsoul-2.0-experiment-index.md)。
 

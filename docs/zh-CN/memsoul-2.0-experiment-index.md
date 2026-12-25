@@ -76,5 +76,6 @@
 | E71 | [memsoul-2.0-experiment-71-noem-gate.md](memsoul-2.0-experiment-71-noem-gate.md) | Mem-soul 2.0 E71：去掉 EM 后 joint gate/experts 训练 |
 | E72 | [memsoul-2.0-experiment-72-gate-stability.md](memsoul-2.0-experiment-72-gate-stability.md) | Mem-soul 2.0 E72：gate 稳定性：EM warm-up vs 多重启 |
 | E73 | [memsoul-2.0-experiment-73-four-modes.md](memsoul-2.0-experiment-73-four-modes.md) | Mem-soul 2.0 E73：4 latent modes 的泛化测试 |
+| E74 | [memsoul-2.0-experiment-74-four-modes-emwarm.md](memsoul-2.0-experiment-74-four-modes-emwarm.md) | Mem-soul 2.0 E74：K=4 的 EM warm-up + joint 微调 |
 
-说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E73 为当前基础阶段。E18 没有独立报告；E58 是设备计时实验，E59–E70 是归因/保留/hidden gate 实验，E71–E72 是去 EM 的 joint gate 控制与稳定性，E73 是 4-mode 泛化。
+说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E74 为当前基础阶段。E18 没有独立报告；E58 是设备计时实验，E59–E70 是归因/保留/hidden gate 实验，E71–E72 是去 EM 的 joint gate 控制与稳定性，E73–E74 是 4-mode 泛化与 EM warm-up。
