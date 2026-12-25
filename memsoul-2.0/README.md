@@ -94,6 +94,7 @@
 - [E78 闭环 full-TTT 基线](../../docs/zh-CN/memsoul-2.0-experiment-78-closed-ttt.md)。
 - [E79 动作分布覆盖对闭环控制的影响](../../docs/zh-CN/memsoul-2.0-experiment-79-action-coverage.md)。
 - [E80 闭环数据聚合（一轮 DAgger）](../../docs/zh-CN/memsoul-2.0-experiment-80-dagger.md)。
+- [E81 用 drift 闭环数据做 DAgger](../../docs/zh-CN/memsoul-2.0-experiment-81-dagger-drift.md)。
 - [基础阶段复盘与方向讨论（截至 E57）](../../docs/zh-CN/memsoul-2.0-progress-review.md)。
 - [全部实验索引](../../docs/zh-CN/memsoul-2.0-experiment-index.md)。
 
