@@ -160,6 +160,10 @@
 
 - noise/mask 下 activation online 仍优于 frozen Transformer；mask 绝对 MSE 仍高；
 - 下一步补 noise/mask TTT 与传感器失效/跨模态缺失，并做 validation。
+### E57 后的当前证据
+
+- noise/mask TTT 分别 0.03829/0.09062；activation online 0.01869/0.05247；
+- TTT 在 mask 下反而变差；仍需完整 TTT 调参与传感器失效任务。
 
 ## 5　环境、设备与可复现
 

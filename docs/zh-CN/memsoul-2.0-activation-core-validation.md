@@ -429,3 +429,11 @@
 - activation frozen：0.03473/0.03159/0.04196/0.08762；
 - activation online：0.01116/0.01850/0.01869/0.05247；
 - online local 在噪声/缺失下仍改善，但 mask 绝对误差仍高；noise/mask 下暂无 TTT 对照。
+
+## 46　基础工作：noise/mask TTT 基线（E57，CPU）
+
+见 [E57 报告](memsoul-2.0-experiment-57-noise-ttt.md)。
+
+- 5 seeds CPU；noise：frozen 0.04054、TTT 0.03829、activation online 0.01869；
+- mask：frozen 0.08794、TTT 0.09062、activation online 0.05247；
+- 结论：TTT 在 noise 略改善、mask 反而更差；activation online 仍明显更好。

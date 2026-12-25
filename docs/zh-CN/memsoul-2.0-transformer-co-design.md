@@ -181,3 +181,7 @@
 
 - noise: Transformer 0.04054 vs activation online 0.01869；mask: 0.08794 vs 0.05247；
 - online local 在噪声/缺失下仍有优势；但 mask 仍困难，且缺 noise/mask TTT 对照。
+### E57 后更新
+
+- noise TTT 0.03829（frozen 0.04054），mask TTT 0.09062（frozen 0.08794）；
+- activation online 0.01869/0.05247 仍明显更好；简单 TTT 不足以解释优势。
