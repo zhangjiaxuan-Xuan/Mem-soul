@@ -66,5 +66,6 @@
 | E61 | [memsoul-2.0-experiment-61-fast.md](memsoul-2.0-experiment-61-fast.md) | Mem-soul 2.0 E61：向量化 activation + GPU 快速归因 |
 | E62 | [memsoul-2.0-experiment-62-forgetting.md](memsoul-2.0-experiment-62-forgetting.md) | Mem-soul 2.0 E62：连续漂移下的保留/遗忘测试 |
 | E63 | [memsoul-2.0-experiment-63-ttt-lr.md](memsoul-2.0-experiment-63-ttt-lr.md) | Mem-soul 2.0 E63：TTT 学习率与灾难性遗忘边界 |
+| E64 | [memsoul-2.0-experiment-64-validation.md](memsoul-2.0-experiment-64-validation.md) | Mem-soul 2.0 E64：validation 选择 eta 与 TTT lr |
 
-说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E63 为当前基础阶段。E18 没有独立报告；E58 是设备计时实验，E59–E60 是归因/保留实验，E61 是速度工具验证，E62–E63 是顺序漂移/遗忘测试。
+说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E64 为当前基础阶段。E18 没有独立报告；E58 是设备计时实验，E59–E60 是归因/保留实验，E61 是速度工具验证，E62–E64 是顺序漂移/遗忘/选型测试。
