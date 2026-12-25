@@ -402,3 +402,12 @@
 - activation frozen：0.03473/0.03159；
 - activation online local：0.01116/0.01850；
 - 结论：hidden context 下 online local 仍显著优于 frozen Transformer；但尚无 hidden-context TTT baseline。
+
+## 43　基础工作：hidden-context TTT（E54，CPU）
+
+见 [E54 报告](memsoul-2.0-experiment-54-hidden-ttt.md)。
+
+- 5 seeds CPU；full TTT lr=1e-4：clean/drift 0.03068/0.03111；
+- Transformer frozen：0.03289/0.03156；
+- activation online local：0.01116/0.01850；
+- 结论：TTT 轻微改善 clean、几乎不改善 drift；activation online 仍明显更好；TTT 超参仍待 validation。

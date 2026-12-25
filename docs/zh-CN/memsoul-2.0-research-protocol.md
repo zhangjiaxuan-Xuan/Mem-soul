@@ -146,6 +146,11 @@
 - hidden context + drift：Transformer frozen 0.03156，activation frozen 0.03159，activation online 0.01850；
 - 优势在 hidden context 下持续存在；下一步补 hidden-context TTT，并按 validation 调参。
 
+### E54 后的当前证据
+
+- hidden-context full TTT 0.03068/0.03111，activation online 0.01116/0.01850；
+- 简单 TTT 不足以解释 activation 优势；仍需 validation/预算对照。
+
 ## 5　环境、设备与可复现
 
 - 当前基础测试统一使用 CPU；真实数据阶段再做 CPU/GPU 基准，记录 wall time/吞吐/显存，谁快用谁；最终仍需 CUDA 兼容；

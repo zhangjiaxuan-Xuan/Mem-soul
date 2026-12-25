@@ -166,3 +166,8 @@
 
 - hidden context 下 activation online local drift 0.01850，frozen Transformer 0.03156；
 - 在线局部适应优势在不同 context 设置下都出现，但 still missing hidden-context TTT baseline。
+
+### E54 后更新
+
+- hidden-context full TTT 0.03068/0.03111，较 frozen 略好；activation online 0.01116/0.01850；
+- 简单 TTT 仍未解释 activation 优势；下一步做 validation 选型与更强 TTT。

@@ -81,6 +81,7 @@
 - **E51（在线局部适应，CPU）**：已知 context + drift；Transformer frozen 0.02955；activation frozen 0.02905；activation online local 0.01145；在线局部学习显示优势，但缺 TTT baseline。见 [E51](memsoul-2.0-experiment-51-online-drift.md)。
 - **E52（TTT baseline，CPU）**：full TTT 0.02889/0.02997 略差于 frozen 0.02805/0.02955；activation online 0.00462/0.01145 仍明显更好；TTT 仍需 validation 调参。见 [E52](memsoul-2.0-experiment-52-ttt-baseline.md)。
 - **E53（hidden context + online local，CPU）**：Transformer 0.03289/0.03156；activation frozen 0.03473/0.03159；activation online 0.01116/0.01850；online local 优势在 hidden context 下仍存在。见 [E53](memsoul-2.0-experiment-53-hidden-online.md)。
+- **E54（hidden-context TTT，CPU）**：full TTT clean/drift 0.03068/0.03111，frozen 0.03289/0.03156；activation online 0.01116/0.01850 仍明显更好；TTT 仍需 validation。见 [E54](memsoul-2.0-experiment-54-hidden-ttt.md)。
 
 ## 6.1　实验协议与共同设计
 

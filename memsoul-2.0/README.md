@@ -66,6 +66,7 @@
 - [E51 漂移下的在线局部适应](../../docs/zh-CN/memsoul-2.0-experiment-51-online-drift.md)。
 - [E52 Transformer TTT 基线](../../docs/zh-CN/memsoul-2.0-experiment-52-ttt-baseline.md)。
 - [E53 hidden context + online local](../../docs/zh-CN/memsoul-2.0-experiment-53-hidden-online.md)。
+- [E54 hidden-context TTT baseline](../../docs/zh-CN/memsoul-2.0-experiment-54-hidden-ttt.md)。
 
 ## 计划中的代码布局
 
