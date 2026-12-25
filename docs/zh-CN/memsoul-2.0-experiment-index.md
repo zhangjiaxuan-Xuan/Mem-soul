@@ -78,5 +78,6 @@
 | E73 | [memsoul-2.0-experiment-73-four-modes.md](memsoul-2.0-experiment-73-four-modes.md) | Mem-soul 2.0 E73：4 latent modes 的泛化测试 |
 | E74 | [memsoul-2.0-experiment-74-four-modes-emwarm.md](memsoul-2.0-experiment-74-four-modes-emwarm.md) | Mem-soul 2.0 E74：K=4 的 EM warm-up + joint 微调 |
 | E75 | [memsoul-2.0-experiment-75-nonlinear.md](memsoul-2.0-experiment-75-nonlinear.md) | Mem-soul 2.0 E75：非线性动力学泛化 |
+| E76 | [memsoul-2.0-experiment-76-hybrid-noise.md](memsoul-2.0-experiment-76-hybrid-noise.md) | Mem-soul 2.0 E76：hybrid 在噪声/缺失下的鲁棒性 |
 
-说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E75 为当前基础阶段。E18 没有独立报告；E58 是设备计时实验，E59–E70 是归因/保留/hidden gate 实验，E71–E72 是去 EM 的 joint gate 控制与稳定性，E73–E74 是 4-mode 泛化与 EM warm-up，E75 是非线性动力学泛化。
+说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E76 为当前基础阶段。E18 没有独立报告；E58 是设备计时实验，E59–E70 是归因/保留/hidden gate 实验，E71–E72 是去 EM 的 joint gate 控制与稳定性，E73–E74 是 4-mode 泛化与 EM warm-up，E75 是非线性动力学泛化，E76 是噪声/缺失鲁棒性。

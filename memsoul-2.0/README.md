@@ -88,6 +88,7 @@
 - [E73 4 latent modes 泛化测试](../../docs/zh-CN/memsoul-2.0-experiment-73-four-modes.md)。
 - [E74 K=4 EM warm-up + joint 微调](../../docs/zh-CN/memsoul-2.0-experiment-74-four-modes-emwarm.md)。
 - [E75 非线性动力学泛化](../../docs/zh-CN/memsoul-2.0-experiment-75-nonlinear.md)。
+- [E76 hybrid 在噪声/缺失下的鲁棒性](../../docs/zh-CN/memsoul-2.0-experiment-76-hybrid-noise.md)。
 - [基础阶段复盘与方向讨论（截至 E57）](../../docs/zh-CN/memsoul-2.0-progress-review.md)。
 - [全部实验索引](../../docs/zh-CN/memsoul-2.0-experiment-index.md)。
 
