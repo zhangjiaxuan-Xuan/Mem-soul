@@ -126,6 +126,11 @@
 - direct filter gate 0.05062；learned GRU H=8 0.03473；标准 Transformer 0.03289；
 - 下一步应做 router 架构或在线漂移任务，而不是继续调 teacher。
 
+### E50 后的当前证据
+
+- 2-layer GRU 0.03868 差于 1-layer 0.03473；简单 1-layer H=8 是最好的 activation-only；
+- 下一步转向在线漂移/新 mode/局部适应任务，检验 activation 的在线局部学习优势。
+
 ## 5　环境、设备与可复现
 
 - 当前基础测试统一使用 CPU；真实数据阶段再做 CPU/GPU 基准，记录 wall time/吞吐/显存，谁快用谁；最终仍需 CUDA 兼容；

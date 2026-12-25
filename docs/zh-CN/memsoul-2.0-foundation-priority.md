@@ -77,6 +77,7 @@
 - **E47（GRU router，CPU）**：GRU H=16 1,185 params 0.03689、matched context acc 0.910；比 tanh 0.03794 略好，但仍高于 standard Transformer 0.03289；训练预算不是主要瓶颈。见 [E47](memsoul-2.0-experiment-47-gru-router.md)。
 - **E48（GRU 隐藏维度，CPU）**：H=8（417 params）0.03473、matched 0.956；H=16 0.03689，H=32/64 更差；仍略高于 standard Transformer 0.03289。见 [E48](memsoul-2.0-experiment-48-gru-hidden.md)。
 - **E49（直接 filter gate 诊断，CPU）**：direct causal filter gate 0.05062/match 0.639；learned router 0.03794/0.03473；teacher 本身不是瓶颈，router 架构/训练更关键。见 [E49](memsoul-2.0-experiment-49-filter-gate.md)。
+- **E50（2-layer GRU，CPU）**：0.03868/matched 0.884，差于 1-layer H=8 的 0.03473/0.956；深度增加无益，simple 1-layer 小 GRU 仍最好。见 [E50](memsoul-2.0-experiment-50-gru-layers.md)。
 
 ## 6.1　实验协议与共同设计
 

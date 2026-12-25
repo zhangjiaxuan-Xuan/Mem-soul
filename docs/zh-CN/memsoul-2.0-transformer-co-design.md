@@ -146,3 +146,8 @@
 
 - direct filter gate 0.05062/match 0.639，learned router 更好（0.03473）；teacher 不是唯一瓶颈；
 - 当前最接近 Transformer 的 activation-only 是 GRU H=8（0.03473 vs 0.03289）。
+
+### E50 后更新
+
+- 2-layer GRU H=8 为 0.03868，差于 1-layer H=8 0.03473；深度/容量都不是当前解法；
+- 更应寻找 activation 的在线局部记忆/快速适应有优势的任务，而不是继续在静态 hidden-context 上追 Transformer。

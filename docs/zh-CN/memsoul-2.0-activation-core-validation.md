@@ -364,3 +364,12 @@
 - learned router：E45 tanh H=16 0.03794、E48 GRU H=8 0.03473；
 - standard Transformer 0.03289；
 - 结论：filter gate 本身不够好；learned router 能超过 teacher；teacher 质量不是唯一瓶颈。
+
+## 39　基础工作：两层 GRU（E50，CPU）
+
+见 [E50 报告](memsoul-2.0-experiment-50-gru-layers.md)。
+
+- 5 seeds CPU；2-layer GRU H=8 849 params：router 0.03868、matched 0.884；
+- 1-layer GRU H=8（E48）：0.03473、0.956；
+- standard Transformer 0.03289；
+- 结论：增加深度未改善；1-layer 小 GRU 仍是当前最好 activation-only。
