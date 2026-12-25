@@ -136,6 +136,11 @@
 - 漂移任务：Transformer frozen 0.02955；activation frozen 0.02905；activation online 0.01145；
 - 在线局部适应显示出真实优势，但必须补 TTT/在线微调强基线后才可下结论。
 
+### E52 后的当前证据
+
+- full TTT（lr=1e-4）0.02889/0.02997，略差于 frozen 0.02805/0.02955；
+- activation online local 0.00462/0.01145 仍明显更好；下一轮对 TTT 做 validation/预算对照。
+
 ## 5　环境、设备与可复现
 
 - 当前基础测试统一使用 CPU；真实数据阶段再做 CPU/GPU 基准，记录 wall time/吞吐/显存，谁快用谁；最终仍需 CUDA 兼容；

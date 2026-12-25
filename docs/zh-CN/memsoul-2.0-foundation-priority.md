@@ -79,6 +79,7 @@
 - **E49（直接 filter gate 诊断，CPU）**：direct causal filter gate 0.05062/match 0.639；learned router 0.03794/0.03473；teacher 本身不是瓶颈，router 架构/训练更关键。见 [E49](memsoul-2.0-experiment-49-filter-gate.md)。
 - **E50（2-layer GRU，CPU）**：0.03868/matched 0.884，差于 1-layer H=8 的 0.03473/0.956；深度增加无益，simple 1-layer 小 GRU 仍最好。见 [E50](memsoul-2.0-experiment-50-gru-layers.md)。
 - **E51（在线局部适应，CPU）**：已知 context + drift；Transformer frozen 0.02955；activation frozen 0.02905；activation online local 0.01145；在线局部学习显示优势，但缺 TTT baseline。见 [E51](memsoul-2.0-experiment-51-online-drift.md)。
+- **E52（TTT baseline，CPU）**：full TTT 0.02889/0.02997 略差于 frozen 0.02805/0.02955；activation online 0.00462/0.01145 仍明显更好；TTT 仍需 validation 调参。见 [E52](memsoul-2.0-experiment-52-ttt-baseline.md)。
 
 ## 6.1　实验协议与共同设计
 

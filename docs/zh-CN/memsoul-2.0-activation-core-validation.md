@@ -383,3 +383,12 @@
 - activation frozen：0.02771/0.02905；
 - **activation online local：0.00462/0.01145**；
 - 在线局部更新在 drift 下明显优于 frozen Transformer；但尚无 TTT baseline，且任务对 activation 结构有利。
+
+## 41　基础工作：Transformer TTT 基线（E52，CPU）
+
+见 [E52 报告](memsoul-2.0-experiment-52-ttt-baseline.md)。
+
+- 5 seeds CPU；full TTT（Adam lr=1e-4）：clean/drift 0.02889/0.02997；
+- frozen Transformer：0.02805/0.02955；
+- activation online local：0.00462/0.01145；
+- 结论：简单 online TTT 未改善 frozen Transformer；activation online 仍有优势；TTT 超参未系统调，后续需 validation。
