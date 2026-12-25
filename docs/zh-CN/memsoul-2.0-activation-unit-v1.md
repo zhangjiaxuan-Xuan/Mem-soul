@@ -4,6 +4,10 @@
 
 ## 1　定位
 
+> **注意：本文档的 v1 是 1+1 验证阶段的诊断性混合结构，不是最终 integrated 架构。**
+> 最终目标是把 activation 作为 Transformer block 内部的计算过程；见
+> [共识设计与 v1 复核计划](memsoul-2.0-consensus-design-and-v1-plan.md)。
+
 当前最稳定的单元不是单独替代 Transformer，而是：
 
 > **冻结的 Transformer 提供稳定上下文表示；activation 部分提供可在线更新的局部状态与门控。**

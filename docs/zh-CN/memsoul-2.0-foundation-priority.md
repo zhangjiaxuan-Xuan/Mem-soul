@@ -148,3 +148,9 @@
 4. **真实高维数据**：DROID/ESC-50/Touch and Go/RH20T 仍暂缓。
 
 基础 v1 已经可作为一个明确候选单元；是否需要进入真实数据阶段，等待用户 review。
+
+## 10　v1 复核共识
+
+1+1 是验证阶段，不是最终架构；activation-only 是无 base T 的直接矩阵基线；最终目标是 integrated Activation Transformer。
+新的复核计划和成功/失败标准见
+[共识设计逻辑与 v1 复核计划](memsoul-2.0-consensus-design-and-v1-plan.md)。
