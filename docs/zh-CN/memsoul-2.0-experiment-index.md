@@ -62,5 +62,7 @@
 | E57 | [memsoul-2.0-experiment-57-noise-ttt.md](memsoul-2.0-experiment-57-noise-ttt.md) | Mem-soul 2.0 E57：噪声/缺失状态下的 TTT 基线 |
 | E58 | [memsoul-2.0-device-auto.md](memsoul-2.0-device-auto.md) | Mem-soul 2.0 E58：CPU/GPU 时间估算与自动设备选择 |
 | E59 | [memsoul-2.0-experiment-59-attribution.md](memsoul-2.0-experiment-59-attribution.md) | Mem-soul 2.0 E59：Transformer 真理 + activation 动态记忆的归因实验（初步） |
+| E60 | [memsoul-2.0-experiment-60-attribution-ext.md](memsoul-2.0-experiment-60-attribution-ext.md) | Mem-soul 2.0 E60：eta 扫描与 TTT 遗忘基线 |
+| E61 | [memsoul-2.0-experiment-61-fast.md](memsoul-2.0-experiment-61-fast.md) | Mem-soul 2.0 E61：向量化 activation + GPU 快速归因 |
 
-说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E59 为当前基础阶段。E18 没有独立报告；E58 是设备计时实验，E59 是归因/保留实验（初步）。
+说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E61 为当前基础阶段。E18 没有独立报告；E58 是设备计时实验，E59–E60 是归因/保留实验，E61 是速度工具验证。

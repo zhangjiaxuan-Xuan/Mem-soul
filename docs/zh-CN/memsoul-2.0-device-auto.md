@@ -140,3 +140,17 @@ predicted_total =
   5 个 seed 各 4 threads 并行，总 wall time 约 13 min（串行估计约 28.5 min）。
 - 下一步需要先批量/向量化 EM/router，再把 `device_auto` 接入实际训练入口；
   当前不能把 E58 当作“已生效的全流程自动选择”。
+
+## 10　向量化与 GPU 快速路径（E61）
+
+E61 已把 activation 的逐 episode 循环替换为批量实现（见
+[E61](memsoul-2.0-experiment-61-fast.md)）：
+
+- 5 seeds GPU 并行 wall time：**7.39 s**；
+- 单 seed stage：base T 约 1.37 s（GPU，单任务）、EM 约 0.36 s、router 约 0.12 s；
+- 单 seed CPU vs GPU 组件基准：base T 10.1 s vs 1.12 s；router 1.22 s vs 0.23 s；
+  HMM-EM 0.21 s vs 0.31 s（EM 很小，CPU 也可）；
+- 当前 E61 用 `--device auto` 在 CUDA 可用时选择 GPU；
+  **还不是 E58 的 calibrated cost-model 全流程**。
+- 下一步：把 `fast_activation` 和 `device_auto` 合并成默认入口；
+  不再逐 seed 启动慢循环，不再对每个超参数重复手写循环。
