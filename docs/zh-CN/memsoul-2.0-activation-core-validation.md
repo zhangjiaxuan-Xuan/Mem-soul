@@ -346,3 +346,12 @@
 - GRU H=16 1,185 params：router 0.03689、matched context acc 0.910；
 - E45 tanh H=16：0.03794、0.874；E44 standard Transformer 0.03289；
 - 结论：GRU 略优于 tanh，训练预算不是主要瓶颈；仍落后于标准 Transformer。
+
+## 37　基础工作：GRU 隐藏维度对照（E48，CPU）
+
+见 [E48 报告](memsoul-2.0-experiment-48-gru-hidden.md)。
+
+- H=8（417 params）5 seeds：router 0.03473、matched context acc 0.956；
+- H=16：0.03689；H=32/64 seed0 更差；
+- standard Transformer 0.03289；activation-only 仍高约 5.6% MSE；
+- 小 GRU 最优，继续加容量或 epochs 不是主要解法。

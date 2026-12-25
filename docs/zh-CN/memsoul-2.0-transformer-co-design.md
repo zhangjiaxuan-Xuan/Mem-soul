@@ -135,3 +135,9 @@
 
 - GRU router 将 activation-only 从 0.03794 改善到 0.03689（matched 0.910），但仍落后于 standard Transformer 0.03289；
 - 结构优化有小幅收益，但还不足以支持“新计算单元”；继续固定预算的架构/teacher 对照。
+
+### E48 后更新
+
+- 小 GRU H=8（417 params）是当前最好的 activation-only：0.03473、matched 0.956；
+- 仍高于 standard Transformer 0.03289；继续加容量/epochs 都不是解法；
+- 下一步需要在 H=8 下做 teacher 类型与 validation 选型，或重新审视单元结构。

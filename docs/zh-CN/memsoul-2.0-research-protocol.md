@@ -116,6 +116,11 @@
 - GRU H=16 1,185 params：0.03689、matched 0.910；比 tanh 0.03794 略好；
 - 仍高于 standard Transformer 0.03289；后续用 validation 做架构/teacher 的系统对照。
 
+### E48 后的当前证据
+
+- 小 GRU H=8（417 params）：0.03473、matched 0.956；H≥32 反而退化；
+- standard Transformer 0.03289 仍略优；必须在 H=8 下做 teacher/validation 对照，不能继续堆容量。
+
 ## 5　环境、设备与可复现
 
 - 当前基础测试统一使用 CPU；真实数据阶段再做 CPU/GPU 基准，记录 wall time/吞吐/显存，谁快用谁；最终仍需 CUDA 兼容；

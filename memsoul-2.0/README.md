@@ -60,6 +60,7 @@
 - [E45 因果 HMM filter 教师 router](../../docs/zh-CN/memsoul-2.0-experiment-45-router-filter.md)。
 - [E46 router 参数预算对照](../../docs/zh-CN/memsoul-2.0-experiment-46-router-capacity.md)。
 - [E47 GRU router](../../docs/zh-CN/memsoul-2.0-experiment-47-gru-router.md)。
+- [E48 GRU 隐藏维度对照](../../docs/zh-CN/memsoul-2.0-experiment-48-gru-hidden.md)。
 
 ## 计划中的代码布局
 
