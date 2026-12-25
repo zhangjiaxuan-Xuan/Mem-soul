@@ -131,6 +131,11 @@
 - 2-layer GRU 0.03868 差于 1-layer 0.03473；简单 1-layer H=8 是最好的 activation-only；
 - 下一步转向在线漂移/新 mode/局部适应任务，检验 activation 的在线局部学习优势。
 
+### E51 后的当前证据
+
+- 漂移任务：Transformer frozen 0.02955；activation frozen 0.02905；activation online 0.01145；
+- 在线局部适应显示出真实优势，但必须补 TTT/在线微调强基线后才可下结论。
+
 ## 5　环境、设备与可复现
 
 - 当前基础测试统一使用 CPU；真实数据阶段再做 CPU/GPU 基准，记录 wall time/吞吐/显存，谁快用谁；最终仍需 CUDA 兼容；

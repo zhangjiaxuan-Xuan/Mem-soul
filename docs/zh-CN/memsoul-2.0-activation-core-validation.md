@@ -373,3 +373,13 @@
 - 1-layer GRU H=8（E48）：0.03473、0.956；
 - standard Transformer 0.03289；
 - 结论：增加深度未改善；1-layer 小 GRU 仍是当前最好 activation-only。
+
+## 40　基础工作：漂移下的在线局部适应（E51，CPU）
+
+见 [E51 报告](memsoul-2.0-experiment-51-online-drift.md)。
+
+- 已知 context，3 modes，50/50 clean/drift；5 seeds；
+- standard Transformer clean/drift：0.02805/0.02955；
+- activation frozen：0.02771/0.02905；
+- **activation online local：0.00462/0.01145**；
+- 在线局部更新在 drift 下明显优于 frozen Transformer；但尚无 TTT baseline，且任务对 activation 结构有利。

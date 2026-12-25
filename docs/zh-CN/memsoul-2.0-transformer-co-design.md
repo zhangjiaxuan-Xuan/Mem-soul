@@ -151,3 +151,8 @@
 
 - 2-layer GRU H=8 为 0.03868，差于 1-layer H=8 0.03473；深度/容量都不是当前解法；
 - 更应寻找 activation 的在线局部记忆/快速适应有优势的任务，而不是继续在静态 hidden-context 上追 Transformer。
+
+### E51 后更新
+
+- drift 下 activation online local 0.01145 vs frozen Transformer 0.02955；
+- 这是目前最明确的 activation 优势，但仍需 TTT baseline；静态预测本身两者接近。
