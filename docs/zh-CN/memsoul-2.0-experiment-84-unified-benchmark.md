@@ -25,7 +25,7 @@
 - 5 seeds；
 - GPU，相同 base T、数据切分、训练预算；
 - gate：T_local 用 self-supervised EM experts mixture MSE；activation-only 用 GRU + causal filter teacher；oracle gate 仅诊断；
-- TTT 每 episode 重置；lr 为 1e-4 / 1e-3。
+- TTT 从 base T 开始，在整个 stream 中持续在线更新（不每 episode 重置）；lr 为 1e-4 / 1e-3。
 
 ## 3　结果（5 seeds 均值）
 
