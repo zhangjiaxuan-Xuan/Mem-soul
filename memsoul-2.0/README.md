@@ -68,6 +68,7 @@
 - [E53 hidden context + online local](../../docs/zh-CN/memsoul-2.0-experiment-53-hidden-online.md)。
 - [E54 hidden-context TTT baseline](../../docs/zh-CN/memsoul-2.0-experiment-54-hidden-ttt.md)。
 - [E55 TTT 学习率敏感性](../../docs/zh-CN/memsoul-2.0-experiment-55-ttt-lr.md)。
+- [E56 噪声与缺失状态](../../docs/zh-CN/memsoul-2.0-experiment-56-noise-partial.md)。
 
 ## 计划中的代码布局
 

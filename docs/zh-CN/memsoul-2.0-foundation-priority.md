@@ -83,6 +83,7 @@
 - **E53（hidden context + online local，CPU）**：Transformer 0.03289/0.03156；activation frozen 0.03473/0.03159；activation online 0.01116/0.01850；online local 优势在 hidden context 下仍存在。见 [E53](memsoul-2.0-experiment-53-hidden-online.md)。
 - **E54（hidden-context TTT，CPU）**：full TTT clean/drift 0.03068/0.03111，frozen 0.03289/0.03156；activation online 0.01116/0.01850 仍明显更好；TTT 仍需 validation。见 [E54](memsoul-2.0-experiment-54-hidden-ttt.md)。
 - **E55（TTT lr 敏感性，CPU）**：lr=1e-5/1e-4 的 drift 0.03052/0.03111；activation online 0.01850 仍明显更好；TTT 对 lr 敏感但不足。见 [E55](memsoul-2.0-experiment-55-ttt-lr.md)。
+- **E56（噪声/缺失状态，CPU）**：noise 下 Transformer 0.04054、activation online 0.01869；mask 下 0.08794 vs 0.05247；online local 在扰动下仍有优势，但 mask 仍难。见 [E56](memsoul-2.0-experiment-56-noise-partial.md)。
 
 ## 6.1　实验协议与共同设计
 

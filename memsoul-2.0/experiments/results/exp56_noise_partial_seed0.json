@@ -1,0 +1,16 @@
+{
+  "seed": 0,
+  "device": "cpu",
+  "transformer_clean": 0.03805581480264664,
+  "transformer_drift": 0.02971755713224411,
+  "activation_frozen_clean": 0.036657653748989105,
+  "activation_online_clean": 0.009300630539655685,
+  "activation_frozen_drift": 0.028143301606178284,
+  "activation_online_drift": 0.017460264265537262,
+  "transformer_noise": 0.045072585344314575,
+  "transformer_mask": 0.08627377450466156,
+  "activation_frozen_noise": 0.043436989188194275,
+  "activation_online_noise": 0.017140543088316917,
+  "activation_frozen_mask": 0.08385831862688065,
+  "activation_online_mask": 0.05241718888282776
+}

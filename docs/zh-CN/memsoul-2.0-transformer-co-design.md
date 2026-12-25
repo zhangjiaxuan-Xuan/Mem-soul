@@ -176,3 +176,8 @@
 
 - full TTT lr=1e-5 drift 0.03052、lr=1e-4 0.03111；activation online 0.01850；
 - 调 lr 不足以消除差距；仍需完整 TTT 超参/更新方式对照。
+
+### E56 后更新
+
+- noise: Transformer 0.04054 vs activation online 0.01869；mask: 0.08794 vs 0.05247；
+- online local 在噪声/缺失下仍有优势；但 mask 仍困难，且缺 noise/mask TTT 对照。

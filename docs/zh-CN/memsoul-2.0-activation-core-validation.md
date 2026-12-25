@@ -420,3 +420,12 @@
 - full TTT lr=1e-4：0.03068/0.03111；
 - activation online：0.01116/0.01850；
 - 结论：TTT 对 lr 敏感，但都远未达到 activation online；仍需完整 validation/其他 TTT 变体。
+
+## 45　基础工作：噪声与缺失状态（E56，CPU）
+
+见 [E56 报告](memsoul-2.0-experiment-56-noise-partial.md)。
+
+- 5 seeds CPU；Transformer frozen：clean/drift/noise/mask 0.03289/0.03156/0.04054/0.08794；
+- activation frozen：0.03473/0.03159/0.04196/0.08762；
+- activation online：0.01116/0.01850/0.01869/0.05247；
+- online local 在噪声/缺失下仍改善，但 mask 绝对误差仍高；noise/mask 下暂无 TTT 对照。

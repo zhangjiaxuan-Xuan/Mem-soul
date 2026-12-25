@@ -156,6 +156,11 @@
 - TTT lr=1e-5/1e-4：drift 0.03052/0.03111；activation online 0.01850；
 - 学习率敏感但仍明显落后；下一步做完整 validation/其他 TTT 和噪声任务。
 
+### E56 后的当前证据
+
+- noise/mask 下 activation online 仍优于 frozen Transformer；mask 绝对 MSE 仍高；
+- 下一步补 noise/mask TTT 与传感器失效/跨模态缺失，并做 validation。
+
 ## 5　环境、设备与可复现
 
 - 当前基础测试统一使用 CPU；真实数据阶段再做 CPU/GPU 基准，记录 wall time/吞吐/显存，谁快用谁；最终仍需 CUDA 兼容；
