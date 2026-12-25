@@ -69,5 +69,6 @@
 | E64 | [memsoul-2.0-experiment-64-validation.md](memsoul-2.0-experiment-64-validation.md) | Mem-soul 2.0 E64：validation 选择 eta 与 TTT lr |
 | E65 | [memsoul-2.0-experiment-65-continual.md](memsoul-2.0-experiment-65-continual.md) | Mem-soul 2.0 E65：跨 episode 持续学习与遗忘 |
 | E66 | [memsoul-2.0-experiment-66-budget.md](memsoul-2.0-experiment-66-budget.md) | Mem-soul 2.0 E66：参数/状态预算匹配的 shared residual 对照 |
+| E67 | [memsoul-2.0-experiment-67-oracle-gate.md](memsoul-2.0-experiment-67-oracle-gate.md) | Mem-soul 2.0 E67：router gate 质量与 oracle gate 诊断 |
 
-说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E66 为当前基础阶段。E18 没有独立报告；E58 是设备计时实验，E59–E60 是归因/保留实验，E61 是速度工具验证，E62–E65 是顺序漂移/遗忘/持续学习测试，E66 是预算匹配。
+说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E67 为当前基础阶段。E18 没有独立报告；E58 是设备计时实验，E59–E60 是归因/保留实验，E61 是速度工具验证，E62–E65 是顺序漂移/遗忘/持续学习测试，E66 是预算匹配，E67 是 router 诊断。

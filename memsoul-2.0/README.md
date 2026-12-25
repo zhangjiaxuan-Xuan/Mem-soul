@@ -79,6 +79,7 @@
 - [E64 validation 选择 eta 与 TTT lr](../../docs/zh-CN/memsoul-2.0-experiment-64-validation.md)。
 - [E65 跨 episode 持续学习与遗忘](../../docs/zh-CN/memsoul-2.0-experiment-65-continual.md)。
 - [E66 参数/状态预算匹配对照](../../docs/zh-CN/memsoul-2.0-experiment-66-budget.md)。
+- [E67 router gate 质量与 oracle gate 诊断](../../docs/zh-CN/memsoul-2.0-experiment-67-oracle-gate.md)。
 - [基础阶段复盘与方向讨论（截至 E57）](../../docs/zh-CN/memsoul-2.0-progress-review.md)。
 - [全部实验索引](../../docs/zh-CN/memsoul-2.0-experiment-index.md)。
 
