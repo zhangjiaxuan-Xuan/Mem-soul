@@ -392,3 +392,13 @@
 - frozen Transformer：0.02805/0.02955；
 - activation online local：0.00462/0.01145；
 - 结论：简单 online TTT 未改善 frozen Transformer；activation online 仍有优势；TTT 超参未系统调，后续需 validation。
+
+## 42　基础工作：hidden context + online local（E53，CPU）
+
+见 [E53 报告](memsoul-2.0-experiment-53-hidden-online.md)。
+
+- 5 seeds CPU；hidden context，clean/drift；
+- standard Transformer frozen：0.03289/0.03156；
+- activation frozen：0.03473/0.03159；
+- activation online local：0.01116/0.01850；
+- 结论：hidden context 下 online local 仍显著优于 frozen Transformer；但尚无 hidden-context TTT baseline。

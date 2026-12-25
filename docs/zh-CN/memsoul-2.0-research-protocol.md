@@ -141,6 +141,11 @@
 - full TTT（lr=1e-4）0.02889/0.02997，略差于 frozen 0.02805/0.02955；
 - activation online local 0.00462/0.01145 仍明显更好；下一轮对 TTT 做 validation/预算对照。
 
+### E53 后的当前证据
+
+- hidden context + drift：Transformer frozen 0.03156，activation frozen 0.03159，activation online 0.01850；
+- 优势在 hidden context 下持续存在；下一步补 hidden-context TTT，并按 validation 调参。
+
 ## 5　环境、设备与可复现
 
 - 当前基础测试统一使用 CPU；真实数据阶段再做 CPU/GPU 基准，记录 wall time/吞吐/显存，谁快用谁；最终仍需 CUDA 兼容；
