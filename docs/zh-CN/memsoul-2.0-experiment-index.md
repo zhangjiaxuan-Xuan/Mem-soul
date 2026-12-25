@@ -82,5 +82,6 @@
 | E77 | [memsoul-2.0-experiment-77-closed-loop.md](memsoul-2.0-experiment-77-closed-loop.md) | Mem-soul 2.0 E77：当前 hybrid 的闭环控制探针 |
 | E78 | [memsoul-2.0-experiment-78-closed-ttt.md](memsoul-2.0-experiment-78-closed-ttt.md) | Mem-soul 2.0 E78：闭环 full-TTT 基线 |
 | E79 | [memsoul-2.0-experiment-79-action-coverage.md](memsoul-2.0-experiment-79-action-coverage.md) | Mem-soul 2.0 E79：动作分布覆盖对闭环控制的影响 |
+| E80 | [memsoul-2.0-experiment-80-dagger.md](memsoul-2.0-experiment-80-dagger.md) | Mem-soul 2.0 E80：闭环数据聚合（一轮 DAgger） |
 
-说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E79 为当前基础阶段。E18 没有独立报告；E58 是设备计时实验，E59–E70 是归因/保留/hidden gate 实验，E71–E72 是去 EM 的 joint gate 控制与稳定性，E73–E74 是 4-mode 泛化与 EM warm-up，E75 是非线性动力学泛化，E76 是噪声/缺失鲁棒性，E77–E79 是闭环控制与动作覆盖。
+说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E80 为当前基础阶段。E18 没有独立报告；E58 是设备计时实验，E59–E70 是归因/保留/hidden gate 实验，E71–E72 是去 EM 的 joint gate 控制与稳定性，E73–E74 是 4-mode 泛化与 EM warm-up，E75 是非线性动力学泛化，E76 是噪声/缺失鲁棒性，E77–E80 是闭环控制、动作覆盖与 DAgger。

@@ -1,0 +1,20 @@
+{
+  "seed": 0,
+  "device": "cuda",
+  "control_episodes": 40,
+  "horizon": 40,
+  "models": {
+    "T_local_dagger": {
+      "pre_state_cost": 0.05667782910168171,
+      "post_state_cost": 0.10331355519592762,
+      "final_state_cost": 0.009721984702628106,
+      "action_energy": 0.9487927764654159
+    },
+    "T_only_dagger": {
+      "pre_state_cost": 0.0636389710009098,
+      "post_state_cost": 0.11852843463420867,
+      "final_state_cost": 0.05846366834593937,
+      "action_energy": 0.8528565257787705
+    }
+  }
+}

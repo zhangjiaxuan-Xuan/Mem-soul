@@ -93,6 +93,7 @@
 - [E77 当前 hybrid 的闭环控制探针](../../docs/zh-CN/memsoul-2.0-experiment-77-closed-loop.md)。
 - [E78 闭环 full-TTT 基线](../../docs/zh-CN/memsoul-2.0-experiment-78-closed-ttt.md)。
 - [E79 动作分布覆盖对闭环控制的影响](../../docs/zh-CN/memsoul-2.0-experiment-79-action-coverage.md)。
+- [E80 闭环数据聚合（一轮 DAgger）](../../docs/zh-CN/memsoul-2.0-experiment-80-dagger.md)。
 - [基础阶段复盘与方向讨论（截至 E57）](../../docs/zh-CN/memsoul-2.0-progress-review.md)。
 - [全部实验索引](../../docs/zh-CN/memsoul-2.0-experiment-index.md)。
 
