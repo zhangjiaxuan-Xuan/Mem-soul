@@ -92,6 +92,7 @@
 - [当前激活单元 v1（E59–E76 汇总）](../../docs/zh-CN/memsoul-2.0-activation-unit-v1.md)。
 - [E77 当前 hybrid 的闭环控制探针](../../docs/zh-CN/memsoul-2.0-experiment-77-closed-loop.md)。
 - [E78 闭环 full-TTT 基线](../../docs/zh-CN/memsoul-2.0-experiment-78-closed-ttt.md)。
+- [E79 动作分布覆盖对闭环控制的影响](../../docs/zh-CN/memsoul-2.0-experiment-79-action-coverage.md)。
 - [基础阶段复盘与方向讨论（截至 E57）](../../docs/zh-CN/memsoul-2.0-progress-review.md)。
 - [全部实验索引](../../docs/zh-CN/memsoul-2.0-experiment-index.md)。
 
