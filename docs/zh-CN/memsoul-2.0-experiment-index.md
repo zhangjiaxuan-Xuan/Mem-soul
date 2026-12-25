@@ -1,0 +1,64 @@
+# Mem-soul 2.0 实验索引
+
+截至 E57。所有报告位于 `docs/zh-CN/`，原始结果 JSON 位于 `memsoul-2.0/experiments/results/`。
+
+| 实验 | 报告 | 标题 |
+|---:|---|---|
+| E1 | [memsoul-2.0-experiment-01-pilot.md](memsoul-2.0-experiment-01-pilot.md) | Mem-soul 2.0 E1 pilot：类型化局部激活图（构造 A） |
+| E2 | [memsoul-2.0-experiment-02-construction-b.md](memsoul-2.0-experiment-02-construction-b.md) | Mem-soul 2.0 E2：构造 A 与构造 B 的 Level-1 对比 |
+| E3 | [memsoul-2.0-experiment-03-bmh.md](memsoul-2.0-experiment-03-bmh.md) | Mem-soul 2.0 E3：构造 B-MH（多头/Transformer 门控注意力） |
+| E4 | [memsoul-2.0-experiment-04-multihop.md](memsoul-2.0-experiment-04-multihop.md) | Mem-soul 2.0 E4：构造 B-R（多跳/序列组合） |
+| E5 | [memsoul-2.0-experiment-05-gate-scan.md](memsoul-2.0-experiment-05-gate-scan.md) | Mem-soul 2.0 E5：门控/稀疏/温度/阈值/局部更新规则扫描 |
+| E6 | [memsoul-2.0-experiment-06-fasttrace-scan.md](memsoul-2.0-experiment-06-fasttrace-scan.md) | Mem-soul 2.0 E6：快痕迹衰减/重置与 timer vs leaky 扫描 |
+| E7 | [memsoul-2.0-experiment-07-scale.md](memsoul-2.0-experiment-07-scale.md) | Mem-soul 2.0 E7：尺度、d、类型数与例外比例 |
+| E8 | [memsoul-2.0-experiment-08-hebbian-baseline.md](memsoul-2.0-experiment-08-hebbian-baseline.md) | Mem-soul 2.0 E8：Hebbian/fast-weight baseline 与门控 baseline |
+| E9 | [memsoul-2.0-experiment-09-multitarget.md](memsoul-2.0-experiment-09-multitarget.md) | Mem-soul 2.0 E9：多目标干扰与局部增量记忆 |
+| E10 | [memsoul-2.0-experiment-10-capacity.md](memsoul-2.0-experiment-10-capacity.md) | Mem-soul 2.0 E10：多目标容量曲线（M=1–4） |
+| E11 | [memsoul-2.0-experiment-11-ttt-titans.md](memsoul-2.0-experiment-11-ttt-titans.md) | Mem-soul 2.0 E11：TTT / Titans-like fast-weight baseline |
+| E12 | [memsoul-2.0-experiment-12-hard-router-lookup.md](memsoul-2.0-experiment-12-hard-router-lookup.md) | Mem-soul 2.0 E12：PathNet/HAT-like hard routing 与外部查表 baseline |
+| E13 | [memsoul-2.0-experiment-13-capacity8.md](memsoul-2.0-experiment-13-capacity8.md) | Mem-soul 2.0 E13：超过 top-4 的容量（M=5–8，top_m=8） |
+| E14 | [memsoul-2.0-experiment-14-regularization.md](memsoul-2.0-experiment-14-regularization.md) | Mem-soul 2.0 E14：bias/正则扫描（weight decay） |
+| E15 | [memsoul-2.0-experiment-15-scale-up.md](memsoul-2.0-experiment-15-scale-up.md) | Mem-soul 2.0 E15：Level-1.5 S1 合成尺度放大 |
+| E16 | [memsoul-2.0-experiment-16-multihop-scale.md](memsoul-2.0-experiment-16-multihop-scale.md) | Mem-soul 2.0 E16：Level-1.5 S2 多跳/序列长度放大 |
+| E17 | [memsoul-2.0-experiment-17-tiny-transformer.md](memsoul-2.0-experiment-17-tiny-transformer.md) | Mem-soul 2.0 E17：Level-1.5 S3 小型 Transformer/MoT-like 门控注意力 |
+| E19 | [memsoul-2.0-experiment-19-joint-capability.md](memsoul-2.0-experiment-19-joint-capability.md) | Mem-soul 2.0 E19：联合能力探针（计算/记忆/学习/路由/快痕迹） |
+| E20 | [memsoul-2.0-experiment-20-meta-dynamics.md](memsoul-2.0-experiment-20-meta-dynamics.md) | Mem-soul 2.0 E20：ActivationCore v0 — 用训练学习内部动力学 |
+| E21 | [memsoul-2.0-experiment-21-joint-dynamics.md](memsoul-2.0-experiment-21-joint-dynamics.md) | Mem-soul 2.0 E21：联合训练共享算子与内部动力学 |
+| E22 | [memsoul-2.0-experiment-22-fasttrace-training.md](memsoul-2.0-experiment-22-fasttrace-training.md) | Mem-soul 2.0 E22：可训练 fast trace 与快慢协同（修正版） |
+| E23 | [memsoul-2.0-experiment-23-fast-only.md](memsoul-2.0-experiment-23-fast-only.md) | Mem-soul 2.0 E23：fast-only 能力探针（修正版） |
+| E24 | [memsoul-2.0-experiment-24-split-control.md](memsoul-2.0-experiment-24-split-control.md) | Mem-soul 2.0 E24：模块化拆分对照 |
+| E25 | [memsoul-2.0-experiment-25-causal-probe.md](memsoul-2.0-experiment-25-causal-probe.md) | Mem-soul 2.0 E25：同一激活条目的因果干预 |
+| E26 | [memsoul-2.0-experiment-26-parameter-matched.md](memsoul-2.0-experiment-26-parameter-matched.md) | Mem-soul 2.0 E26：unified vs split 的参数/状态对照 |
+| E27 | [memsoul-2.0-experiment-27-shared-causal.md](memsoul-2.0-experiment-27-shared-causal.md) | Mem-soul 2.0 E27：共享算子 A 的因果干预 |
+| E28 | [memsoul-2.0-experiment-28-continuous-world.md](memsoul-2.0-experiment-28-continuous-world.md) | Mem-soul 2.0 E28：连续世界探针（切换线性动力学与在线局部适应） |
+| E29 | [memsoul-2.0-experiment-29-continuous-fast-trace.md](memsoul-2.0-experiment-29-continuous-fast-trace.md) | Mem-soul 2.0 E29：连续世界中的瞬态 context cue 与 fast trace |
+| E30 | [memsoul-2.0-experiment-30-continuous-local-fast.md](memsoul-2.0-experiment-30-continuous-local-fast.md) | Mem-soul 2.0 E30：连续世界中的 fast trace + 在线局部适应 + 漂移 |
+| E31 | [memsoul-2.0-experiment-31-closed-loop.md](memsoul-2.0-experiment-31-closed-loop.md) | Mem-soul 2.0 E31：连续世界中的闭环控制 |
+| E32 | [memsoul-2.0-experiment-32-hidden-context.md](memsoul-2.0-experiment-32-hidden-context.md) | Mem-soul 2.0 E32：无 cue 的隐藏 context 推断 |
+| E33 | [memsoul-2.0-experiment-33-learned-router.md](memsoul-2.0-experiment-33-learned-router.md) | Mem-soul 2.0 E33：无 cue 隐藏 context 的可学习 recurrent router |
+| E34 | [memsoul-2.0-experiment-34-raw-router.md](memsoul-2.0-experiment-34-raw-router.md) | Mem-soul 2.0 E34：从 raw state/action 历史学习的 recurrent router |
+| E35 | [memsoul-2.0-experiment-35-joint-experts.md](memsoul-2.0-experiment-35-joint-experts.md) | Mem-soul 2.0 E35：joint 训练 experts + raw router 的失败与收窄 |
+| E36 | [memsoul-2.0-experiment-36-joint-aux.md](memsoul-2.0-experiment-36-joint-aux.md) | Mem-soul 2.0 E36：用 load-balance / diversity 辅助损失打破 expert 对称性 |
+| E37 | [memsoul-2.0-experiment-37-curriculum.md](memsoul-2.0-experiment-37-curriculum.md) | Mem-soul 2.0 E37：supervised expert warmup + hidden router 的 curriculum |
+| E38 | [memsoul-2.0-experiment-38-droid-proprio.md](memsoul-2.0-experiment-38-droid-proprio.md) | Mem-soul 2.0 E38：DROID 真实机器人视觉数据上的在线局部适应 |
+| E39 | [memsoul-2.0-experiment-39-droid-visual-world.md](memsoul-2.0-experiment-39-droid-visual-world.md) | Mem-soul 2.0 E39：DROID 真实机器人视觉未来预测 |
+| E40 | [memsoul-2.0-experiment-40-droid-mlp.md](memsoul-2.0-experiment-40-droid-mlp.md) | Mem-soul 2.0 E40：DROID 视觉未来的非线性 MLP 基线 |
+| E41 | [memsoul-2.0-experiment-41-audio-world.md](memsoul-2.0-experiment-41-audio-world.md) | Mem-soul 2.0 E41：ESC-50 真实音频下一帧/未来变化预测 |
+| E42 | [memsoul-2.0-experiment-42-em-experts.md](memsoul-2.0-experiment-42-em-experts.md) | Mem-soul 2.0 E42：无标签 EM 专家分化（修正版，GPU） |
+| E43 | [memsoul-2.0-experiment-43-hmm-em.md](memsoul-2.0-experiment-43-hmm-em.md) | Mem-soul 2.0 E43：时间先验 HMM-EM（修正版，GPU） |
+| E44 | [memsoul-2.0-experiment-44-transformer-ladder.md](memsoul-2.0-experiment-44-transformer-ladder.md) | Mem-soul 2.0 E44：Transformer 共同设计阶梯（CPU） |
+| E45 | [memsoul-2.0-experiment-45-router-filter.md](memsoul-2.0-experiment-45-router-filter.md) | Mem-soul 2.0 E45：因果 HMM filter 教师改善 activation-only router |
+| E46 | [memsoul-2.0-experiment-46-router-capacity.md](memsoul-2.0-experiment-46-router-capacity.md) | Mem-soul 2.0 E46：activation-only router 的参数预算对照 |
+| E47 | [memsoul-2.0-experiment-47-gru-router.md](memsoul-2.0-experiment-47-gru-router.md) | Mem-soul 2.0 E47：GRU router 的 activation-only 对照 |
+| E48 | [memsoul-2.0-experiment-48-gru-hidden.md](memsoul-2.0-experiment-48-gru-hidden.md) | Mem-soul 2.0 E48：GRU router 隐藏维度对照 |
+| E49 | [memsoul-2.0-experiment-49-filter-gate.md](memsoul-2.0-experiment-49-filter-gate.md) | Mem-soul 2.0 E49：直接 HMM filter gate 与 teacher 诊断 |
+| E50 | [memsoul-2.0-experiment-50-gru-layers.md](memsoul-2.0-experiment-50-gru-layers.md) | Mem-soul 2.0 E50：两层 GRU router 对照 |
+| E51 | [memsoul-2.0-experiment-51-online-drift.md](memsoul-2.0-experiment-51-online-drift.md) | Mem-soul 2.0 E51：在线局部适应在漂移下的优势 |
+| E52 | [memsoul-2.0-experiment-52-ttt-baseline.md](memsoul-2.0-experiment-52-ttt-baseline.md) | Mem-soul 2.0 E52：Transformer TTT 基线（online drift） |
+| E53 | [memsoul-2.0-experiment-53-hidden-online.md](memsoul-2.0-experiment-53-hidden-online.md) | Mem-soul 2.0 E53：hidden context + 漂移下的在线局部适应 |
+| E54 | [memsoul-2.0-experiment-54-hidden-ttt.md](memsoul-2.0-experiment-54-hidden-ttt.md) | Mem-soul 2.0 E54：hidden-context TTT 基线 |
+| E55 | [memsoul-2.0-experiment-55-ttt-lr.md](memsoul-2.0-experiment-55-ttt-lr.md) | Mem-soul 2.0 E55：hidden-TTT 学习率敏感性 |
+| E56 | [memsoul-2.0-experiment-56-noise-partial.md](memsoul-2.0-experiment-56-noise-partial.md) | Mem-soul 2.0 E56：噪声与缺失状态下的 hidden-context 在线适应 |
+| E57 | [memsoul-2.0-experiment-57-noise-ttt.md](memsoul-2.0-experiment-57-noise-ttt.md) | Mem-soul 2.0 E57：噪声/缺失状态下的 TTT 基线 |
+
+说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E57 为当前基础阶段。E18 没有独立报告。
