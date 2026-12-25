@@ -56,11 +56,12 @@ def make_stream_data(seed, n_clean, n_drift, horizon, noise):
 
 def stream_metrics(P, Y, K, phase):
     out = {}
+    Kmodes = int(K.max().item()) + 1
     for name in ['clean', 'drift', 'return']:
         idx = [i for i, p in enumerate(phase) if p == name]
         s = P[idx]
         out[name] = float(((s - Y[idx]) ** 2).mean().item())
-        for m in range(3):
+        for m in range(Kmodes):
             mask = (K[idx] == m)
             out[f'{name}_mode{m}'] = float(((s[mask] - Y[idx][mask]) ** 2).mean().item())
     return out
