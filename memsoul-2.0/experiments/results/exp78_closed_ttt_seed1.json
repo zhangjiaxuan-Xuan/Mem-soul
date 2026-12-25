@@ -1,0 +1,20 @@
+{
+  "seed": 1,
+  "device": "cuda",
+  "horizon": 40,
+  "test_episodes": 10,
+  "models": {
+    "0.0001": {
+      "pre_state_cost": 0.35019878298044205,
+      "post_state_cost": 0.36649825870990754,
+      "final_state_cost": 0.07926102741621435,
+      "action_energy": 3.776805567741394
+    },
+    "0.001": {
+      "pre_state_cost": 0.44597482234239577,
+      "post_state_cost": 0.3188744395971298,
+      "final_state_cost": 0.13759490828961135,
+      "action_energy": 3.256667160987854
+    }
+  }
+}
