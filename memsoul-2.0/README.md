@@ -83,6 +83,7 @@
 - [E68 Transformer hidden-state gate（co-design）](../../docs/zh-CN/memsoul-2.0-experiment-68-thidden-gate.md)。
 - [E69 无真实 mode 标签的 hidden-state gate](../../docs/zh-CN/memsoul-2.0-experiment-69-nolabel-gate.md)。
 - [E70 自监督 hidden-state gate（无标签、无 filter teacher）](../../docs/zh-CN/memsoul-2.0-experiment-70-selfsup-gate.md)。
+- [E71 去掉 EM 后 joint gate/experts 训练](../../docs/zh-CN/memsoul-2.0-experiment-71-noem-gate.md)。
 - [基础阶段复盘与方向讨论（截至 E57）](../../docs/zh-CN/memsoul-2.0-progress-review.md)。
 - [全部实验索引](../../docs/zh-CN/memsoul-2.0-experiment-index.md)。
 
