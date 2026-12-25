@@ -1,0 +1,29 @@
+{
+  "seed": 4,
+  "device": "cuda",
+  "control_episodes": 40,
+  "horizon": 40,
+  "validation_final_local": 0.01651310882589314,
+  "validation_final_only": 0.026511249179020525,
+  "use_residual": true,
+  "models": {
+    "T_local_two_round": {
+      "pre_state_cost": 0.036480685137212275,
+      "post_state_cost": 0.030577478371560572,
+      "final_state_cost": 0.022139742458239197,
+      "action_energy": 0.4330980181694031
+    },
+    "T_only_two_round": {
+      "pre_state_cost": 0.06166824866086244,
+      "post_state_cost": 0.0326627385802567,
+      "final_state_cost": 0.012775674083968624,
+      "action_energy": 0.4509737938642502
+    },
+    "selected": {
+      "pre_state_cost": 0.036480685137212275,
+      "post_state_cost": 0.030577478371560572,
+      "final_state_cost": 0.022139742458239197,
+      "action_energy": 0.4330980181694031
+    }
+  }
+}
