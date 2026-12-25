@@ -123,3 +123,28 @@
 - 闭环控制/实时性；
 - 真实传感器失效与多模态缺失；
 - 真实高维数据（仍暂缓）。
+
+## 9　基础 v1.1 状态（E77–E82 后）
+
+已增加：
+
+- hidden-context 闭环控制：T_local 明显优于 frozen T 和 full TTT（E77/E78）；
+- action-distribution coverage、clean DAgger、drift DAgger、two-round DAgger（E79–E82）；
+- 一个重要修正：当 base T 被更多闭环数据训练后，per-mode residual 可能不再必要，甚至略差于 T_only（E82）；
+  因此 residual 应由 validation 决定是否开启，而不是永远开启。
+
+当前证据已经覆盖：
+
+- open-loop clean/drift、跨 episode、K=4、非线性、noise/mask；
+- closed-loop control、TTT 对照、DAgger；
+- 参数/状态预算、oracle gate、随机 T、no-EM/restart、EM warm-up；
+- 高 lr TTT 的灾难性遗忘边界。
+
+仍未解决：
+
+1. **EM 依赖**：完全去掉 EM 的 gate/expert 训练不稳定；EM warm-up/restart 仍未完全替代；
+2. **validation-selected residual**：E82 显示 residual 不是总是有益；
+3. **真实传感器/闭环复杂任务**：只有 2D/3D 合成；
+4. **真实高维数据**：DROID/ESC-50/Touch and Go/RH20T 仍暂缓。
+
+基础 v1 已经可作为一个明确候选单元；是否需要进入真实数据阶段，等待用户 review。

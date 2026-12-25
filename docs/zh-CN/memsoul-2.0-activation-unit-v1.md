@@ -119,6 +119,28 @@ EM experts 只在 gate 预训练阶段使用，最终推理不需要保存它们
 5. **短/长记忆与三系统**：按约定留给 mem-info；
 6. **真实传感器失效/多模态缺失**：目前只有 2D noise/mask。
 
+### 5.4 闭环控制补充（E77–E82）
+
+同一单元也放进了 hidden-context 闭环控制：
+
+| 模型 | pre | post | final | action energy |
+|---|---:|---:|---:|---:|
+| E77 T_local | 0.217 | 0.153 | 0.062 | 1.69 |
+| E77 T_only | 0.682 | 0.536 | 0.324 | 2.55 |
+| E78 TTT（lr=1e-4） | 0.724 | 0.871 | 0.957 | 3.96 |
+| E81 drift DAgger T_local | 0.104 | 0.034 | 0.016 | 0.86 |
+| E82 two-round DAgger T_local | 0.085 | 0.038 | 0.027 | 0.77 |
+| E82 two-round DAgger T_only | 0.098 | 0.037 | 0.019 | 0.77 |
+| oracle | 0.065 | 0.017 | 0.007 | 0.11 |
+
+结论：
+
+- 闭环中 T_local 明显优于 T_only 和 full TTT；
+- drift DAgger 显著改善控制；但两轮 DAgger 不一定优于一轮；
+- **当 base T 被更多闭环数据训练后，residual 可能不再必要，甚至略差于 T_only（E82）**；
+  因此 local residual 应由 validation 决定是否开启，而不是永久开启；
+- 这支持“激活 residual 是分布偏移下的动态补充”，不是无条件的新算力优势。
+
 ## 6　结论
 
 - 目前最简洁、最有证据的单元是：
