@@ -1,0 +1,231 @@
+{
+  "seed": 0,
+  "device_select_rule": "min calibrated prediction from probe",
+  "data_prep_s": 0.05319847306236625,
+  "cpu_threads": 24,
+  "epochs": 500,
+  "validation_runs": 5,
+  "probe_epochs": 100,
+  "probe": [
+    {
+      "name": "cpu_default_threads",
+      "first_epoch_s": 0.014414775068871677,
+      "steady_epoch_s": 0.007125288250390441,
+      "validation_s": 0.0009691670071333647,
+      "notes": "compile=none, amp=False, full-batch"
+    },
+    {
+      "name": "cuda_eager_fullbatch",
+      "first_epoch_s": 0.18292800802737474,
+      "steady_epoch_s": 0.00203655791003257,
+      "validation_s": 0.00036197060253471134,
+      "notes": "compile=none, amp=False, full-batch"
+    },
+    {
+      "name": "cuda_compile_reduce_overhead",
+      "first_epoch_s": 0.49356842297129333,
+      "steady_epoch_s": 0.002003333760658279,
+      "validation_s": 0.07204741339664907,
+      "notes": "compile=reduce-overhead, amp=False, full-batch"
+    },
+    {
+      "name": "cuda_compile_reduce_overhead_amp",
+      "first_epoch_s": 0.3918747949646786,
+      "steady_epoch_s": 0.0020348758902400733,
+      "validation_s": 0.012828581407666207,
+      "notes": "compile=reduce-overhead, amp=True, full-batch"
+    }
+  ],
+  "raw_selection": {
+    "selected": "cuda_eager_fullbatch",
+    "device": "cuda",
+    "raw_estimate_s": 1.254178731208667,
+    "calibrated_estimate_s": 1.254178731208667,
+    "calibration_factor": 1.0,
+    "candidates": [
+      {
+        "name": "cpu_default_threads",
+        "device": "cpu",
+        "raw_estimate_s": 3.627977920111735,
+        "calibration_factor": 1.0,
+        "calibrated_estimate_s": 3.627977920111735,
+        "first_epoch_s": 0.014414775068871677,
+        "steady_epoch_s": 0.007125288250390441,
+        "validation_s": 0.0009691670071333647,
+        "notes": "compile=none, amp=False, full-batch"
+      },
+      {
+        "name": "cuda_eager_fullbatch",
+        "device": "cuda",
+        "raw_estimate_s": 1.254178731208667,
+        "calibration_factor": 1.0,
+        "calibrated_estimate_s": 1.254178731208667,
+        "first_epoch_s": 0.18292800802737474,
+        "steady_epoch_s": 0.00203655791003257,
+        "validation_s": 0.00036197060253471134,
+        "notes": "compile=none, amp=False, full-batch"
+      },
+      {
+        "name": "cuda_compile_reduce_overhead",
+        "device": "cuda",
+        "raw_estimate_s": 1.906667509585386,
+        "calibration_factor": 1.0,
+        "calibrated_estimate_s": 1.906667509585386,
+        "first_epoch_s": 0.49356842297129333,
+        "steady_epoch_s": 0.002003333760658279,
+        "validation_s": 0.07204741339664907,
+        "notes": "compile=reduce-overhead, amp=False, full-batch"
+      },
+      {
+        "name": "cuda_compile_reduce_overhead_amp",
+        "device": "cuda",
+        "raw_estimate_s": 1.5246192442951725,
+        "calibration_factor": 1.0,
+        "calibrated_estimate_s": 1.5246192442951725,
+        "first_epoch_s": 0.3918747949646786,
+        "steady_epoch_s": 0.0020348758902400733,
+        "validation_s": 0.012828581407666207,
+        "notes": "compile=reduce-overhead, amp=True, full-batch"
+      }
+    ]
+  },
+  "selection": {
+    "selected": "cuda_compile_reduce_overhead",
+    "device": "cuda",
+    "raw_estimate_s": 1.906667509585386,
+    "calibrated_estimate_s": 0.556129468544076,
+    "calibration_factor": 0.2916761657437636,
+    "candidates": [
+      {
+        "name": "cpu_default_threads",
+        "device": "cpu",
+        "raw_estimate_s": 3.627977920111735,
+        "calibration_factor": 1.0409123858554103,
+        "calibrated_estimate_s": 3.7764071526542553,
+        "first_epoch_s": 0.014414775068871677,
+        "steady_epoch_s": 0.007125288250390441,
+        "validation_s": 0.0009691670071333647,
+        "notes": "compile=none, amp=False, full-batch"
+      },
+      {
+        "name": "cuda_eager_fullbatch",
+        "device": "cuda",
+        "raw_estimate_s": 1.254178731208667,
+        "calibration_factor": 0.8660330768917629,
+        "calibrated_estimate_s": 1.086160265560849,
+        "first_epoch_s": 0.18292800802737474,
+        "steady_epoch_s": 0.00203655791003257,
+        "validation_s": 0.00036197060253471134,
+        "notes": "compile=none, amp=False, full-batch"
+      },
+      {
+        "name": "cuda_compile_reduce_overhead",
+        "device": "cuda",
+        "raw_estimate_s": 1.906667509585386,
+        "calibration_factor": 0.2916761657437636,
+        "calibrated_estimate_s": 0.556129468544076,
+        "first_epoch_s": 0.49356842297129333,
+        "steady_epoch_s": 0.002003333760658279,
+        "validation_s": 0.07204741339664907,
+        "notes": "compile=reduce-overhead, amp=False, full-batch"
+      },
+      {
+        "name": "cuda_compile_reduce_overhead_amp",
+        "device": "cuda",
+        "raw_estimate_s": 1.5246192442951725,
+        "calibration_factor": 0.3911338201940257,
+        "calibrated_estimate_s": 0.5963301493624994,
+        "first_epoch_s": 0.3918747949646786,
+        "steady_epoch_s": 0.0020348758902400733,
+        "validation_s": 0.012828581407666207,
+        "notes": "compile=reduce-overhead, amp=True, full-batch"
+      }
+    ]
+  },
+  "posthoc_selection": {
+    "selected": "cuda_compile_reduce_overhead_amp",
+    "device": "cuda",
+    "raw_estimate_s": 1.5246192442951725,
+    "calibrated_estimate_s": 0.5520239411853254,
+    "calibration_factor": 0.3620733132228858,
+    "candidates": [
+      {
+        "name": "cpu_default_threads",
+        "device": "cpu",
+        "raw_estimate_s": 3.627977920111735,
+        "calibration_factor": 0.6259180824580836,
+        "calibrated_estimate_s": 2.270816982956603,
+        "first_epoch_s": 0.014414775068871677,
+        "steady_epoch_s": 0.007125288250390441,
+        "validation_s": 0.0009691670071333647,
+        "notes": "compile=none, amp=False, full-batch"
+      },
+      {
+        "name": "cuda_eager_fullbatch",
+        "device": "cuda",
+        "raw_estimate_s": 1.254178731208667,
+        "calibration_factor": 0.6804376375963475,
+        "calibrated_estimate_s": 0.8533904129872097,
+        "first_epoch_s": 0.18292800802737474,
+        "steady_epoch_s": 0.00203655791003257,
+        "validation_s": 0.00036197060253471134,
+        "notes": "compile=none, amp=False, full-batch"
+      },
+      {
+        "name": "cuda_compile_reduce_overhead",
+        "device": "cuda",
+        "raw_estimate_s": 1.906667509585386,
+        "calibration_factor": 0.30035030821384817,
+        "calibrated_estimate_s": 0.572668174165301,
+        "first_epoch_s": 0.49356842297129333,
+        "steady_epoch_s": 0.002003333760658279,
+        "validation_s": 0.07204741339664907,
+        "notes": "compile=reduce-overhead, amp=False, full-batch"
+      },
+      {
+        "name": "cuda_compile_reduce_overhead_amp",
+        "device": "cuda",
+        "raw_estimate_s": 1.5246192442951725,
+        "calibration_factor": 0.3620733132228858,
+        "calibrated_estimate_s": 0.5520239411853254,
+        "first_epoch_s": 0.3918747949646786,
+        "steady_epoch_s": 0.0020348758902400733,
+        "validation_s": 0.012828581407666207,
+        "notes": "compile=reduce-overhead, amp=True, full-batch"
+      }
+    ]
+  },
+  "actual": {
+    "cpu_default_threads": {
+      "train_s": 2.2151544908992946,
+      "validation_s": 0.0024640189949423075,
+      "total_with_data_s": 2.270816982956603
+    },
+    "cuda_eager_fullbatch": {
+      "train_s": 0.7985502739902586,
+      "validation_s": 0.0016416659345850348,
+      "total_with_data_s": 0.8533904129872099
+    },
+    "cuda_compile_reduce_overhead": {
+      "train_s": 0.4550041190814227,
+      "validation_s": 0.06446558202151209,
+      "total_with_data_s": 0.572668174165301
+    },
+    "cuda_compile_reduce_overhead_amp": {
+      "train_s": 0.43291233107447624,
+      "validation_s": 0.0659131370484829,
+      "total_with_data_s": 0.5520239411853254
+    }
+  },
+  "calibration_factors": {
+    "cpu_default_threads": 0.6259180824580836,
+    "cuda_eager_fullbatch": 0.6804376375963475,
+    "cuda_compile_reduce_overhead": 0.30035030821384817,
+    "cuda_compile_reduce_overhead_amp": 0.3620733132228858
+  },
+  "chosen_device": "cuda",
+  "chosen_name": "cuda_compile_reduce_overhead",
+  "torch": "2.8.0+cu128",
+  "cuda": true,
+  "gpu": "NVIDIA GeForce RTX 5080"
+}

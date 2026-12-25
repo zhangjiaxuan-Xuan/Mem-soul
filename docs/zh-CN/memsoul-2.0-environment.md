@@ -74,3 +74,16 @@ set -a; source .env; set +a
 - ESC-50 缓存：`/home/x/Xcode/data/processed/esc50_mel`；
 - 项目代码与结果只保留轻量 json/report；
 - 真实数据仍暂缓，等基础工作结束后再恢复。
+
+## 6　自动设备选择（E58）
+
+- 新增 `memsoul-2.0/src/device_auto.py` 与
+  [E58 设备计时实验](memsoul-2.0-device-auto.md)；
+- 在训练/验证前用固定形状 probe 估算 CPU、CUDA eager、CUDA compile、compile+AMP，
+  按 `校准因子 × 预测时间` 选择；估计器包含 data prep、首 epoch、steady epoch 和 validation；
+- E58 在 E44 standard Transformer 上实际选中 **CUDA compile reduce-overhead**：
+  实际 0.573 s vs CPU 2.271 s；未校准 probe 则先选 CUDA eager；
+- 校准因子保存在 `memsoul-2.0/experiments/results/device_calibration.json`，
+  后续实验自动读取；单任务/单 seed 因子有波动，需多任务/多 seed 校准；
+- 当前 `.env` 仍保留 `MEMSOUL_DEVICE=cpu`，旧实验 E1–E57 的结果也标注为 CPU；
+  后续是否全面把默认切到“探测后选择”留待方向讨论。

@@ -1,0 +1,6 @@
+{
+  "cpu_default_threads": 0.6259180824580836,
+  "cuda_eager_fullbatch": 0.6804376375963475,
+  "cuda_compile_reduce_overhead": 0.30035030821384817,
+  "cuda_compile_reduce_overhead_amp": 0.3620733132228858
+}

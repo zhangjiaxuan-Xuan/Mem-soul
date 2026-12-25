@@ -12,7 +12,7 @@
 - 实验报告 56 份（E1–E17、E19–E57）；原始结果 JSON 约 800 个，位于
   `memsoul-2.0/experiments/results/`。
 - 全部报告索引：[memsoul-2.0-experiment-index.md](memsoul-2.0-experiment-index.md)。
-- 之前安排的 CPU/GPU 时间估算与自动设备选择任务仍在 schedule 中（目标 2026-12-25 10:00）。
+- 之前安排的 CPU/GPU 时间估算与自动设备选择任务已于 2026-12-25 10:00 触发并完成（E58，见 [设备选择报告](memsoul-2.0-device-auto.md)）。
 
 ## 1　项目逻辑（我目前理解的版本）
 
@@ -72,7 +72,7 @@
   - h 状态在 episode 边界重置；这是 E22/E23 的重要修正。
 - 项目 `.venv`：torch 2.8.0+cu128；TensorFlow 2.20；CPU 默认。
 - 数据保留：DROID、ESC-50 缓存仍在；Touch and Go、RH20T 未下载。
-- 新增 10:00 的 CPU/GPU 时间估算与自动设备选择 schedule；尚未执行。
+- 新增 10:00 的 CPU/GPU 时间估算与自动设备选择 schedule；已于 10:00 执行 E58。
 
 ### 2.3 重要修正与失败记录
 
@@ -220,13 +220,12 @@
    才恢复真实数据（先小规模 DROID/ESC-50，重新设计评测）。
 5. 验证 `eta`、teacher、router、`K` 的 validation 选择，避免 test 调参。
 
-## 6　10:00 的 schedule
+## 6　10:00 的 schedule（已执行）
 
-已创建但尚未执行：
-
-- `schedule-b51c354a-7a54-4a96-96cf-4d595493895c`
-- 目标：CPU/GPU 时间估算、GPU 优化、自动选设备、实际时间校准。
-- 当前 goal 已暂停；该 schedule 是否也暂停/取消，等你确认。
+- `schedule-b51c354a-7a54-4a96-96cf-4d595493895c` 已于 10:00 触发；
+- 已完成 E58：CPU/GPU 时间估算、GPU 优化、自动选设备、实际时间校准；
+- 结果：[E58 设备选择报告](memsoul-2.0-device-auto.md)；
+- 当前 goal 仍 paused，真实数据仍暂缓。
 
 ## 7　主要文件入口
 
