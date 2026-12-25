@@ -72,5 +72,6 @@
 | E67 | [memsoul-2.0-experiment-67-oracle-gate.md](memsoul-2.0-experiment-67-oracle-gate.md) | Mem-soul 2.0 E67：router gate 质量与 oracle gate 诊断 |
 | E68 | [memsoul-2.0-experiment-68-thidden-gate.md](memsoul-2.0-experiment-68-thidden-gate.md) | Mem-soul 2.0 E68：Transformer hidden-state gate（co-design） |
 | E69 | [memsoul-2.0-experiment-69-nolabel-gate.md](memsoul-2.0-experiment-69-nolabel-gate.md) | Mem-soul 2.0 E69：无真实 mode 标签的 hidden-state gate |
+| E70 | [memsoul-2.0-experiment-70-selfsup-gate.md](memsoul-2.0-experiment-70-selfsup-gate.md) | Mem-soul 2.0 E70：自监督 hidden-state gate（无标签、无 filter teacher） |
 
-说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E69 为当前基础阶段。E18 没有独立报告；E58 是设备计时实验，E59–E60 是归因/保留实验，E61 是速度工具验证，E62–E65 是顺序漂移/遗忘/持续学习测试，E66 是预算匹配，E67 是 router 诊断，E68–E69 是 hidden-state gate co-design/无标签 gate。
+说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E70 为当前基础阶段。E18 没有独立报告；E58 是设备计时实验，E59–E60 是归因/保留实验，E61 是速度工具验证，E62–E65 是顺序漂移/遗忘/持续学习测试，E66 是预算匹配，E67 是 router 诊断，E68–E70 是 hidden-state gate co-design/无标签/自监督 gate。
