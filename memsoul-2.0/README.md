@@ -101,6 +101,7 @@
 - [共识设计逻辑与 v1（1+1）复核计划](../../docs/zh-CN/memsoul-2.0-consensus-design-and-v1-plan.md)。
 - [E84 统一 P1 基准复原](../../docs/zh-CN/memsoul-2.0-experiment-84-unified-benchmark.md)。
 - [E85 TTT 强变体与 validation 选型](../../docs/zh-CN/memsoul-2.0-experiment-85-ttt-variants.md)。
+- [E86 base-T 覆盖度与 residual 开关条件](../../docs/zh-CN/memsoul-2.0-experiment-86-residual-switch.md)。
 - [基础阶段复盘与方向讨论（截至 E57）](../../docs/zh-CN/memsoul-2.0-progress-review.md)。
 - [全部实验索引](../../docs/zh-CN/memsoul-2.0-experiment-index.md)。
 

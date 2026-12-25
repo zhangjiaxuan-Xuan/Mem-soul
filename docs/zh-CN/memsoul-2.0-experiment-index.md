@@ -88,5 +88,6 @@
 | E83 | [memsoul-2.0-experiment-83-residual-selection.md](memsoul-2.0-experiment-83-residual-selection.md) | Mem-soul 2.0 E83：validation 选择 residual 是否开启 |
 | E84 | [memsoul-2.0-experiment-84-unified-benchmark.md](memsoul-2.0-experiment-84-unified-benchmark.md) | Mem-soul 2.0 E84：统一 P1 基准复原 |
 | E85 | [memsoul-2.0-experiment-85-ttt-variants.md](memsoul-2.0-experiment-85-ttt-variants.md) | Mem-soul 2.0 E85：TTT 强变体与 validation 选型 |
+| E86 | [memsoul-2.0-experiment-86-residual-switch.md](memsoul-2.0-experiment-86-residual-switch.md) | Mem-soul 2.0 E86：base-T 覆盖度与 residual 开关条件 |
 
-说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E85 为当前基础阶段。E18 没有独立报告；E58 是设备计时实验，E59–E70 是归因/保留/hidden gate 实验，E71–E72 是去 EM 的 joint gate 控制与稳定性，E73–E74 是 4-mode 泛化与 EM warm-up，E75 是非线性动力学泛化，E76 是噪声/缺失鲁棒性，E77–E83 是闭环控制、动作覆盖、DAgger 与 residual 选择，E84–E85 是统一 P1 基准与 TTT 变体。
+说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E86 为当前基础阶段。E18 没有独立报告；E58 是设备计时实验，E59–E70 是归因/保留/hidden gate 实验，E71–E72 是去 EM 的 joint gate 控制与稳定性，E73–E74 是 4-mode 泛化与 EM warm-up，E75 是非线性动力学泛化，E76 是噪声/缺失鲁棒性，E77–E83 是闭环控制、动作覆盖、DAgger 与 residual 选择，E84–E86 是统一 P1 基准、TTT 变体与 residual 开关条件。
