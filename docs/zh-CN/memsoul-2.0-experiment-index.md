@@ -74,5 +74,6 @@
 | E69 | [memsoul-2.0-experiment-69-nolabel-gate.md](memsoul-2.0-experiment-69-nolabel-gate.md) | Mem-soul 2.0 E69：无真实 mode 标签的 hidden-state gate |
 | E70 | [memsoul-2.0-experiment-70-selfsup-gate.md](memsoul-2.0-experiment-70-selfsup-gate.md) | Mem-soul 2.0 E70：自监督 hidden-state gate（无标签、无 filter teacher） |
 | E71 | [memsoul-2.0-experiment-71-noem-gate.md](memsoul-2.0-experiment-71-noem-gate.md) | Mem-soul 2.0 E71：去掉 EM 后 joint gate/experts 训练 |
+| E72 | [memsoul-2.0-experiment-72-gate-stability.md](memsoul-2.0-experiment-72-gate-stability.md) | Mem-soul 2.0 E72：gate 稳定性：EM warm-up vs 多重启 |
 
-说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E71 为当前基础阶段。E18 没有独立报告；E58 是设备计时实验，E59–E60 是归因/保留实验，E61 是速度工具验证，E62–E65 是顺序漂移/遗忘/持续学习测试，E66 是预算匹配，E67 是 router 诊断，E68–E70 是 hidden-state gate co-design/无标签/自监督 gate，E71 是去 EM 的 joint gate 控制。
+说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E72 为当前基础阶段。E18 没有独立报告；E58 是设备计时实验，E59–E60 是归因/保留实验，E61 是速度工具验证，E62–E65 是顺序漂移/遗忘/持续学习测试，E66 是预算匹配，E67 是 router 诊断，E68–E70 是 hidden-state gate co-design/无标签/自监督 gate，E71–E72 是去 EM 的 joint gate 控制与稳定性。
