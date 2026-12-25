@@ -71,6 +71,7 @@
 - [E56 噪声与缺失状态](../../docs/zh-CN/memsoul-2.0-experiment-56-noise-partial.md)。
 - [E57 噪声/缺失 TTT 基线](../../docs/zh-CN/memsoul-2.0-experiment-57-noise-ttt.md)。
 - [E58 CPU/GPU 时间估算与自动设备选择](../../docs/zh-CN/memsoul-2.0-device-auto.md)。
+- [E59 Transformer 真理 + activation 动态记忆归因（初步）](../../docs/zh-CN/memsoul-2.0-experiment-59-attribution.md)。
 - [基础阶段复盘与方向讨论（截至 E57）](../../docs/zh-CN/memsoul-2.0-progress-review.md)。
 - [全部实验索引](../../docs/zh-CN/memsoul-2.0-experiment-index.md)。
 

@@ -1,6 +1,6 @@
 # Mem-soul 2.0 实验索引
 
-截至 E57。所有报告位于 `docs/zh-CN/`，原始结果 JSON 位于 `memsoul-2.0/experiments/results/`。
+截至 E59。所有报告位于 `docs/zh-CN/`，原始结果 JSON 位于 `memsoul-2.0/experiments/results/`。
 
 | 实验 | 报告 | 标题 |
 |---:|---|---|
@@ -60,5 +60,7 @@
 | E55 | [memsoul-2.0-experiment-55-ttt-lr.md](memsoul-2.0-experiment-55-ttt-lr.md) | Mem-soul 2.0 E55：hidden-TTT 学习率敏感性 |
 | E56 | [memsoul-2.0-experiment-56-noise-partial.md](memsoul-2.0-experiment-56-noise-partial.md) | Mem-soul 2.0 E56：噪声与缺失状态下的 hidden-context 在线适应 |
 | E57 | [memsoul-2.0-experiment-57-noise-ttt.md](memsoul-2.0-experiment-57-noise-ttt.md) | Mem-soul 2.0 E57：噪声/缺失状态下的 TTT 基线 |
+| E58 | [memsoul-2.0-device-auto.md](memsoul-2.0-device-auto.md) | Mem-soul 2.0 E58：CPU/GPU 时间估算与自动设备选择 |
+| E59 | [memsoul-2.0-experiment-59-attribution.md](memsoul-2.0-experiment-59-attribution.md) | Mem-soul 2.0 E59：Transformer 真理 + activation 动态记忆的归因实验（初步） |
 
-说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E57 为当前基础阶段。E18 没有独立报告。
+说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E59 为当前基础阶段。E18 没有独立报告；E58 是设备计时实验，E59 是归因/保留实验（初步）。

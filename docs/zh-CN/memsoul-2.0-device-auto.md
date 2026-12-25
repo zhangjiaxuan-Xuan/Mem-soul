@@ -122,3 +122,21 @@ predicted_total =
 - 结果：`experiments/results/exp58_device_decision.json`
 - 校准：`experiments/results/device_calibration.json`
 - 相关：[E44](memsoul-2.0-experiment-44-transformer-ladder.md)、[环境](memsoul-2.0-environment.md)
+
+## 9　与 E59 的实际集成状态（2026-12-25 10:52）
+
+用户指出训练很慢后做了实际检查：
+
+- **E58 的自动设备选择没有在 E59 中生效。** E59 仍硬编码
+  `device = torch.device("cpu")`；E58 只 benchmark 了 E44 full-batch Transformer，
+  并没有改造成通用训练入口。
+- E59 的 5-seed 并行运行阶段时间（每 seed，4 threads）：
+  - base Transformer：约 **27 s**；
+  - activation EM/router：约 **334 s**；
+  - evaluation/probe：约 **5 s**。
+  因此主要慢点是逐 episode 的 EM/router Python 循环，而不是 base Transformer。
+  即使把 base T 移到 GPU，也无法解决主要瓶颈。
+- 已新增 [`src/parallel_seeds.py`](../memsoul-2.0/src/parallel_seeds.py) 并行运行器：
+  5 个 seed 各 4 threads 并行，总 wall time 约 13 min（串行估计约 28.5 min）。
+- 下一步需要先批量/向量化 EM/router，再把 `device_auto` 接入实际训练入口；
+  当前不能把 E58 当作“已生效的全流程自动选择”。
