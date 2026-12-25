@@ -92,5 +92,6 @@
 | E87 | [memsoul-2.0-experiment-87-gate-em-attribution.md](memsoul-2.0-experiment-87-gate-em-attribution.md) | Mem-soul 2.0 E87：EM/gate 归因 |
 | E88 | [memsoul-2.0-experiment-88-robustness.md](memsoul-2.0-experiment-88-robustness.md) | Mem-soul 2.0 E88：统一 P1 下的鲁棒性核心对照 |
 | E89 | [memsoul-2.0-experiment-89-closed-loop-core.md](memsoul-2.0-experiment-89-closed-loop-core.md) | Mem-soul 2.0 E89：统一闭环核心对照 |
+| E90 | [memsoul-2.0-experiment-90-cost-latency.md](memsoul-2.0-experiment-90-cost-latency.md) | Mem-soul 2.0 E90：参数/状态/FLOPs/延迟 |
 
-说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E89 为当前基础阶段。E18 没有独立报告；E58 是设备计时实验，E59–E70 是归因/保留/hidden gate 实验，E71–E72 是去 EM 的 joint gate 控制与稳定性，E73–E74 是 4-mode 泛化与 EM warm-up，E75 是非线性动力学泛化，E76 是噪声/缺失鲁棒性，E77–E83 是闭环控制、动作覆盖、DAgger 与 residual 选择，E84–E89 是统一 P1 基准、TTT 变体、residual 开关、EM/gate 归因、鲁棒性与闭环核心。
+说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E90 为当前基础阶段。E18 没有独立报告；E58 是设备计时实验，E59–E70 是归因/保留/hidden gate 实验，E71–E72 是去 EM 的 joint gate 控制与稳定性，E73–E74 是 4-mode 泛化与 EM warm-up，E75 是非线性动力学泛化，E76 是噪声/缺失鲁棒性，E77–E83 是闭环控制、动作覆盖、DAgger 与 residual 选择，E84–E90 是统一 P1 基准、TTT 变体、residual 开关、EM/gate 归因、鲁棒性、闭环核心与成本。

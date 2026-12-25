@@ -1,0 +1,26 @@
+{
+  "seed": 0,
+  "device": "cuda",
+  "budgets": {
+    "base_T_params": 29570,
+    "hidden_head_params": 99,
+    "per_mode_residual_params": 30,
+    "activation_only_params": 417,
+    "T_local_state": 30,
+    "T_shared_state": 10,
+    "activation_only_state": 30
+  },
+  "flops": {
+    "T_only_forward_120": 9638400,
+    "T_local_forward_120": 9638664,
+    "activation_only_forward_120": 5832,
+    "TTT_update_one_step": 149376
+  },
+  "latency_ms": {
+    "T_only_ms_per_step": 0.2806719415174383,
+    "T_local_ms_per_step": 0.4959621502267611,
+    "activation_only_ms_per_step": 0.2146310049122096,
+    "TTT_ms_per_step": 1.6597760898649643
+  },
+  "note": "T_local latency includes base prefix forward, gate and residual update; TTT includes forward/backward/Adam."
+}
