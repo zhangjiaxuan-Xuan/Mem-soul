@@ -1,0 +1,27 @@
+{
+  "seed": 4,
+  "device": "cuda",
+  "horizon": 40,
+  "test_episodes": 10,
+  "eta": 0.2,
+  "models": {
+    "T_local": {
+      "pre_state_cost": 0.2558230072259903,
+      "post_state_cost": 0.18029325753450393,
+      "final_state_cost": 0.03398171025328338,
+      "action_energy": 1.4790599346160889
+    },
+    "T_only": {
+      "pre_state_cost": 1.3883987307548522,
+      "post_state_cost": 1.0966138631105422,
+      "final_state_cost": 0.5607264341320842,
+      "action_energy": 3.0794783353805544
+    },
+    "oracle": {
+      "pre_state_cost": 0.024871407821774483,
+      "post_state_cost": 0.018796789180487394,
+      "final_state_cost": 0.004849540931172669,
+      "action_energy": 0.09673542156815529
+    }
+  }
+}
