@@ -355,3 +355,12 @@
 - H=16：0.03689；H=32/64 seed0 更差；
 - standard Transformer 0.03289；activation-only 仍高约 5.6% MSE；
 - 小 GRU 最优，继续加容量或 epochs 不是主要解法。
+
+## 38　基础工作：直接 filter gate 与 teacher 诊断（E49，CPU）
+
+见 [E49 报告](memsoul-2.0-experiment-49-filter-gate.md)。
+
+- 5 seeds CPU；direct causal filter gate 0.05062、matched 0.639；
+- learned router：E45 tanh H=16 0.03794、E48 GRU H=8 0.03473；
+- standard Transformer 0.03289；
+- 结论：filter gate 本身不够好；learned router 能超过 teacher；teacher 质量不是唯一瓶颈。

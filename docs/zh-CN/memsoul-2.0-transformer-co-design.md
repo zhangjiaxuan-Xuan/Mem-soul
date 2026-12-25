@@ -141,3 +141,8 @@
 - 小 GRU H=8（417 params）是当前最好的 activation-only：0.03473、matched 0.956；
 - 仍高于 standard Transformer 0.03289；继续加容量/epochs 都不是解法；
 - 下一步需要在 H=8 下做 teacher 类型与 validation 选型，或重新审视单元结构。
+
+### E49 后更新
+
+- direct filter gate 0.05062/match 0.639，learned router 更好（0.03473）；teacher 不是唯一瓶颈；
+- 当前最接近 Transformer 的 activation-only 是 GRU H=8（0.03473 vs 0.03289）。

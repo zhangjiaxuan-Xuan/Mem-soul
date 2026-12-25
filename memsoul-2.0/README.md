@@ -61,6 +61,7 @@
 - [E46 router 参数预算对照](../../docs/zh-CN/memsoul-2.0-experiment-46-router-capacity.md)。
 - [E47 GRU router](../../docs/zh-CN/memsoul-2.0-experiment-47-gru-router.md)。
 - [E48 GRU 隐藏维度对照](../../docs/zh-CN/memsoul-2.0-experiment-48-gru-hidden.md)。
+- [E49 直接 filter gate 与 teacher 诊断](../../docs/zh-CN/memsoul-2.0-experiment-49-filter-gate.md)。
 
 ## 计划中的代码布局
 

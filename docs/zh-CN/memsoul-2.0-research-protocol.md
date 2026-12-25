@@ -121,6 +121,11 @@
 - 小 GRU H=8（417 params）：0.03473、matched 0.956；H≥32 反而退化；
 - standard Transformer 0.03289 仍略优；必须在 H=8 下做 teacher/validation 对照，不能继续堆容量。
 
+### E49 后的当前证据
+
+- direct filter gate 0.05062；learned GRU H=8 0.03473；标准 Transformer 0.03289；
+- 下一步应做 router 架构或在线漂移任务，而不是继续调 teacher。
+
 ## 5　环境、设备与可复现
 
 - 当前基础测试统一使用 CPU；真实数据阶段再做 CPU/GPU 基准，记录 wall time/吞吐/显存，谁快用谁；最终仍需 CUDA 兼容；

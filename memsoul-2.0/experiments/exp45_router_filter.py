@@ -116,7 +116,7 @@ def main():
     p.add_argument("--lambda_aux", type=float, default=0.1)
     p.add_argument("--epochs", type=int, default=100)
     p.add_argument("--hidden", type=int, default=16)
-    p.add_argument("--target", choices=["filter", "true"], default="filter")
+    p.add_argument("--target", choices=["filter", "full", "true"], default="filter")
     args = p.parse_args()
     set_seed(args.seed)
     device = torch.device("cpu")
@@ -148,6 +148,8 @@ def main():
                 W[k].copy_(weighted_ridge(Xf, Yf, w[:, k], args.ridge))
     if args.target == "true":
         targets = torch.nn.functional.one_hot(Ktr.reshape(-1), K).float().view(80, 40, K)
+    elif args.target == "full":
+        targets = post.detach()
     else:
         with torch.no_grad():
             targets = hmm_filter_targets(Xtr, Ytr, W, args.gamma, args.stay)
@@ -178,6 +180,24 @@ def main():
             g = torch.softmax(h @ router[3].T, dim=-1)
             conf[int(Kte[e, t]), int(g.argmax())] += 1
     best = max(sum(conf[i, p[i]] for i in range(K)).item() for p in permutations(range(K)))
+    # Direct causal filter gate (no learned router): use the same online filter
+    # that generated the teacher, but at test the gate is f_t itself.
+    f = torch.ones(K, device=device) / K
+    Tmat = torch.full((K, K), (1.0 - args.stay) / (K - 1), device=device)
+    Tmat.fill_diagonal_(args.stay)
+    fmse = []; fconf = torch.zeros(K, K, device=device)
+    for e in range(Xte.shape[0]):
+        f = torch.ones(K, device=device) / K
+        for t in range(Xte.shape[1]):
+            g = f
+            pred = sum(g[k] * (W[k] @ Xte[e, t]) for k in range(K))
+            fmse.append((pred - Yte[e, t]) ** 2)
+            fconf[int(Kte[e, t]), int(g.argmax())] += 1
+            errs = torch.stack([((Yte[e, t] - W[k] @ Xte[e, t]) ** 2).mean() for k in range(K)])
+            post = f * torch.softmax(-args.gamma * errs, dim=0)
+            post = post / (post.sum() + 1e-8)
+            f = post @ Tmat
+    fbest = max(sum(fconf[i, p[i]] for i in range(K)).item() for p in permutations(range(K)))
     n_params = sum(p.numel() for p in router) + sum(p.numel() for p in W)
     print(json.dumps({
         "seed": args.seed, "lambda_aux": args.lambda_aux, "hidden": args.hidden,
@@ -186,6 +206,8 @@ def main():
         "router_mse": float(torch.stack(mse).mean().item()),
         "raw_context_acc": sum(conf[i, i] for i in range(K)).item() / (Xte.shape[0] * Xte.shape[1]),
         "matched_context_acc": best / (Xte.shape[0] * Xte.shape[1]),
+        "filter_gate_mse": float(torch.stack(fmse).mean().item()),
+        "filter_gate_matched_context_acc": fbest / (Xte.shape[0] * Xte.shape[1]),
     }, indent=2))
 
 
