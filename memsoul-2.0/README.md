@@ -104,6 +104,7 @@
 - [E86 base-T 覆盖度与 residual 开关条件](../../docs/zh-CN/memsoul-2.0-experiment-86-residual-switch.md)。
 - [E87 EM/gate 归因](../../docs/zh-CN/memsoul-2.0-experiment-87-gate-em-attribution.md)。
 - [E88 统一 P1 下的鲁棒性核心对照](../../docs/zh-CN/memsoul-2.0-experiment-88-robustness.md)。
+- [E89 统一闭环核心对照](../../docs/zh-CN/memsoul-2.0-experiment-89-closed-loop-core.md)。
 - [基础阶段复盘与方向讨论（截至 E57）](../../docs/zh-CN/memsoul-2.0-progress-review.md)。
 - [全部实验索引](../../docs/zh-CN/memsoul-2.0-experiment-index.md)。
 

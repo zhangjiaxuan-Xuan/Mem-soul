@@ -1,0 +1,53 @@
+{
+  "seed": 0,
+  "device": "cuda",
+  "protocol": {
+    "horizon": 40,
+    "test_episodes": 10,
+    "candidates": 32,
+    "noise": 0.05,
+    "eta": 0.2,
+    "ttt_lr": 0.0001
+  },
+  "models": {
+    "T_only": {
+      "pre_state_cost": 0.64255286231637,
+      "post_state_cost": 0.13871567733585835,
+      "final_state_cost": 0.09694477922748775,
+      "action_energy": 2.0669892579317093
+    },
+    "T_local": {
+      "pre_state_cost": 0.17433496695011855,
+      "post_state_cost": 0.08263161927461624,
+      "final_state_cost": 0.10567617987981066,
+      "action_energy": 1.4913768649101258
+    },
+    "activation_only": {
+      "pre_state_cost": 0.37375662103295326,
+      "post_state_cost": 0.2447752345353365,
+      "final_state_cost": 0.16931661686394364,
+      "action_energy": 1.7122689664363862
+    },
+    "TTT": {
+      "pre_state_cost": 0.8400661259889602,
+      "post_state_cost": 0.33781098052859304,
+      "final_state_cost": 0.3308731585741043,
+      "action_energy": 4.118750071525573
+    },
+    "oracle": {
+      "pre_state_cost": 0.04101554052904248,
+      "post_state_cost": 0.025305368844419716,
+      "final_state_cost": 0.005104491990641691,
+      "action_energy": 0.13545181900262832
+    }
+  },
+  "budgets": {
+    "base_T_params": 27010,
+    "hidden_gate_params": 99,
+    "activation_only_params": 417,
+    "TTT_params": 27010
+  },
+  "stage_times_s": {
+    "base": 2.1947711489629
+  }
+}
