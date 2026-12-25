@@ -99,3 +99,27 @@
 - 项目使用独立 uv 虚拟环境 `.venv`，不使用全局 conda/python；
 - 当前基础测试默认使用 CPU，并记录 `device`；真实数据阶段再做 CPU/GPU 速度基准，谁快用谁；最终仍需 CUDA 兼容；
 - 环境与数据说明见 [项目环境与 GPU 约定](memsoul-2.0-environment.md)。
+
+## 8　当前单元 v1（E59–E76）
+
+当前最简洁、证据最完整的形态：
+
+> **冻结 base Transformer + base-hidden self-supervised gate + per-mode online residual**
+
+- gate 不使用真实 mode 标签、不使用 filter teacher；
+- 用无标签 EM experts 的 mixture MSE 预训练 gate；
+- 可选 EM warm-up + joint fine-tune；
+- residual 只增加 30 params/30 state；base T 与 TTT 都是约 29.6k params；
+- 3-mode/4-mode、线性/非线性、noise/mask、跨 episode 都做了 5-seed 对照；
+- 高 lr TTT 出现灾难性遗忘，T_local 保留 base T 稳定结构；
+- gate 目前仍有 EM 依赖；完全去掉 EM 的 joint 训练不稳定（E71/E72）。
+
+详见：[激活单元 v1](memsoul-2.0-activation-unit-v1.md)。
+
+仍待解决：
+
+- 去掉/减少 EM 依赖的可辨识性初始化；
+- gate 的 validation 选型；
+- 闭环控制/实时性；
+- 真实传感器失效与多模态缺失；
+- 真实高维数据（仍暂缓）。
