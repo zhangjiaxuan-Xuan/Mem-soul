@@ -106,6 +106,7 @@
 - [E88 统一 P1 下的鲁棒性核心对照](../../docs/zh-CN/memsoul-2.0-experiment-88-robustness.md)。
 - [E89 统一闭环核心对照](../../docs/zh-CN/memsoul-2.0-experiment-89-closed-loop-core.md)。
 - [E90 参数/状态/FLOPs/延迟](../../docs/zh-CN/memsoul-2.0-experiment-90-cost-latency.md)。
+- [E91 v1 复核综合决策](../../docs/zh-CN/memsoul-2.0-experiment-91-decision.md)。
 - [基础阶段复盘与方向讨论（截至 E57）](../../docs/zh-CN/memsoul-2.0-progress-review.md)。
 - [全部实验索引](../../docs/zh-CN/memsoul-2.0-experiment-index.md)。
 
