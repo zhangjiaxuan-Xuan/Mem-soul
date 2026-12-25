@@ -84,5 +84,6 @@
 | E79 | [memsoul-2.0-experiment-79-action-coverage.md](memsoul-2.0-experiment-79-action-coverage.md) | Mem-soul 2.0 E79：动作分布覆盖对闭环控制的影响 |
 | E80 | [memsoul-2.0-experiment-80-dagger.md](memsoul-2.0-experiment-80-dagger.md) | Mem-soul 2.0 E80：闭环数据聚合（一轮 DAgger） |
 | E81 | [memsoul-2.0-experiment-81-dagger-drift.md](memsoul-2.0-experiment-81-dagger-drift.md) | Mem-soul 2.0 E81：用 drift 闭环数据做 DAgger |
+| E82 | [memsoul-2.0-experiment-82-dagger-two-round.md](memsoul-2.0-experiment-82-dagger-two-round.md) | Mem-soul 2.0 E82：两轮 DAgger（clean → drift） |
 
-说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E81 为当前基础阶段。E18 没有独立报告；E58 是设备计时实验，E59–E70 是归因/保留/hidden gate 实验，E71–E72 是去 EM 的 joint gate 控制与稳定性，E73–E74 是 4-mode 泛化与 EM warm-up，E75 是非线性动力学泛化，E76 是噪声/缺失鲁棒性，E77–E81 是闭环控制、动作覆盖与 DAgger。
+说明：E1–E17 为 Level-1/Level-1.5 合成任务；E19–E82 为当前基础阶段。E18 没有独立报告；E58 是设备计时实验，E59–E70 是归因/保留/hidden gate 实验，E71–E72 是去 EM 的 joint gate 控制与稳定性，E73–E74 是 4-mode 泛化与 EM warm-up，E75 是非线性动力学泛化，E76 是噪声/缺失鲁棒性，E77–E82 是闭环控制、动作覆盖与 DAgger。

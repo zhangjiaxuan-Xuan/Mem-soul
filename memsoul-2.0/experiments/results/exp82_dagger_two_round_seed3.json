@@ -1,0 +1,20 @@
+{
+  "seed": 3,
+  "device": "cuda",
+  "control_episodes": 40,
+  "horizon": 40,
+  "models": {
+    "T_local_two_round": {
+      "pre_state_cost": 0.1502908058464527,
+      "post_state_cost": 0.05883696749806404,
+      "final_state_cost": 0.05853489451110363,
+      "action_energy": 1.1264867663383484
+    },
+    "T_only_two_round": {
+      "pre_state_cost": 0.1602822095155716,
+      "post_state_cost": 0.043993877992033956,
+      "final_state_cost": 0.024562696745852007,
+      "action_energy": 1.1072951436042786
+    }
+  }
+}
